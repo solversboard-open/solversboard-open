@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ · SolversBoard Open</title>
+<meta name="description" content="__TAGLINE__">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+</head>
+<body>
+<header class="sb-header"><h1>__NAME__</h1><span class="sb-tag">SolversBoard Open</span></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <section class="sb-card">
+    <h2 style="margin-top:0">Try it</h2>
+    <label class="sb-field">Type something
+      <input type="text" id="input" value="Hello">
+    </label>
+    <p class="sb-row"><button class="sb-btn" id="go">Run</button></p>
+    <p id="out" class="sb-muted" aria-live="polite"></p>
+  </section>
+  <p class="sb-muted">Your files and text never leave this device.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

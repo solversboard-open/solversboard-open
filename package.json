@@ -1,0 +1,17 @@
+{
+  "name": "solversboard-open",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SolversBoard Open: practical, privacy-first, open-source apps.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "new-app": "node scripts/new-app.mjs",
+    "sync-ui": "node scripts/sync-ui.mjs",
+    "validate": "node scripts/validate-apps.mjs",
+    "privacy": "node scripts/check-privacy.mjs",
+    "test": "node --test \"tests/*.test.mjs\" \"apps/*/app.test.mjs\"",
+    "check": "node scripts/sync-ui.mjs --check && node scripts/validate-apps.mjs && node scripts/check-privacy.mjs && npm test"
+  }
+}

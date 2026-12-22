@@ -1,0 +1,14 @@
+{
+  "slug": "__SLUG__",
+  "name": "__NAME__",
+  "tagline": "__TAGLINE__",
+  "description": "Describe what this app does, who it helps and what problem it solves, in plain words (at least 40 characters).",
+  "category": "everyday-utilities",
+  "tags": ["example"],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": ["browser"],
+  "offline": true,
+  "network": "none"
+}
