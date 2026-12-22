@@ -1,0 +1,9 @@
+{
+  "image-processing":"Image processing","video-processing":"Video processing","audio-processing":"Audio processing",
+  "pdf-documents":"PDF and documents","artificial-intelligence":"Artificial intelligence","education":"Education",
+  "academic-research":"Academic research","productivity":"Productivity","file-management":"File management",
+  "developer-tools":"Developer tools","data-science":"Data science","engineering":"Engineering","business":"Business",
+  "personal-finance":"Personal finance","privacy-security":"Privacy and security","accessibility":"Accessibility",
+  "system-utilities":"System utilities","communication":"Communication","creative-design":"Creative and design",
+  "everyday-utilities":"Everyday utilities"
+}

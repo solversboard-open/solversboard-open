@@ -1,0 +1,29 @@
+.hero{background:var(--sb-purple);color:#fff;padding:36px 16px 44px}
+.hero .in,.main{max-width:1040px;margin:0 auto}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem)}
+.hero p{margin:0 0 20px;opacity:.9;max-width:640px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+.bar input,.bar select{flex:1 1 220px;min-height:46px;border:0;border-radius:12px;padding:0 14px;font:inherit;color:#0f172a;background:#fff}
+.main{padding:20px 16px 48px}
+.nav{display:flex;gap:16px;padding:10px 16px;max-width:1040px;margin:0 auto;font-weight:700}
+.nav a,.main a{color:var(--sb-purple)}
+.navwrap{border-bottom:1px solid var(--sb-border);background:var(--sb-card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card.app{display:block;text-decoration:none;color:inherit;margin:0;transition:transform .1s}
+a.card.app:hover{transform:translateY(-2px);border-color:var(--sb-purple)}
+.card.planned{opacity:.75}
+.card h3{margin:6px 0 4px;font-size:1.05rem;color:var(--sb-text)}
+.card p{margin:0 0 10px;color:var(--sb-muted);font-size:.9rem}
+.cat{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--sb-purple)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--sb-purple-soft);color:var(--sb-purple)}
+.b.stable{background:#d1fae5;color:#047857}.b.beta{background:#dbeafe;color:#1d4ed8}.b.alpha{background:#fef3c7;color:#92400e}.b.soon{background:var(--sb-border);color:var(--sb-muted)}
+.muted{color:var(--sb-muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.actions .sb-btn{text-decoration:none;color:#fff}.actions .sb-btn.sb-secondary{color:var(--sb-purple)}
+.actions .sb-btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.doc h1,.doc h2,.doc h3{margin:1.2em 0 .4em}.doc pre{background:var(--sb-bg);border:1px solid var(--sb-border);padding:12px;border-radius:10px;overflow:auto}
+.doc code{background:var(--sb-purple-soft);padding:1px 5px;border-radius:6px}.doc pre code{background:none;padding:0}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dl.facts dt{font-weight:700}dl.facts dd{margin:0}
+footer{border-top:1px solid var(--sb-border);padding:20px 16px;text-align:center;color:var(--sb-muted);font-size:.85rem}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}

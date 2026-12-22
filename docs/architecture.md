@@ -24,4 +24,4 @@ Planned gates: Playwright smoke test (loads, works offline), axe accessibility, 
 - `apps/` the applications
 - `packages/ui` shared design, `packages/template` app scaffold
 - `schema/` manifest schema, `scripts/` tooling, `tests/` framework tests
-- `site/` the directory website (next)
+- `site/` the directory website (`npm run build` → `dist/`, deployed to open.solversboard.com)
