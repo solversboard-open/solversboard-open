@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Background Remover · SolversBoard Open</title>
+<meta name="description" content="Cut out the background from any photo in one click">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ .stage{position:relative;display:grid;place-items:center;min-height:180px}
+ #view{display:block;max-width:100%;border:1px solid var(--sb-border);border-radius:12px;touch-action:none;background:repeating-conic-gradient(#e9e4f5 0 25%,#fff 0 50%) 0 0/20px 20px}
+ #ring{position:absolute;left:0;top:0;border:2px solid #fff;outline:1.5px solid var(--sb-purple);border-radius:50%;pointer-events:none}
+ .busy{display:grid;justify-items:center;gap:12px;padding:32px 16px;text-align:center}
+ .spin{width:40px;height:40px;border-radius:50%;border:4px solid var(--sb-purple-soft);border-top-color:var(--sb-purple);animation:turn 1s linear infinite}
+ @keyframes turn{to{transform:rotate(1turn)}}
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0}
+ .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
+ .chip{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:disabled{opacity:.45;cursor:default}
+ .chip:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .tools{display:grid;gap:18px;margin-top:18px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+ .cols input[type=range]{width:100%;max-width:260px}
+ #color{width:56px;height:40px;padding:2px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ @media (max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Image Background Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+
+  <section class="sb-card" id="start">
+    <h2 style="margin-top:0">Add a photo</h2>
+    <label class="sb-drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <strong>Drop a photo here</strong>, paste one, or tap to choose<br>
+      <span class="sb-muted">People, pets, products and other clear subjects work best. Nothing is uploaded.</span>
+    </label>
+  </section>
+
+  <section class="sb-card busy" id="busy" hidden>
+    <span class="spin"></span>
+    <p style="margin:0"><strong id="busyText">Removing the background…</strong><br><span class="sb-muted">The first photo takes longer while the tool gets ready.</span></p>
+  </section>
+
+  <section class="sb-card" id="editor" hidden>
+    <h2 id="done" tabindex="-1" style="margin-top:0;outline:0">Your cut-out</h2>
+    <div class="stage" id="stage"><canvas id="view" aria-label="Photo with its background removed"></canvas><span id="ring" hidden></span></div>
+    <p id="msg" class="sb-muted" aria-live="polite" style="margin:10px 0 0"></p>
+
+    <div class="tools">
+      <div class="cols">
+        <fieldset class="chips"><legend>Fix the edges</legend>
+          <button type="button" class="chip" data-tool="erase" aria-pressed="true">Erase</button>
+          <button type="button" class="chip" data-tool="restore" aria-pressed="false">Bring back</button>
+          <button type="button" class="chip" data-tool="move" aria-pressed="false">Move</button>
+          <button type="button" class="chip" id="undo" disabled>Undo</button>
+        </fieldset>
+        <fieldset class="chips"><legend>View</legend>
+          <button type="button" class="chip" id="out" aria-label="Zoom out">−</button>
+          <button type="button" class="chip" id="in" aria-label="Zoom in">+</button>
+          <button type="button" class="chip" id="compare" aria-pressed="false">Show original</button>
+        </fieldset>
+        <label class="sb-field">Brush size <input type="range" id="brush" min="6" max="120" value="36"></label>
+      </div>
+      <fieldset class="chips"><legend>New background</legend>
+        <button type="button" class="chip" data-bg="none" aria-pressed="true">Transparent</button>
+        <button type="button" class="chip" data-bg="white" aria-pressed="false">White</button>
+        <button type="button" class="chip" data-bg="color" aria-pressed="false">Colour</button>
+        <input type="color" id="color" value="#7c3aed" aria-label="Background colour" hidden>
+        <button type="button" class="chip" data-bg="blur" aria-pressed="false">Blur</button>
+        <button type="button" class="chip" data-bg="image" aria-pressed="false">Your picture</button>
+        <input type="file" id="bgfile" accept="image/*" hidden>
+      </fieldset>
+      <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="crop" style="margin-top:5px"><span>Trim the empty space around the subject</span></label>
+      <div class="sb-row">
+        <button class="sb-btn" id="save">Download PNG</button>
+        <button class="sb-btn sb-secondary" id="another">Use a different photo</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="sb-muted">Your photo never leaves this device. The AI can make mistakes, so check fine details such as hair, straps and thin gaps.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

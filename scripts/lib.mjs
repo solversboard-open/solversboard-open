@@ -58,7 +58,7 @@ export function validateApp(dir, slug) {
     let vj = null;
     try { vj = JSON.parse(readFileSync(join(base, 'vendor.json'), 'utf8')); } catch { errs.push('vendor/ exists but vendor.json is missing or invalid'); }
     if (vj) {
-      for (const f of readdirSync(vdir).filter(n => /\.(js|mjs|css|wasm)$/.test(n))) {
+      for (const f of readdirSync(vdir).filter(n => /\.(js|mjs|css|wasm|onnx)$/.test(n))) {
         const e = vj.files?.[f];
         if (!e) { errs.push(`vendor/${f} is not declared in vendor.json`); continue; }
         for (const k of ['name', 'version', 'license', 'source', 'why', 'sha256']) if (!e[k]) errs.push(`vendor.json: ${f} is missing "${k}"`);

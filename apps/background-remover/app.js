@@ -1,0 +1,234 @@
+import { MODEL_SIZE, fitPixels, toModelInput, normaliseMask, resizeMask, toGray, edgeCoefficients, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, outputName } from './logic.js';
+import { prepare, findSubject } from './engine.js';
+
+const $ = id => document.getElementById(id);
+const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const EDGE_SIDE = 800, UNDO_LIMIT = 30, UNDO_BYTES = 150e6;
+// photo: original pixels. cut: the photo with see-through areas. prev: copy of cut before the current stroke (for undo).
+const st = { name: '', w: 0, h: 0, photo: null, cut: null, prev: null, view: { zoom: 1, x: 0, y: 0 }, tool: 'erase', bg: 'none', bgImage: null, blur: null, undo: [], original: false, job: 0 };
+const stamp = make(1, 1);
+
+function show(id) { for (const s of ['start', 'busy', 'editor']) $(s).hidden = s !== id; }
+function say(text) { $('msg').textContent = text; }
+
+/* ---------- photo in, cut-out ready ---------- */
+async function open(file) {
+  if (!file) return;
+  const job = ++st.job;
+  const back = text => { if (job !== st.job) return; if (st.cut) { show('editor'); say(text); } else { show('start'); startNote(text); } };
+  startNote('');
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { return back('That file could not be opened as a photo. Try a JPEG, PNG or WebP.'); }
+  if (job !== st.job) return;
+  $('busyText').textContent = 'Removing the background…'; show('busy');
+  try {
+    const size = fitPixels(bmp.width, bmp.height);
+    const photo = make(size.w, size.h), pc = photo.getContext('2d');
+    pc.imageSmoothingQuality = 'high'; pc.drawImage(bmp, 0, 0, size.w, size.h); bmp.close();
+    const result = await cutOut(photo);
+    if (job !== st.job) return;
+    const prev = make(size.w, size.h); prev.getContext('2d').drawImage(result.canvas, 0, 0);
+    Object.assign(st, { name: file.name, w: size.w, h: size.h, photo, cut: result.canvas, prev, view: { zoom: 1, x: 0, y: 0 }, undo: [], blur: null, original: false });
+    show('editor'); setTool(result.confident ? 'erase' : 'restore'); refreshButtons(); render(); $('done').focus({ preventScroll: true });
+    say(!result.confident ? 'No clear subject was found. Paint over what you want to keep with "Bring back", or try another photo.'
+      : size.scaled ? `This photo is very large, so it was reduced to ${size.w} × ${size.h} pixels.` : '');
+  } catch (e) {
+    console.error(e);
+    back('The background could not be removed. If this is your first visit, check your internet connection and try again.');
+  }
+}
+function startNote(text) {
+  let p = $('startNote');
+  if (!p) { p = Object.assign(document.createElement('p'), { id: 'startNote' }); p.setAttribute('role', 'alert'); $('start').append(p); }
+  p.textContent = text; p.hidden = !text;
+}
+
+function pixels(source, w, h) {
+  const c = make(w, h), x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high'; x.drawImage(source, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+}
+
+async function cutOut(photo) {
+  const { width: W, height: H } = photo;
+  const raw = await findSubject(toModelInput(pixels(photo, MODEL_SIZE, MODEL_SIZE)), MODEL_SIZE);
+  const { mask, confident } = normaliseMask(raw);
+  const s = Math.min(1, EDGE_SIDE / Math.max(W, H)), w = Math.max(1, Math.round(W * s)), h = Math.max(1, Math.round(H * s));
+  const { a, b } = edgeCoefficients(toGray(pixels(photo, w, h)), resizeMask(mask, MODEL_SIZE, MODEL_SIZE, w, h), w, h, Math.max(2, Math.round(Math.max(w, h) / 130)), 0.0015);
+  const ctx = photo.getContext('2d'), data = ctx.getImageData(0, 0, W, H);
+  applyCutout(data.data, W, H, a, b, w, h);
+  const canvas = make(W, H); canvas.getContext('2d').putImageData(data, 0, 0);
+  return { canvas, confident };
+}
+
+/* ---------- drawing ---------- */
+function backdrop() {
+  if (st.bg === 'white') return '#ffffff';
+  if (st.bg === 'color') return $('color').value;
+  if (st.bg === 'image') return st.bgImage;
+  if (st.bg !== 'blur') return null;
+  if (!st.blur) {
+    const s = 160 / Math.max(st.w, st.h), w = Math.max(1, Math.round(st.w * s)), h = Math.max(1, Math.round(st.h * s));
+    const cut = pixels(st.cut, w, h), alpha = new Float32Array(w * h);
+    for (let i = 0; i < alpha.length; i++) alpha[i] = cut[i * 4 + 3] / 255;
+    st.blur = make(w, h);
+    st.blur.getContext('2d').putImageData(new ImageData(blurBackdrop(pixels(st.photo, w, h), alpha, w, h, 4), w, h), 0, 0);
+  }
+  return st.blur;
+}
+/** Draws the finished picture. The context is already scaled so that 1 unit = 1 photo pixel. */
+function paint(ctx) {
+  const bg = backdrop();
+  if (typeof bg === 'string') { ctx.fillStyle = bg; ctx.fillRect(0, 0, st.w, st.h); }
+  else if (bg) { const r = coverRect(bg.width, bg.height, st.w, st.h); ctx.drawImage(bg, r.x, r.y, r.w, r.h, 0, 0, st.w, st.h); }
+  ctx.drawImage(st.cut, 0, 0);
+}
+let frame = 0;
+function render() { frame ||= requestAnimationFrame(() => { frame = 0; draw(); }); }
+function draw() {
+  if (!st.cut || $('editor').hidden) return;
+  const v = $('view'), room = $('stage').clientWidth - 2, dpr = Math.min(2, devicePixelRatio || 1);
+  const cssH = Math.min(room * st.h / st.w, Math.max(260, innerHeight * 0.62)), cssW = cssH * st.w / st.h;
+  v.style.width = cssW + 'px'; v.style.height = cssH + 'px';
+  const W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
+  if (v.width !== W || v.height !== H) { v.width = W; v.height = H; }
+  const ctx = v.getContext('2d'), z = W / st.w * st.view.zoom;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(z, 0, 0, z, -st.view.x * z, -st.view.y * z); ctx.imageSmoothingQuality = 'high';
+  if (st.original) ctx.drawImage(st.photo, 0, 0); else paint(ctx);
+}
+
+/* ---------- brush ---------- */
+const cssScale = () => $('view').clientWidth / st.w * st.view.zoom;    // screen pixels per photo pixel
+function at(e) {
+  const r = $('view').getBoundingClientRect(), s = cssScale();
+  return { x: st.view.x + (e.clientX - r.left - 1) / s, y: st.view.y + (e.clientY - r.top - 1) / s };
+}
+function dab(x, y, r) {
+  const d = Math.max(2, Math.ceil(r * 2)), left = Math.round(x - d / 2), top = Math.round(y - d / 2), ctx = st.cut.getContext('2d');
+  if (stamp.width !== d) { stamp.width = d; stamp.height = d; }
+  const s = stamp.getContext('2d'), g = s.createRadialGradient(d / 2, d / 2, 0, d / 2, d / 2, d / 2);
+  g.addColorStop(0, '#000'); g.addColorStop(0.75, '#000'); g.addColorStop(1, 'transparent');
+  s.globalCompositeOperation = 'copy'; s.fillStyle = g; s.fillRect(0, 0, d, d);
+  if (st.tool === 'restore') { s.globalCompositeOperation = 'source-in'; s.drawImage(st.photo, -left, -top); }
+  ctx.globalCompositeOperation = st.tool === 'erase' ? 'destination-out' : 'source-over';
+  ctx.drawImage(stamp, left, top); ctx.globalCompositeOperation = 'source-over';
+}
+let stroke = null;
+function strokeTo(p) {
+  const r = stroke.r, dx = p.x - stroke.x, dy = p.y - stroke.y, steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / Math.max(1, r * 0.25)));
+  for (let i = 1; i <= steps; i++) dab(stroke.x + dx * i / steps, stroke.y + dy * i / steps, r);
+  stroke.x = p.x; stroke.y = p.y;
+  stroke.x0 = Math.min(stroke.x0, p.x - r - 2); stroke.y0 = Math.min(stroke.y0, p.y - r - 2); stroke.x1 = Math.max(stroke.x1, p.x + r + 2); stroke.y1 = Math.max(stroke.y1, p.y + r + 2);
+  render();
+}
+function endStroke() {
+  if (!stroke) return;
+  const s = stroke; stroke = null;
+  if (s.pan) return;
+  const x = Math.max(0, Math.floor(s.x0)), y = Math.max(0, Math.floor(s.y0)), w = Math.min(st.w, Math.ceil(s.x1)) - x, h = Math.min(st.h, Math.ceil(s.y1)) - y;
+  if (w <= 0 || h <= 0) return;
+  const p = st.prev.getContext('2d');
+  st.undo.push({ x, y, data: p.getImageData(x, y, w, h) });
+  let bytes = st.undo.reduce((n, u) => n + u.data.data.length, 0);
+  while (st.undo.length > UNDO_LIMIT || (bytes > UNDO_BYTES && st.undo.length > 1)) bytes -= st.undo.shift().data.data.length;
+  p.clearRect(x, y, w, h); p.drawImage(st.cut, x, y, w, h, x, y, w, h);
+  st.blur = null; refreshButtons(); render();
+}
+function undo() {
+  const u = st.undo.pop(); if (!u) return;
+  for (const c of [st.cut, st.prev]) c.getContext('2d').putImageData(u.data, u.x, u.y);
+  st.blur = null; refreshButtons(); render();
+}
+function ring(e) {
+  const on = e && st.tool !== 'move' && !st.original && e.pointerType !== 'touch', r = $('ring');
+  r.hidden = !on; if (!on) return;
+  const box = $('stage').getBoundingClientRect(), d = +$('brush').value;
+  r.style.width = r.style.height = d + 'px'; r.style.transform = `translate(${e.clientX - box.left - d / 2}px,${e.clientY - box.top - d / 2}px)`;
+}
+
+/* ---------- controls ---------- */
+function setTool(t) { st.tool = t; st.original = false; refreshButtons(); render(); }
+function refreshButtons() {
+  document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === st.tool));
+  document.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === st.bg));
+  $('compare').setAttribute('aria-pressed', st.original); $('undo').disabled = !st.undo.length;
+  $('in').disabled = st.view.zoom >= 8; $('out').disabled = st.view.zoom <= 1;
+  $('color').hidden = st.bg !== 'color'; $('save').textContent = st.bg === 'none' ? 'Download PNG' : 'Download JPEG';
+  $('view').style.cursor = st.tool === 'move' ? 'grab' : 'crosshair';
+}
+function zoomBy(f, p = { x: st.view.x + st.w / st.view.zoom / 2, y: st.view.y + st.h / st.view.zoom / 2 }) {
+  const zoom = Math.min(8, Math.max(1, st.view.zoom * f)), k = st.view.zoom / zoom;
+  st.view = clampView({ zoom, x: p.x - (p.x - st.view.x) * k, y: p.y - (p.y - st.view.y) * k }, st.w, st.h);
+  refreshButtons(); render();
+}
+function setBackground(bg) { st.bg = bg; st.original = false; refreshButtons(); render(); }
+
+async function save() {
+  let box = { x: 0, y: 0, w: st.w, h: st.h };
+  if ($('crop').checked) {
+    box = visibleBounds(st.cut.getContext('2d').getImageData(0, 0, st.w, st.h).data, st.w, st.h);
+    if (!box) { say('Everything has been erased, so there is nothing to save.'); return; }
+  }
+  const c = make(box.w, box.h), ctx = c.getContext('2d'), png = st.bg === 'none';
+  ctx.imageSmoothingQuality = 'high'; ctx.translate(-box.x, -box.y); paint(ctx);
+  const blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.93));
+  if (!blob) { say('This photo is too large for your browser to save. Try a smaller one.'); return; }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: outputName(st.name, png ? 'png' : 'jpg') });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say(`Saved ${a.download} (${c.width} × ${c.height} pixels).`);
+}
+
+function wire() {
+  $('file').addEventListener('change', e => { open(e.target.files[0]); e.target.value = ''; });
+  const drop = $('drop');
+  document.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('sb-over'); });
+  document.addEventListener('dragleave', () => drop.classList.remove('sb-over'));
+  document.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('sb-over'); open(e.dataTransfer.files[0]); });
+  document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files ?? [])].find(x => x.type.startsWith('image/')); if (f) open(f); });
+  $('another').addEventListener('click', () => $('file').click());
+
+  document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  document.querySelectorAll('[data-bg]').forEach(b => b.addEventListener('click', () => { if (b.dataset.bg === 'image') $('bgfile').click(); else setBackground(b.dataset.bg); }));
+  $('color').addEventListener('input', render);
+  $('bgfile').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const b = await createImageBitmap(f, { imageOrientation: 'from-image' }), s = fitPixels(b.width, b.height);
+      st.bgImage = make(s.w, s.h); st.bgImage.getContext('2d').drawImage(b, 0, 0, s.w, s.h); b.close(); setBackground('image');
+    } catch { say('That background picture could not be opened.'); }
+  });
+  $('undo').addEventListener('click', undo);
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !$('editor').hidden) { e.preventDefault(); undo(); } });
+  $('in').addEventListener('click', () => zoomBy(1.6)); $('out').addEventListener('click', () => zoomBy(1 / 1.6));
+  $('compare').addEventListener('click', () => { st.original = !st.original; refreshButtons(); render(); });
+  $('save').addEventListener('click', save);
+  addEventListener('resize', render);
+
+  const v = $('view');
+  v.addEventListener('pointerdown', e => {
+    if (stroke || e.button) return;
+    e.preventDefault(); v.setPointerCapture(e.pointerId);
+    if (st.tool === 'move') { stroke = { pan: true, id: e.pointerId, cx: e.clientX, cy: e.clientY, x: st.view.x, y: st.view.y }; return; }
+    if (st.original) { st.original = false; refreshButtons(); }
+    const p = at(e), r = +$('brush').value / 2 / cssScale();
+    stroke = { id: e.pointerId, r, x: p.x, y: p.y, x0: p.x, y0: p.y, x1: p.x, y1: p.y }; strokeTo(p);
+  });
+  v.addEventListener('pointermove', e => {
+    ring(e);
+    if (!stroke || e.pointerId !== stroke.id) return;
+    if (stroke.pan) { const s = cssScale(); st.view = clampView({ zoom: st.view.zoom, x: stroke.x - (e.clientX - stroke.cx) / s, y: stroke.y - (e.clientY - stroke.cy) / s }, st.w, st.h); render(); }
+    else strokeTo(at(e));
+  });
+  for (const t of ['pointerup', 'pointercancel']) v.addEventListener(t, e => { if (stroke?.id === e.pointerId) endStroke(); });
+  v.addEventListener('pointerleave', () => ring(null));
+  v.addEventListener('wheel', e => { if (!e.ctrlKey && st.view.zoom === 1 && e.deltaY > 0) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, at(e)); }, { passive: false });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; });   // shown once everything, AI included, is saved
+  }
+  $('drop').addEventListener('pointerenter', () => { prepare().catch(() => {}); }, { once: true });   // get a head start
+}
+if (typeof document !== 'undefined') wire();
