@@ -26,7 +26,7 @@ function shell({ title, desc, root, body, hero = '' }) {
 <link rel="stylesheet" href="${root}site.css"></head><body data-root="${root}">
 <div class="navwrap"><nav class="nav" aria-label="Main"><a class="brand" href="${root}" aria-label="SolversBoard Open home"><img src="${root}icons/solversboard-wordmark.webp" alt="SolversBoard" width="104" height="32"><span>Open</span></a><a href="${root}about/">About</a><a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a><a class="main-link" href="${MAIN}">SolversBoard ↗</a></nav></div>
 ${hero}<main class="main">${body}</main>
-<footer><div class="in"><div class="ask"><div><h2>Missing an app?</h2><p>Tell us the everyday problem. Good ideas join the wall.</p></div><a class="btn-light" href="${REPO}/issues/new?template=app-request.yml">Request an app</a></div>
+<footer><div class="in"><div class="ask"><div><h2>Missing an app?</h2><p>Tell us the everyday problem. Good ideas join the wall.</p></div><a class="btn-ask" href="${REPO}/issues/new?template=app-request.yml">Request an app</a></div>
 <p class="fine">SolversBoard Open · MIT licensed · No accounts, no ads, no tracking.<br>A project of the <a href="${MAIN}">SolversBoard</a> family, on separate infrastructure.</p></div></footer>
 </body></html>`;
 }
@@ -37,7 +37,7 @@ export function build() {
   writeFileSync(join(DIST, 'site.css'), css);
   cpSync(join(ROOT, 'site/assets/site.js'), join(DIST, 'site.js'));
   cpSync(join(ROOT, 'site/assets/icons'), join(DIST, 'icons'), { recursive: true });
-  writeFileSync(join(DIST, 'site.webmanifest'), JSON.stringify({ name: 'SolversBoard Open', short_name: 'SB Open', description: 'Free, private, open-source apps for everyday problems.', start_url: './', scope: './', display: 'standalone', background_color: '#f8fafc', theme_color: '#7c3aed', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
+  writeFileSync(join(DIST, 'site.webmanifest'), JSON.stringify({ name: 'SolversBoard Open', short_name: 'SB Open', description: 'Free, private, open-source apps for everyday problems.', start_url: './', scope: './', display: 'standalone', background_color: '#ffffff', theme_color: '#7c3aed', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
 
   const apps = [];
   for (const slug of listApps()) {

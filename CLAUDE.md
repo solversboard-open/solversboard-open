@@ -15,7 +15,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - **No backend or database** for the apps or the directory.
 - **Dependencies:** plain HTML/CSS/JS, no build step, no framework. A library may be vendored only when re-implementing it would be unreasonable, and it must be declared in the app's `vendor.json` (name, version, licence, source, why, sha256) and justified in the app README. CI verifies checksums. Currently vendored: pdf-lib (MIT) and pdf.js (Apache-2.0) in `pdf-toolkit`.
 - **Honesty:** only mark an app `stable` when it is functional, tested, documented and works offline. Say plainly what an app can't do. For rules that change by country (passport photo sizes etc.), tell users to check the official source.
-- **Design:** one purple brand (`--sb-purple`), shared CSS only in `packages/ui/open.css`. Mobile first (no sideways scroll at 360px), keyboard accessible.
+- **Design:** one purple brand (`--sb-purple`), shared CSS only in `packages/ui/open.css`. Mobile first (no sideways scroll at 360px), keyboard accessible. The directory site is always white-background (no dark mode, no purple bands) with purple as the accent: owner's choice.
 
 ## Repo layout
 - `apps/<slug>/`: one folder per app (`index.html`, `app.js` and optional `logic.js`, `app.json`, `README.md`, `manifest.webmanifest`, `sw.js`, `open.css`, `app.test.mjs`, optional `vendor/` + `vendor.json`).
