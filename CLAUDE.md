@@ -36,14 +36,14 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 ## How apps are packaged
 - Online: the app folder is copied to `dist/launch/<slug>/` (ES modules over http are fine).
 - Portable zip: `scripts/release-apps.mjs` zips each app and **bundles module scripts into a single classic `app.bundle.js`** (`scripts/bundle-classic.mjs`), because browsers block ES modules on `file://`. Only named imports/exports of `./files` are supported in `app.js`/`logic.js`; no `export default`, no `import.meta`. Vendor `<script>` tags stay classic.
-- Downloads are **GitHub Releases** (tag `<slug>-v<version>`, zip + sha256), not files on the website, to keep Vercel storage small. Bump `version` in `app.json` to publish a new release. The release workflow can also be run by hand.
+- Downloads are **GitHub Releases** (tag `<slug>-v<version>`, zip + sha256), not files on the website, to keep Vercel storage small. Bump `version` in `app.json` to publish a new release, and always bump the `CACHE` version in the app's `sw.js` with it (apps are cache-first, so returning visitors keep the old files otherwise). The release workflow can also be run by hand.
 - The site's service worker caches the directory for offline use.
 - **Logos/icons** live once on the site at `/icons/` (from `site/assets/icons/`, taken from the main SolversBoard brand). Apps reference them by absolute path (`/icons/icon-96.png` favicon, `/icons/icon-192.png` and `/icons/icon-512.png` in `manifest.webmanifest`), so they are not copied into each app. The source logos have solid white backgrounds, so they sit on white (nav bar, About card), never directly on purple. App headers link back to open.solversboard.com; the site links to https://solversboard.com in the nav, footer and About page.
 
 ## Current apps
-- `bulk-image-resizer` 1.0.0 (beta): resize/compress batches in the browser, zip download.
-- `passport-photo-generator` 0.1.0 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
-- `pdf-toolkit` 0.1.0 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
+- `bulk-image-resizer` 1.0.1 (beta): resize/compress batches in the browser, zip download.
+- `passport-photo-generator` 0.1.1 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
+- `pdf-toolkit` 0.1.1 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
 
 ## Roadmap (initial ten, in `site/roadmap.json`)
 Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit. Next candidates: Image Background Remover, Universal File Converter, Audio/Video Noise Remover, Universal Video Compressor, Offline Transcription, Screen Recorder and Screenshot Editor, AI Photo Naturalizer. Heavy AI/media apps need models (hosted on Hugging Face/GitHub, cached offline) and sometimes the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
