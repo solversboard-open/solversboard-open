@@ -6,6 +6,7 @@ import { ROOT, APPS_DIR, listApps, validateApp } from '../scripts/lib.mjs';
 import { md } from './markdown.mjs';
 
 const REPO = 'https://github.com/solversboard-open/solversboard-open';
+const MAIN = 'https://solversboard.com';
 const DIST = join(ROOT, 'dist');
 const categories = JSON.parse(readFileSync(join(ROOT, 'site/categories.json'), 'utf8'));
 const roadmap = JSON.parse(readFileSync(join(ROOT, 'site/roadmap.json'), 'utf8'));
@@ -20,10 +21,11 @@ function walk(dir, acc = []) {
 function shell({ title, desc, root, body, hero = '' }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="${root}icons/icon-96.png"><link rel="apple-touch-icon" href="${root}icons/icon-192.png"><link rel="manifest" href="${root}site.webmanifest">
 <link rel="stylesheet" href="${root}site.css"></head><body data-root="${root}">
-<div class="navwrap"><nav class="nav" aria-label="Main"><a href="${root}">SolversBoard Open</a><a href="${root}about/">About</a><a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a></nav></div>
+<div class="navwrap"><nav class="nav" aria-label="Main"><a class="brand" href="${root}" aria-label="SolversBoard Open home"><img src="${root}icons/solversboard-wordmark.webp" alt="SolversBoard" width="104" height="32"><span>Open</span></a><a href="${root}about/">About</a><a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a><a class="main-link" href="${MAIN}">SolversBoard ↗</a></nav></div>
 ${hero}<main class="main">${body}</main>
-<footer>SolversBoard Open · MIT licensed · No accounts, no ads, no tracking. <a href="https://solversboard.com">SolversBoard</a></footer>
+<footer>SolversBoard Open · MIT licensed · No accounts, no ads, no tracking.<br>A project of the <a href="${MAIN}">SolversBoard</a> family, on separate infrastructure.</footer>
 </body></html>`;
 }
 
@@ -32,6 +34,8 @@ export function build() {
   mkdirSync(DIST, { recursive: true });
   writeFileSync(join(DIST, 'site.css'), css);
   cpSync(join(ROOT, 'site/assets/site.js'), join(DIST, 'site.js'));
+  cpSync(join(ROOT, 'site/assets/icons'), join(DIST, 'icons'), { recursive: true });
+  writeFileSync(join(DIST, 'site.webmanifest'), JSON.stringify({ name: 'SolversBoard Open', short_name: 'SB Open', description: 'Free, private, open-source apps for everyday problems.', start_url: './', scope: './', display: 'standalone', background_color: '#f8fafc', theme_color: '#7c3aed', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
 
   const apps = [];
   for (const slug of listApps()) {
@@ -82,12 +86,12 @@ ${m.models?.length ? `<div class="card"><b>Models</b><ul>${m.models.map(x => `<l
 <p>SolversBoard Open is an open-source collection of small, practical apps that solve everyday problems. The goal is 1,000+ apps, all free to use, with public source code.</p>
 <h2>Our promises</h2><ul><li>No registration, ads, usage limits or subscriptions.</li><li>Private by default: your files are processed on your device.</li><li>Works offline wherever possible.</li><li>Plain, lightweight code you can read, change and share (MIT licence).</li></ul>
 <h2>Take part</h2><p><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}">Source on GitHub</a></p>
-<p class="muted">SolversBoard Open and <a href="https://solversboard.com">SolversBoard</a> share a brand and a mission, and run on separate, independent infrastructure.</p>`;
+<div class="card"><img src="../icons/solversboard-wordmark.webp" alt="SolversBoard" width="156" height="48"><p style="margin-bottom:0">SolversBoard Open shares a brand and a mission with <a href="${MAIN}">SolversBoard</a>, an AI whiteboard and tutor for students, families and schools. They run on separate, independent infrastructure: nothing here depends on, or sends data to, the main product. <a href="${MAIN}">Visit SolversBoard ↗</a></p></div>`;
   mkdirSync(join(DIST, 'about'), { recursive: true });
   writeFileSync(join(DIST, 'about', 'index.html'), shell({ title: 'About · SolversBoard Open', desc: 'About SolversBoard Open', root: '../', body: about }));
 
   // Offline-capable directory
-  const swFiles = ['./', 'index.html', 'site.css', 'site.js', 'index.json'];
+  const swFiles = ['./', 'index.html', 'site.css', 'site.js', 'index.json', 'icons/solversboard-wordmark.webp'];
   writeFileSync(join(DIST, 'sw.js'), `const C='sb-open-site-${Date.now()}';const F=${JSON.stringify(swFiles)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('sb-open-site-')).map(x=>caches.delete(x)))));self.clients.claim();});

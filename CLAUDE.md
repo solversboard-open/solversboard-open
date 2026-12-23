@@ -38,6 +38,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - Portable zip: `scripts/release-apps.mjs` zips each app and **bundles module scripts into a single classic `app.bundle.js`** (`scripts/bundle-classic.mjs`), because browsers block ES modules on `file://`. Only named imports/exports of `./files` are supported in `app.js`/`logic.js`; no `export default`, no `import.meta`. Vendor `<script>` tags stay classic.
 - Downloads are **GitHub Releases** (tag `<slug>-v<version>`, zip + sha256), not files on the website, to keep Vercel storage small. Bump `version` in `app.json` to publish a new release. The release workflow can also be run by hand.
 - The site's service worker caches the directory for offline use.
+- **Logos/icons** live once on the site at `/icons/` (from `site/assets/icons/`, taken from the main SolversBoard brand). Apps reference them by absolute path (`/icons/icon-96.png` favicon, `/icons/icon-192.png` and `/icons/icon-512.png` in `manifest.webmanifest`), so they are not copied into each app. The source logos have solid white backgrounds, so they sit on white (nav bar, About card), never directly on purple. App headers link back to open.solversboard.com; the site links to https://solversboard.com in the nav, footer and About page.
 
 ## Current apps
 - `bulk-image-resizer` 1.0.0 (beta): resize/compress batches in the browser, zip download.
