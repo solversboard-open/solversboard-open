@@ -7,7 +7,7 @@ const name = (b, p) => String.fromCharCode(b[p], b[p + 1], b[p + 2], b[p + 3]);
 export function box(type, ...parts) { const body = join(parts); return join([int(body.length + 8, 4), text(type), body]); }
 
 /** Boxes inside a box: [{ type, data (contents), whole }]. */
-function boxes(b, p = 0) {
+export function boxes(b, p = 0) {
   const out = [];
   while (p + 8 <= b.length) {
     let size = u32(b, p), head = 8; if (size === 1) { size = u64(b, p + 8); head = 16; } if (size === 0) size = b.length - p;

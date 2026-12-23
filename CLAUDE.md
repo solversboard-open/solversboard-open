@@ -21,6 +21,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 ## Repo layout
 - `apps/<slug>/`: one folder per app (`index.html`, `app.js` and optional `logic.js`, `app.json`, `README.md`, `manifest.webmanifest`, `sw.js`, `open.css`, `app.test.mjs`, optional `vendor/` + `vendor.json`).
 - `packages/ui/open.css`: shared design; `npm run sync-ui` copies it into every app. Edit only the source.
+- `packages/media/`: shared MP4/WebM reading, writing and sound encoding. `npm run sync-ui` copies it into every app that has a `media.js`. Edit only the source.
 - `packages/template/`: scaffold used by `npm run new-app -- <slug> "<Name>" "<tagline>"`.
 - `schema/app.schema.json`: manifest schema. `scripts/`: tooling. `tests/`: framework tests.
 - `site/`: the directory generator (`node site/build.mjs` writes `dist/`). Search runs in the browser. Roadmap cards come from `site/roadmap.json`; categories from `site/categories.json`. Home page and wall-of-blocks icons come from `site/app-icons.mjs` (add an entry per app, otherwise the category icon is used); the wall and its counts are generated from the real app list.
@@ -47,10 +48,11 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - `pdf-toolkit` 0.1.4 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
 - `background-remover` 0.2.0 (beta): automatic first cut-out with GrabCut (`cut.js`, a colour-statistics + minimum-cut algorithm, no AI), keep/remove scribbles, exact brush, transparent/white/colour/blur/picture backgrounds. Not yet: batches.
 - `screen-recorder` 0.1.0 (beta): screen recording (mic, computer sound, camera corner, pause; MP4 or WebM with length written in), screenshot capture and editor (arrows, text, numbers, pixelate, black out, crop). Not yet: video trimming. Recording is desktop browsers only.
-- `noise-remover` 0.1.0 (beta): steady-noise removal for sound and video (`clean.js`, spectral method, no AI), hum filter, before/after listening. Videos: only the sound track is replaced; `mp4.js`/`webm.js` are our own readers/writers, reusable for the video compressor and file converter. Not yet: sudden noises.
+- `noise-remover` 0.1.0 (beta): steady-noise removal for sound and video (`clean.js`, spectral method, no AI), hum filter, before/after listening. Videos: only the sound track is replaced; `mp4.js`/`webm.js` are our own readers/writers, shared through `packages/media`. Not yet: sudden noises.
+- `video-compressor` 0.1.0 (beta): WebCodecs re-encoding to H.264 MP4 or VP9 WebM, quality presets or fit-a-size, picture size, frame rate, mute. Not yet: batches, trimming.
 
 ## Roadmap (initial ten, in `site/roadmap.json`)
-Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover, Screen Recorder and Screenshot Editor, Noise Remover. Next candidates: Universal File Converter, Universal Video Compressor. (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
+Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover, Screen Recorder and Screenshot Editor, Noise Remover, Universal Video Compressor. Next: Universal File Converter (last of the initial list; plan new ideas after it). (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
 
 ## Still to do
 - Confirm CI and the release workflow run green on GitHub (Actions tab); run **Release apps** so Download buttons work.

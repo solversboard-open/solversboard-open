@@ -2,7 +2,7 @@
 import { withSound } from './media.js';
 
 const RATE = 48000, FRAME = { aac: 1024, opus: 960 };
-const settings = (codec, channels) => ({ codec: codec === 'aac' ? 'mp4a.40.2' : 'opus', sampleRate: RATE, numberOfChannels: channels, bitrate: channels === 2 ? 160000 : 96000 });
+const settings = (codec, channels, bitrate) => ({ codec: codec === 'aac' ? 'mp4a.40.2' : 'opus', sampleRate: RATE, numberOfChannels: channels, bitrate: bitrate ?? (channels === 2 ? 160000 : 96000) });
 
 /** 'aac' or 'opus', whichever this browser can make first, or null. */
 export async function pickCodec(wanted, channels) {
@@ -11,10 +11,10 @@ export async function pickCodec(wanted, channels) {
   return null;
 }
 
-async function pack(ch, codec, progress = () => {}) {
+async function pack(ch, codec, progress = () => {}, bitrate) {
   const channels = ch.length, total = ch[0].length, packets = []; let config = null, failed = null;
   const enc = new AudioEncoder({ error: e => { failed = e; }, output: (chunk, meta) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); packets.push(b); const d = meta?.decoderConfig?.description; if (d && !config) config = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); } });
-  enc.configure(settings(codec, channels));
+  enc.configure(settings(codec, channels, bitrate));
   const step = FRAME[codec] * 40, end = total + 5 * FRAME[codec];                      // silence at the end pushes out the last bit of sound
   for (let at = 0; at < end && !failed; at += step) {
     const n = Math.min(step, end - at), data = new Float32Array(n * channels);
@@ -37,8 +37,9 @@ async function measureDelay(channels) {
   return best > 5 ? where : 1024;
 }
 
-export async function encode(ch, codec, progress) {
-  const s = await pack(ch, codec, progress);
+/** bitrate: bits per second, or nothing for good quality. */
+export async function encode(ch, codec, progress, bitrate) {
+  const s = await pack(ch, codec, progress, bitrate);
   s.skip = codec === 'aac' ? await measureDelay(ch.length).catch(() => 1024) : s.config?.length >= 12 ? s.config[10] | s.config[11] << 8 : 312;
   return s;
 }

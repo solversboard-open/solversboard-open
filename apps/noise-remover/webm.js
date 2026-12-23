@@ -2,7 +2,7 @@
 import { Reader, Sink, join, int, text } from './bytes.js';
 
 const HEAD = [0x1a, 0x45, 0xdf, 0xa3];
-const num = b => b.reduce((n, v) => n * 256 + v, 0);
+export const num = b => b.reduce((n, v) => n * 256 + v, 0);
 function float(b) { const v = new DataView(b.buffer, b.byteOffset, b.length); return b.length === 4 ? v.getFloat32(0) : b.length === 8 ? v.getFloat64(0) : 0; }
 /** Reads an element's name and size at p. */
 function header(b, p) {
@@ -10,7 +10,7 @@ function header(b, p) {
   let size = b[p + il] & (0xff >> sl), open = size === (0xff >> sl); for (let i = 1; i < sl; i++) { const v = b[p + il + i]; size = size * 256 + v; open &&= v === 0xff; }
   return { id: num(b.subarray(p, p + il)), size: open ? Infinity : size, head: il + sl };
 }
-function children(b) { const out = []; for (let p = 0; p < b.length;) { const h = header(b, p); if (!h) break; const end = Math.min(b.length, p + h.head + h.size); out.push({ id: h.id, data: b.subarray(p + h.head, end), at: p + h.head }); p = end; } return out; }
+export function children(b) { const out = []; for (let p = 0; p < b.length;) { const h = header(b, p); if (!h) break; const end = Math.min(b.length, p + h.head + h.size); out.push({ id: h.id, data: b.subarray(p + h.head, end), at: p + h.head }); p = end; } return out; }
 
 /** Returns null when the file is not WebM or MKV. */
 export async function readWebm(file, progress = () => {}) {

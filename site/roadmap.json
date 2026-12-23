@@ -1,5 +1,4 @@
 [
-  {"slug":"video-compressor","name":"Universal Video Compressor","tagline":"Shrink any video to share easily without losing quality","category":"video-processing"},
   {"slug":"pdf-toolkit","name":"PDF Toolkit","tagline":"Merge, split, compress and watermark PDFs on your device","category":"pdf-documents"},
   {"slug":"passport-photo-generator","name":"Passport Photo Generator","tagline":"Make correctly sized passport and ID photos at home","category":"image-processing"},
   {"slug":"file-converter","name":"Universal File Converter","tagline":"Convert images, documents, audio and video between formats","category":"file-management"},

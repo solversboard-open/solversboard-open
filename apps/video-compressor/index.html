@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Video Compressor · SolversBoard Open</title>
+<meta name="description" content="Shrink big videos so they are easy to send and store">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0;align-items:center}
+ .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
+ .chip{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible,summary:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ h2{overflow-wrap:anywhere}
+ .stack{display:grid;gap:18px;margin-top:16px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px;margin-top:14px}
+ .check{display:flex;gap:10px;align-items:flex-start;min-height:32px}
+ .check input{width:20px;height:20px;margin:2px 0 0;flex:none}
+ summary{cursor:pointer;font-weight:600;min-height:32px}
+ #fit{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+ #limit{width:110px}
+ #guess{font-weight:600;margin:0}
+ video{display:block;width:100%;max-height:65vh;border-radius:12px;background:#111;margin-top:14px}
+ .sizes{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin:0 0 4px;font-variant-numeric:tabular-nums}
+ .sizes i{display:block;height:16px;border-radius:6px;background:#d5c7f5;min-width:4px}
+ .sizes i.new{background:var(--sb-purple)}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Universal Video Compressor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <p id="msg" class="sb-banner" role="status" hidden></p>
+
+  <section class="sb-card" id="start">
+    <h2 style="margin-top:0">Add a video</h2>
+    <label class="sb-drop" id="drop">
+      <input type="file" id="file" accept="video/*,.mkv">
+      <strong>Drop a video here</strong>, or tap to choose<br>
+      <span class="sb-muted">MP4, MOV, WebM or MKV. Nothing is uploaded.</span>
+    </label>
+  </section>
+
+  <section class="sb-card" id="opening" hidden><p style="margin:0" role="status"><strong id="openingText">Opening…</strong></p></section>
+
+  <section class="sb-card" id="setup" hidden>
+    <h2 id="title" tabindex="-1" style="margin-top:0;outline:0"></h2>
+    <p class="sb-muted" id="facts" style="margin:0"></p>
+    <div class="stack">
+      <fieldset class="chips"><legend>How small?</legend>
+        <button type="button" class="chip" data-quality="high" aria-pressed="false">Best quality</button>
+        <button type="button" class="chip" data-quality="balanced" aria-pressed="true">Balanced</button>
+        <button type="button" class="chip" data-quality="small" aria-pressed="false">Small file</button>
+        <button type="button" class="chip" data-quality="fit" aria-pressed="false">Fit a size</button>
+      </fieldset>
+      <div id="fit" hidden>
+        <label class="sb-field">Largest size in MB <input type="number" id="limit" min="1" max="4000" step="any" value="25" inputmode="decimal"></label>
+        <div class="chips" role="group" aria-label="Common sizes"><button type="button" class="chip" data-mb="10">10</button><button type="button" class="chip" data-mb="16">16</button><button type="button" class="chip" data-mb="25">25</button><button type="button" class="chip" data-mb="100">100</button></div>
+        <span class="sb-muted" style="flex-basis:100%">Many email services stop at about 25 MB. Limits change, so check the service you use.</span>
+      </div>
+      <details><summary>More choices</summary>
+        <div class="grid">
+          <label class="sb-field">Picture size <select id="short"><option value="0">Automatic</option><option value="4320">Keep as it is</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+          <label class="sb-field">Pictures per second <select id="fps"><option value="0">Keep as it is</option><option value="30">At most 30</option><option value="24">At most 24</option><option value="15">At most 15</option></select></label>
+          <label class="sb-field">File type <select id="format"><option value="mp4">MP4, plays almost anywhere</option><option value="webm">WebM, smaller but less supported</option></select></label>
+        </div>
+        <label class="check" id="muteRow" style="margin-top:14px"><input type="checkbox" id="mute"><span>Remove the sound</span></label>
+      </details>
+      <p id="guess" role="status"></p>
+      <div class="sb-row"><button class="sb-btn" id="go">Compress video</button><button class="sb-btn sb-secondary" id="another">Use a different video</button></div>
+    </div>
+  </section>
+
+  <section class="sb-card" id="working" hidden>
+    <p style="margin:0 0 10px" role="status"><strong id="step">Compressing</strong></p>
+    <div class="sb-progress" id="bar"><i></i></div>
+    <p class="sb-muted" id="left" style="margin:10px 0 16px">Keep this tab open.</p>
+    <button class="sb-btn sb-secondary" id="stop">Stop</button>
+  </section>
+
+  <section class="sb-card" id="finished" hidden>
+    <h2 id="verdict" tabindex="-1" style="margin-top:0;outline:0"></h2>
+    <div class="sizes"><span>Before</span><i id="barBefore"></i><span id="sizeBefore"></span><span>After</span><i id="barAfter" class="new"></i><span id="sizeAfter"></span></div>
+    <p class="sb-muted" id="about" style="margin:8px 0 0"></p>
+    <video id="player" controls playsinline></video>
+    <div class="sb-row" style="margin-top:18px"><button class="sb-btn" id="save">Download video</button><button class="sb-btn sb-secondary" id="retry">Try other settings</button><button class="sb-btn sb-secondary" id="next">Use a different video</button></div>
+  </section>
+
+  <p class="sb-muted">Your video never leaves this device. Watch the result before you delete the original.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
