@@ -46,9 +46,10 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - `passport-photo-generator` 0.1.4 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
 - `pdf-toolkit` 0.1.4 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
 - `background-remover` 0.2.0 (beta): automatic first cut-out with GrabCut (`cut.js`, a colour-statistics + minimum-cut algorithm, no AI), keep/remove scribbles, exact brush, transparent/white/colour/blur/picture backgrounds. Not yet: batches.
+- `screen-recorder` 0.1.0 (beta): screen recording (mic, computer sound, camera corner, pause; MP4 or WebM with length written in), screenshot capture and editor (arrows, text, numbers, pixelate, black out, crop). Not yet: video trimming. Recording is desktop browsers only.
 
 ## Roadmap (initial ten, in `site/roadmap.json`)
-Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover. Next candidates: Universal File Converter, Audio/Video Noise Remover, Universal Video Compressor, Screen Recorder and Screenshot Editor. (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
+Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover, Screen Recorder and Screenshot Editor. Next candidates: Universal File Converter, Audio/Video Noise Remover, Universal Video Compressor. (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
 
 ## Still to do
 - Confirm CI and the release workflow run green on GitHub (Actions tab); run **Release apps** so Download buttons work.

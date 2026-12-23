@@ -1,0 +1,25 @@
+{
+  "slug": "screen-recorder",
+  "name": "Screen Recorder and Screenshot Editor",
+  "tagline": "Record your screen and mark up screenshots, with no watermark",
+  "description": "Record your screen, a window or a browser tab, with your microphone, computer sound and camera if you like. Take or open a screenshot and add arrows, boxes, text, numbers and highlights, crop it, or hide private details. No watermark, no time limit, and nothing is uploaded.",
+  "category": "productivity",
+  "tags": [
+    "screen-recorder",
+    "screenshot",
+    "annotate",
+    "video",
+    "capture",
+    "webcam",
+    "blur",
+    "crop"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Recorder and Screenshot Editor · SolversBoard Open</title>
+<meta name="description" content="Record your screen and mark up screenshots, with no watermark">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0;align-items:center}
+ .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
+ .chip{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:disabled{opacity:.45;cursor:default}
+ .chip:focus-visible,.dot:focus-visible,#view:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .modes{margin-block:16px 0}
+ .modes .chip{min-height:44px;padding:0 20px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin-block:18px}
+ .check{display:flex;gap:10px;align-items:flex-start;min-height:32px}
+ .check input{width:20px;height:20px;margin:2px 0 0;flex:none}
+ .check small{display:block;color:var(--sb-muted)}
+ .live{text-align:center;padding-block:32px}
+ .clock{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+ .live .sb-row{justify-content:center;margin-top:18px}
+ .recdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sb-bad);margin-right:8px}
+ .live[data-state=paused] .recdot{background:var(--sb-muted)}
+ video{display:block;width:100%;max-height:70vh;border-radius:12px;background:#111}
+ .stage{position:relative;display:grid;justify-items:center;margin-top:16px;overflow:hidden}
+ #view{display:block;box-sizing:content-box;border:1px solid var(--sb-border);border-radius:4px;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#e9e4f5 0 25%,#fff 0 50%) 0 0/20px 20px}
+ #view[data-tool=select]{cursor:default}#view[data-tool=text]{cursor:text}
+ #typing{position:absolute;margin:0;padding:0;border:0;outline:2px dashed var(--sb-purple);background:rgba(255,255,255,.75);resize:none;overflow:hidden;white-space:pre}
+ .dot{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #8b83a0;background:var(--c);cursor:pointer;padding:0}
+ .dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--sb-purple)}
+ #anycolor{width:44px;height:38px;padding:2px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ .options{display:flex;flex-wrap:wrap;gap:16px 32px;margin-block:16px}
+ .options input[type=range]{width:180px}
+ @media (max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Screen Recorder and Screenshot Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <div class="chips modes" role="group" aria-label="What do you want to do?">
+    <button type="button" class="chip" data-mode="record" aria-pressed="true">Record screen</button>
+    <button type="button" class="chip" data-mode="shot" aria-pressed="false">Screenshot</button>
+  </div>
+  <p id="msg" class="sb-banner" role="status" hidden></p>
+
+  <div id="recordMode">
+  <section class="sb-card" id="setup">
+    <h2 style="margin-top:0">Record your screen</h2>
+    <p class="sb-muted" id="cannot" hidden>This browser can't record the screen. Phones and tablets don't allow it, so open this page on a computer. You can still use <b>Screenshot</b> above to mark up a picture from this device.</p>
+    <div id="can">
+      <div class="cols">
+        <div>
+          <label class="check"><input type="checkbox" id="mic"><span>My microphone</span></label>
+          <label class="check"><input type="checkbox" id="sound"><span>Sound from the computer<small>Chrome and Edge only. Your browser may ask you to switch it on.</small></span></label>
+          <label class="check"><input type="checkbox" id="camera"><span>My camera, in a round corner picture</span></label>
+          <label class="sb-field" id="cornerField" style="margin-top:8px" hidden>Camera corner <select id="corner"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label>
+        </div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <label class="sb-field">Quality <select id="quality"><option value="small">Small file</option><option value="normal" selected>Normal</option><option value="high">High</option></select></label>
+          <label class="sb-field">File type <select id="format"><option value="mp4">MP4 if possible, plays almost anywhere</option><option value="webm">WebM</option></select></label>
+          <label class="check"><input type="checkbox" id="count" checked><span>Count down 3 seconds first</span></label>
+        </div>
+      </div>
+      <button class="sb-btn" id="record">Choose what to record</button>
+    </div>
+  </section>
+
+  <section class="sb-card live" id="live" hidden>
+    <div id="liveText" role="status">Recording</div>
+    <div class="clock" id="clock" role="timer">0:00</div>
+    <p class="sb-muted" id="liveNote">You can switch to other windows. Keep this tab open.</p>
+    <div class="sb-row" id="liveButtons"><button class="sb-btn" id="stop">Stop</button><button class="sb-btn sb-secondary" id="pause">Pause</button></div>
+  </section>
+
+  <section class="sb-card" id="finished" hidden>
+    <h2 id="finishedTitle" tabindex="-1" style="margin-top:0;outline:0">Your recording</h2>
+    <video id="player" controls playsinline></video>
+    <p class="sb-muted" id="about"></p>
+    <div class="sb-row">
+      <button class="sb-btn" id="saveVideo">Download video</button>
+      <button class="sb-btn sb-secondary" id="still">Edit this frame as a picture</button>
+      <button class="sb-btn sb-secondary" id="again">Record again</button>
+    </div>
+  </section>
+  </div>
+
+  <div id="shotMode" hidden>
+  <section class="sb-card" id="shotStart">
+    <h2 style="margin-top:0">Get a screenshot</h2>
+    <div class="sb-row" id="grabRow" style="margin-bottom:16px">
+      <button class="sb-btn" id="grab">Capture my screen</button>
+      <label class="sb-row" style="gap:8px">Wait <select id="delay"><option value="0">no time</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+      <strong id="waiting" role="status"></strong>
+    </div>
+    <label class="sb-drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <strong>Drop a picture here</strong>, paste one, or tap to choose
+    </label>
+  </section>
+
+  <section class="sb-card" id="editor" hidden>
+    <h2 id="editorTitle" tabindex="-1" style="margin-top:0;outline:0">Mark up your screenshot</h2>
+    <div class="chips" role="group" aria-label="Tools">
+        <button type="button" class="chip" data-tool="select" aria-pressed="false">Select</button>
+        <button type="button" class="chip" data-tool="arrow" aria-pressed="true">Arrow</button>
+        <button type="button" class="chip" data-tool="line" aria-pressed="false">Line</button>
+        <button type="button" class="chip" data-tool="box" aria-pressed="false">Box</button>
+        <button type="button" class="chip" data-tool="ellipse" aria-pressed="false">Circle</button>
+        <button type="button" class="chip" data-tool="pen" aria-pressed="false">Pen</button>
+        <button type="button" class="chip" data-tool="highlight" aria-pressed="false">Highlight</button>
+        <button type="button" class="chip" data-tool="text" aria-pressed="false">Text</button>
+        <button type="button" class="chip" data-tool="step" aria-pressed="false">Numbers</button>
+        <button type="button" class="chip" data-tool="blur" aria-pressed="false">Pixelate</button>
+        <button type="button" class="chip" data-tool="hide" aria-pressed="false">Black out</button>
+        <button type="button" class="chip" data-tool="crop" aria-pressed="false">Crop</button>
+    </div>
+    <div class="options">
+      <fieldset class="chips"><legend>Colour</legend>
+          <button type="button" class="dot" data-color="#e11d48" aria-label="Red" title="Red" aria-pressed="true" style="--c:#e11d48"></button>
+          <button type="button" class="dot" data-color="#f59e0b" aria-label="Orange" title="Orange" aria-pressed="false" style="--c:#f59e0b"></button>
+          <button type="button" class="dot" data-color="#facc15" aria-label="Yellow" title="Yellow" aria-pressed="false" style="--c:#facc15"></button>
+          <button type="button" class="dot" data-color="#16a34a" aria-label="Green" title="Green" aria-pressed="false" style="--c:#16a34a"></button>
+          <button type="button" class="dot" data-color="#2563eb" aria-label="Blue" title="Blue" aria-pressed="false" style="--c:#2563eb"></button>
+          <button type="button" class="dot" data-color="#7c3aed" aria-label="Purple" title="Purple" aria-pressed="false" style="--c:#7c3aed"></button>
+          <button type="button" class="dot" data-color="#111827" aria-label="Black" title="Black" aria-pressed="false" style="--c:#111827"></button>
+          <button type="button" class="dot" data-color="#ffffff" aria-label="White" title="White" aria-pressed="false" style="--c:#ffffff"></button>
+          <input type="color" id="anycolor" value="#e11d48" aria-label="Any colour">
+      </fieldset>
+      <label class="sb-field">Size <input type="range" id="size" min="1" max="12" value="4"></label>
+    </div>
+    <div class="chips">
+      <button type="button" class="chip" id="undo" disabled>Undo</button>
+      <button type="button" class="chip" id="redo" disabled>Redo</button>
+      <button type="button" class="chip" id="delete" disabled>Delete selected</button>
+      <button type="button" class="chip" id="uncrop" hidden>Remove crop</button>
+    </div>
+    <p class="sb-muted" id="hint" style="margin:12px 0 0"></p>
+    <div class="stage" id="stage"><canvas id="view" tabindex="0" role="img" aria-label="Your screenshot with your marks"></canvas><textarea id="typing" aria-label="Text to add" spellcheck="false" wrap="off" hidden></textarea></div>
+    <div class="sb-row" style="margin-top:18px">
+      <button class="sb-btn" id="savePng">Download PNG</button>
+      <button class="sb-btn sb-secondary" id="saveJpg">Download JPEG</button>
+      <button class="sb-btn sb-secondary" id="copy">Copy picture</button>
+      <button class="sb-btn sb-secondary" id="newShot">New screenshot</button>
+    </div>
+  </section>
+  </div>
+
+  <p class="sb-muted">Recordings and screenshots stay on this device and are never uploaded. They are gone when you close this tab, so download what you want to keep.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
