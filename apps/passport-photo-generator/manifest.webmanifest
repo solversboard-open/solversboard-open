@@ -1,0 +1,10 @@
+{
+  "name": "Passport Photo Generator",
+  "short_name": "Passport Photo Generator",
+  "description": "Make correctly sized passport and ID photos at home",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#7c3aed",
+  "icons": []
+}

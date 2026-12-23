@@ -10,7 +10,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--sb-purple); }
 body { margin: 0; font-family: var(--sb-font); background: var(--sb-bg); color: var(--sb-text); line-height: 1.5; }
 .sb-wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
 .sb-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--sb-purple); color: #fff; }

@@ -1,0 +1,130 @@
+import { STANDARDS, SHEETS, DPI, mmToPx, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, formatBytes } from './logic.js';
+
+const $ = id => document.getElementById(id);
+const st = { img: null, zoom: 1, cx: 0.5, cy: 0.5 };
+const PREVIEW_H = 420;
+
+function size() {
+  const s = STANDARDS.find(x => x.id === $('std').value);
+  if (s.id === 'custom') return { w: Math.max(10, +$('cw').value || 35), h: Math.max(10, +$('ch').value || 45) };
+  return { w: s.w, h: s.h };
+}
+function adjust() { return `brightness(${$('bright').value}%) contrast(${$('contrast').value}%)`; }
+
+function drawPhoto(ctx, W, H) {
+  const r = cropRect(st.img.width, st.img.height, W, H, st.zoom, st.cx, st.cy);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.filter = adjust(); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(st.img, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
+  ctx.filter = 'none';
+}
+
+function preview() {
+  if (!st.img) return;
+  const { w, h } = size(), c = $('view');
+  const ph = PREVIEW_H, pw = Math.round(ph * (w / h));
+  c.width = pw; c.height = ph; c.style.aspectRatio = `${w} / ${h}`;
+  const ctx = c.getContext('2d'); drawPhoto(ctx, pw, ph);
+  if ($('guides').checked) {
+    ctx.strokeStyle = 'rgba(124,58,237,.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.ellipse(pw / 2, ph * 0.46, pw * 0.28, ph * 0.33, 0, 0, Math.PI * 2); ctx.stroke();   // head
+    ctx.beginPath(); ctx.moveTo(0, ph * 0.40); ctx.lineTo(pw, ph * 0.40); ctx.stroke();                       // eye line
+    ctx.setLineDash([]);
+  }
+  $('dims').textContent = `${w} × ${h} mm  ·  ${mmToPx(w)} × ${mmToPx(h)} px at ${DPI} dpi`;
+  sheetInfo();
+}
+
+function sheetInfo() {
+  const { w, h } = size(), sh = SHEETS.find(x => x.id === $('sheet').value);
+  const L = layoutSheet(sh.w, sh.h, w, h, sh);
+  $('sheetInfo').textContent = L.spots.length ? `${L.spots.length} photos fit on one sheet` : 'This photo does not fit on that sheet';
+}
+
+async function load(file) {
+  if (!file || !file.type.startsWith('image/')) { $('msg').textContent = 'Please choose a photo (JPEG, PNG or WebP).'; return; }
+  try { st.img = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { $('msg').textContent = 'That image could not be opened.'; return; }
+  st.zoom = 1; st.cx = 0.5; st.cy = 0.5; $('zoom').value = 1; $('msg').textContent = '';
+  $('editor').hidden = false; $('start').hidden = true; preview();
+}
+
+function toBlob(canvas, q) { return new Promise(res => canvas.toBlob(res, 'image/jpeg', q)); }
+
+async function encodeJpeg(canvas, q) {
+  const blob = await toBlob(canvas, q);
+  const bytes = setJpegDpi(new Uint8Array(await blob.arrayBuffer()), DPI);
+  return { size: bytes.length, blob: new Blob([bytes], { type: 'image/jpeg' }) };
+}
+
+function save(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function photoCanvas() {
+  const { w, h } = size(), c = document.createElement('canvas');
+  c.width = mmToPx(w); c.height = mmToPx(h); drawPhoto(c.getContext('2d'), c.width, c.height); return c;
+}
+
+async function downloadSingle() {
+  const c = photoCanvas(), maxKB = +$('maxkb').value || 0;
+  let res;
+  if (maxKB > 0) {
+    const fit = await fitQuality(q => encodeJpeg(c, q), maxKB * 1024);
+    if (!fit) { $('msg').textContent = `Could not get under ${maxKB} KB at this size. Try a larger limit.`; return; }
+    res = fit.result;
+  } else res = await encodeJpeg(c, 0.95);
+  save(res.blob, 'passport-photo.jpg');
+  $('msg').textContent = `Saved passport-photo.jpg (${formatBytes(res.size)}).`;
+}
+
+async function downloadSheet() {
+  const { w, h } = size(), sh = SHEETS.find(x => x.id === $('sheet').value);
+  const L = layoutSheet(sh.w, sh.h, w, h, sh);
+  if (!L.spots.length) { $('msg').textContent = 'The photo does not fit on that sheet. Choose a bigger sheet.'; return; }
+  const sc = document.createElement('canvas');
+  sc.width = mmToPx(L.width); sc.height = mmToPx(L.height);
+  const ctx = sc.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sc.width, sc.height);
+  const pc = photoCanvas();
+  for (const p of L.spots) {
+    const x = mmToPx(p.x), y = mmToPx(p.y);
+    ctx.drawImage(pc, x, y);
+    ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1; ctx.strokeRect(x - 0.5, y - 0.5, pc.width + 1, pc.height + 1); // cut guide
+  }
+  const res = await encodeJpeg(sc, 0.95);
+  save(res.blob, `passport-photos-${sh.id}.jpg`);
+  $('msg').textContent = `Saved a sheet of ${L.spots.length} photos (${formatBytes(res.size)}). Print at 100% / "actual size", then cut along the grey lines.`;
+}
+
+if (typeof document !== 'undefined') {
+  $('std').innerHTML = STANDARDS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+  $('sheet').innerHTML = SHEETS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+  $('std').addEventListener('change', () => { $('custom').hidden = $('std').value !== 'custom'; preview(); });
+  ['cw', 'ch', 'bright', 'contrast', 'guides'].forEach(id => $(id).addEventListener('input', preview));
+  $('sheet').addEventListener('change', sheetInfo);
+  $('zoom').addEventListener('input', () => { st.zoom = +$('zoom').value; const { w, h } = size(); Object.assign(st, clampCenter(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy)); preview(); });
+  $('file').addEventListener('change', e => { load(e.target.files[0]); e.target.value = ''; });
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('sb-over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('sb-over'); }));
+  drop.addEventListener('drop', e => load(e.dataTransfer.files[0]));
+  // drag to reposition
+  const v = $('view'); let drag = null;
+  v.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; v.setPointerCapture(e.pointerId); });
+  v.addEventListener('pointermove', e => {
+    if (!drag || !st.img) return;
+    const { w, h } = size(), r = cropRect(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy), box = v.getBoundingClientRect();
+    st.cx -= ((e.clientX - drag.x) / box.width) * r.sw / st.img.width;
+    st.cy -= ((e.clientY - drag.y) / box.height) * r.sh / st.img.height;
+    Object.assign(st, clampCenter(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy));
+    drag = { x: e.clientX, y: e.clientY }; preview();
+  });
+  v.addEventListener('pointerup', () => { drag = null; });
+  v.addEventListener('wheel', e => { e.preventDefault(); $('zoom').value = Math.min(3, Math.max(1, st.zoom - e.deltaY / 500)); $('zoom').dispatchEvent(new Event('input')); }, { passive: false });
+  $('dlOne').addEventListener('click', downloadSingle);
+  $('dlSheet').addEventListener('click', downloadSheet);
+  $('another').addEventListener('click', () => { st.img = null; $('editor').hidden = true; $('start').hidden = false; $('msg').textContent = ''; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => { $('offline-note').hidden = false; }).catch(() => {});
+}
