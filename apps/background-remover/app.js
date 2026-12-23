@@ -1,4 +1,4 @@
-import { WORK_SIDE, fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, toGray, edgeCoefficients, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, outputName } from './logic.js';
+import { WORK_SIDE, fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, toGray, edgeCoefficients, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, saveSize, formatBytes, outputName } from './logic.js';
 import { splitInBackground } from './engine.js';
 
 const $ = id => document.getElementById(id);
@@ -8,7 +8,7 @@ const SMART = { keep: true, remove: true };           // scribbles that re-run t
 const ADDS = { keep: true, restore: true };
 // photo: original pixels. cut: the photo with see-through areas. prev: copy of cut before the current stroke (for undo).
 // ops: every stroke so far, in photo pixels. split: the current rough subject/background map.
-const st = { name: '', w: 0, h: 0, photo: null, cut: null, prev: null, view: { zoom: 1, x: 0, y: 0 }, tool: 'remove', bg: 'none', bgImage: null, blur: null, ops: [], split: null, original: false, busy: false, job: 0 };
+const st = { name: '', w: 0, h: 0, photo: null, cut: null, prev: null, view: { zoom: 1, x: 0, y: 0 }, tool: 'remove', bg: 'none', type: 'png', bgImage: null, blur: null, ops: [], split: null, original: false, busy: false, job: 0 };
 const stamp = make(1, 1);
 
 function show(id) { for (const s of ['start', 'busy', 'editor']) $(s).hidden = s !== id; }
@@ -195,7 +195,10 @@ function refreshButtons() {
   document.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === st.bg));
   $('compare').setAttribute('aria-pressed', st.original); $('undo').disabled = st.busy || !st.ops.length; $('save').disabled = st.busy; $('stage').setAttribute('aria-busy', st.busy);
   $('in').disabled = st.view.zoom >= 8; $('out').disabled = st.view.zoom <= 1;
-  $('color').hidden = st.bg !== 'color'; $('save').textContent = st.bg === 'none' ? 'Download PNG' : 'Download JPEG';
+  $('color').hidden = st.bg !== 'color'; $('save').textContent = `Download ${TYPES[st.type].label}`; $('copy').disabled = st.busy;
+  document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === st.type));
+  $('qualityRow').hidden = st.type === 'png';
+  $('typeNote').textContent = st.type === 'png' ? 'Best quality, and can be see-through. Files are larger.' : st.type === 'webp' ? 'Small files that can be see-through. Some older programs cannot open them.' : st.bg === 'none' ? 'JPEG cannot be see-through, so the background will be white.' : 'Small files that open everywhere.';
   $('view').style.cursor = st.tool === 'move' ? 'grab' : 'crosshair';
 }
 function zoomBy(f, p = { x: st.view.x + st.w / st.view.zoom / 2, y: st.view.y + st.h / st.view.zoom / 2 }) {
@@ -205,19 +208,37 @@ function zoomBy(f, p = { x: st.view.x + st.w / st.view.zoom / 2, y: st.view.y + 
 }
 function setBackground(bg) { st.bg = bg; st.original = false; refreshButtons(); render(); }
 
-async function save() {
+const TYPES = { png: { mime: 'image/png', label: 'PNG' }, jpg: { mime: 'image/jpeg', label: 'JPEG' }, webp: { mime: 'image/webp', label: 'WebP' } };
+/** Encodes straight away. canvas.toBlob may wait until the page is idle, which can take many seconds. Null if the browser can't. */
+function encode(canvas, mime, quality) {
+  const url = canvas.toDataURL(mime, quality); if (!url.startsWith(`data:${mime}`)) return null;
+  const text = atob(url.slice(url.indexOf(',') + 1)), bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+/** The finished picture at the chosen size, or null when nothing is left. JPEG can't be see-through, so it gets white. */
+function finished(type) {
   let box = { x: 0, y: 0, w: st.w, h: st.h };
-  if ($('crop').checked) {
-    box = visibleBounds(st.cut.getContext('2d').getImageData(0, 0, st.w, st.h).data, st.w, st.h);
-    if (!box) { say('Everything has been erased, so there is nothing to save.'); return; }
-  }
-  const c = make(box.w, box.h), ctx = c.getContext('2d'), png = st.bg === 'none';
-  ctx.imageSmoothingQuality = 'high'; ctx.translate(-box.x, -box.y); paint(ctx);
-  const blob = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.93));
-  if (!blob) { say('This photo is too large for your browser to save. Try a smaller one.'); return; }
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: outputName(st.name, png ? 'png' : 'jpg') });
+  if ($('crop').checked) box = visibleBounds(st.cut.getContext('2d').getImageData(0, 0, st.w, st.h).data, st.w, st.h);
+  if (!box) { say('Everything has been erased, so there is nothing to save.'); return null; }
+  const size = saveSize(box.w, box.h, +$('size').value), c = make(size.w, size.h), ctx = c.getContext('2d');
+  if (type === 'jpg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.imageSmoothingQuality = 'high'; ctx.scale(size.w / box.w, size.h / box.h); ctx.translate(-box.x, -box.y); paint(ctx);
+  return c;
+}
+function save() {
+  const c = finished(st.type); if (!c) return;
+  const blob = encode(c, TYPES[st.type].mime, +$('quality').value);
+  if (!blob) { say('This photo is too large for your browser to save. Choose a smaller picture size.'); return; }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: outputName(st.name, st.type) });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say(`Saved ${a.download} (${c.width} × ${c.height} pixels).`);
+  say(`Saved ${a.download} (${c.width} × ${c.height} pixels, ${formatBytes(blob.size)}).`);
+}
+async function copy() {
+  const c = finished('png'); if (!c) return;
+  const blob = encode(c, 'image/png');
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); say('Copied. Paste it into a document, chat or design.'); }
+  catch { say('Your browser did not allow copying. Download the picture instead.'); }
 }
 
 function wire() {
@@ -244,6 +265,9 @@ function wire() {
   $('in').addEventListener('click', () => zoomBy(1.6)); $('out').addEventListener('click', () => zoomBy(1 / 1.6));
   $('compare').addEventListener('click', () => { st.original = !st.original; refreshButtons(); render(); });
   $('save').addEventListener('click', save);
+  document.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { st.type = b.dataset.type; refreshButtons(); }));
+  document.querySelector('[data-type=webp]').hidden = !encode(make(1, 1), 'image/webp', 0.9);      // Safari can't make WebP
+  $('copy').hidden = !(navigator.clipboard?.write && typeof ClipboardItem !== 'undefined'); $('copy').addEventListener('click', copy);
   addEventListener('resize', render);
 
   const v = $('view');

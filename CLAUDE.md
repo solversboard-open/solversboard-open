@@ -46,7 +46,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - `bulk-image-resizer` 1.0.4 (beta): resize/compress batches in the browser, zip download.
 - `passport-photo-generator` 0.2.0 (beta): crop to country sizes or exact pixels for online forms (Nigeria upload preset), print sheets, size-limited JPEG, 300 dpi.
 - `pdf-toolkit` 0.1.4 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
-- `background-remover` 0.2.0 (beta): automatic first cut-out with GrabCut (`cut.js`, a colour-statistics + minimum-cut algorithm, no AI), keep/remove scribbles, exact brush, transparent/white/colour/blur/picture backgrounds. Not yet: batches.
+- `background-remover` 0.3.0 (beta): automatic first cut-out with GrabCut (`cut.js`, a colour-statistics + minimum-cut algorithm, no AI), keep/remove scribbles, exact brush, transparent/white/colour/blur/picture backgrounds, PNG/JPEG/WebP download with size and quality, copy. Not yet: batches.
 - `screen-recorder` 0.1.0 (beta): screen recording (mic, computer sound, camera corner, pause; MP4 or WebM with length written in), screenshot capture and editor (arrows, text, numbers, pixelate, black out, crop). Not yet: video trimming. Recording is desktop browsers only.
 - `noise-remover` 0.1.0 (beta): steady-noise removal for sound and video (`clean.js`, spectral method, no AI), hum filter, before/after listening. Videos: only the sound track is replaced; `mp4.js`/`webm.js` are our own readers/writers, shared through `packages/media`. Not yet: sudden noises.
 - `video-compressor` 0.1.0 (beta): WebCodecs re-encoding to H.264 MP4 or VP9 WebM, quality presets or fit-a-size, picture size, frame rate, mute. Not yet: batches, trimming.

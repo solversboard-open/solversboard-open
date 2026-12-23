@@ -28,6 +28,7 @@
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
  .cols input[type=range]{width:100%;max-width:260px}
  #color{width:56px;height:40px;padding:2px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ .save{display:grid;gap:14px;border-top:1px solid var(--sb-border);padding-top:18px}
  @media (max-width:640px){.cols{grid-template-columns:1fr}}
 </style>
 </head>
@@ -83,10 +84,23 @@
         <button type="button" class="chip" data-bg="image" aria-pressed="false">Your picture</button>
         <input type="file" id="bgfile" accept="image/*" hidden>
       </fieldset>
+      <div class="save">
+      <fieldset class="chips"><legend>Save as</legend>
+        <button type="button" class="chip" data-type="png" aria-pressed="true">PNG</button>
+        <button type="button" class="chip" data-type="jpg" aria-pressed="false">JPEG</button>
+        <button type="button" class="chip" data-type="webp" aria-pressed="false">WebP</button>
+      </fieldset>
+      <p class="sb-muted" id="typeNote" role="status" style="margin:-6px 0 0"></p>
+      <div class="sb-row">
+        <label class="sb-field">Picture size <select id="size"><option value="0">Full size</option><option value="2048">Large, up to 2048 pixels</option><option value="1080">Medium, up to 1080 pixels</option><option value="512">Small, up to 512 pixels</option></select></label>
+        <label class="sb-field" id="qualityRow" hidden>Quality <select id="quality"><option value="0.93">High</option><option value="0.8">Medium, smaller file</option><option value="0.6">Low, smallest file</option></select></label>
+      </div>
       <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="crop" style="margin-top:5px"><span>Trim the empty space around the subject</span></label>
       <div class="sb-row">
         <button class="sb-btn" id="save">Download PNG</button>
+        <button class="sb-btn sb-secondary" id="copy">Copy picture</button>
         <button class="sb-btn sb-secondary" id="another">Use a different photo</button>
+      </div>
       </div>
     </div>
   </section>

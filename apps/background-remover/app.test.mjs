@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { segment } from './cut.js';
-import { fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, edgeCoefficients, level, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, outputName } from './logic.js';
+import { fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, edgeCoefficients, level, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, saveSize, formatBytes, outputName } from './logic.js';
 
 test('fitPixels only shrinks photos over the limit and keeps their shape', () => {
   assert.deepEqual(fitPixels(800, 600, 1e6), { w: 800, h: 600, scaled: false });
@@ -104,4 +104,9 @@ test('coverRect fills without stretching; clampView stays inside the photo', () 
 test('output name is safe and descriptive', () => {
   assert.equal(outputName('my.cat.jpg', 'png'), 'my.cat-no-background.png');
   assert.equal(outputName('', 'jpg'), 'photo-no-background.jpg');
+});
+
+test('saveSize keeps the shape and never enlarges', () => {
+  assert.deepEqual(saveSize(4000, 3000, 0), { w: 4000, h: 3000 }); assert.deepEqual(saveSize(4000, 3000, 2048), { w: 2048, h: 1536 });
+  assert.deepEqual(saveSize(300, 400, 1080), { w: 300, h: 400 }); assert.deepEqual(saveSize(5000, 1, 512), { w: 512, h: 1 }); assert.equal(formatBytes(2.5e6), '2.5 MB');
 });

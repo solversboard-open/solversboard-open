@@ -220,6 +220,12 @@ export function clampView(v, w, h) {
   return { zoom, x: Math.min(mx, Math.max(0, v.x)), y: Math.min(my, Math.max(0, v.y)) };
 }
 
+/** Output size with the longest side at most `side` (0 = full size). Never enlarges. */
+export function saveSize(w, h, side) {
+  const s = side ? Math.min(1, side / Math.max(w, h)) : 1;
+  return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) };
+}
+export const formatBytes = n => (n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + ' KB' : (n / 1e6).toFixed(1) + ' MB');
 export function outputName(name, ext) {
   return (String(name || 'photo').replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'photo') + '-no-background.' + ext;
 }
