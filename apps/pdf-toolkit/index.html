@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Toolkit · SolversBoard Open</title>
+<meta name="description" content="Merge, split, compress and watermark PDFs on your device">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+ .tabs button{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:700;cursor:pointer}
+ .tabs button[aria-selected=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+ .list li{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--sb-border);border-radius:12px}
+ .list li span.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mini{min-height:34px;min-width:34px;padding:0 8px;width:auto;border-radius:10px}
+ .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:12px 0}
+ .tile{position:relative;border:2px solid var(--sb-border);border-radius:10px;padding:6px;background:var(--sb-card);text-align:center}
+ .tile.sel{border-color:var(--sb-purple);background:var(--sb-purple-soft)}
+ .tile.del .ph,.tile.del .pg{opacity:.35}
+ .tile canvas{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:4px;transition:transform .15s}
+ .tile .pg{font-size:.75rem;color:var(--sb-muted);margin-top:4px}
+ .tile .ph{height:120px;display:grid;place-items:center;color:var(--sb-muted)}
+ .tile .acts{display:flex;justify-content:center;gap:2px;margin-top:4px;flex-wrap:wrap}
+ .tile .acts button{min-height:30px;min-width:30px;border:0;border-radius:8px;background:var(--sb-purple-soft);color:var(--sb-purple);cursor:pointer;font:inherit;font-weight:700}
+ .tile.pick{cursor:pointer}
+ .panel[hidden]{display:none}
+ .busy{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+<header class="sb-header"><h1>PDF Toolkit</h1><span class="sb-tag">SolversBoard Open</span></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <div class="tabs" role="tablist" aria-label="Tools" id="tabs"></div>
+
+  <section class="sb-card panel" id="p-merge" role="tabpanel">
+    <h2 style="margin-top:0">Merge PDFs</h2>
+    <label class="sb-drop" data-drop="merge"><input type="file" accept="application/pdf" multiple data-input="merge"><strong>Drop PDFs here</strong> or tap to choose<br><span class="sb-muted">Add two or more, put them in order, then merge.</span></label>
+    <ul class="list" id="mergeList"></ul>
+    <p class="sb-row"><button class="sb-btn" id="mergeGo" disabled>Merge into one PDF</button></p>
+  </section>
+
+  <section class="sb-card panel" id="p-split" role="tabpanel" hidden>
+    <h2 style="margin-top:0">Split or extract pages</h2>
+    <label class="sb-drop" data-drop="split"><input type="file" accept="application/pdf" data-input="split"><strong>Drop a PDF here</strong> or tap to choose</label>
+    <div id="splitBody" hidden>
+      <p class="sb-muted" id="splitInfo"></p>
+      <label class="sb-field" style="max-width:420px">Pages to keep (click pages below or type, e.g. 1-3, 5)
+        <input type="text" id="splitRange" placeholder="1-3, 5">
+      </label>
+      <div class="thumbs" id="splitThumbs"></div>
+      <p class="sb-row"><button class="sb-btn" id="splitExtract">Save selected pages as one PDF</button></p>
+      <hr style="border:0;border-top:1px solid var(--sb-border);width:100%">
+      <p class="sb-row">
+        <button class="sb-btn sb-secondary" id="splitEach">Split into single pages (.zip)</button>
+        <label class="sb-field" style="grid-auto-flow:column;align-items:center;gap:8px">or every <input type="number" id="splitN" min="1" value="5" style="width:80px"> pages
+        <button class="sb-btn sb-secondary" id="splitEveryN">Split (.zip)</button></label>
+      </p>
+    </div>
+  </section>
+
+  <section class="sb-card panel" id="p-organize" role="tabpanel" hidden>
+    <h2 style="margin-top:0">Rotate, reorder and delete pages</h2>
+    <label class="sb-drop" data-drop="organize"><input type="file" accept="application/pdf" data-input="organize"><strong>Drop a PDF here</strong> or tap to choose</label>
+    <div id="orgBody" hidden>
+      <p class="sb-muted" id="orgInfo"></p>
+      <div class="thumbs" id="orgThumbs"></div>
+      <p class="sb-row"><button class="sb-btn" id="orgSave">Save PDF</button></p>
+    </div>
+  </section>
+
+  <section class="sb-card panel" id="p-watermark" role="tabpanel" hidden>
+    <h2 style="margin-top:0">Watermark and page numbers</h2>
+    <label class="sb-drop" data-drop="watermark"><input type="file" accept="application/pdf" data-input="watermark"><strong>Drop a PDF here</strong> or tap to choose</label>
+    <div id="wmBody" hidden>
+      <p class="sb-muted" id="wmInfo"></p>
+      <div class="sb-row">
+        <label class="sb-field">Watermark text <input type="text" id="wmText" value="CONFIDENTIAL" maxlength="60"></label>
+        <label class="sb-field">Position <select id="wmMode"><option value="diagonal">Diagonal across the page</option><option value="center">Centre</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+        <label class="sb-field">Size <input type="number" id="wmSize" min="8" max="200" value="64"></label>
+        <label class="sb-field">Opacity <input type="range" id="wmOpacity" min="5" max="100" value="25"></label>
+        <label class="sb-field">Colour <input type="color" id="wmColor" value="#888888"></label>
+      </div>
+      <p><label><input type="checkbox" id="wmOn" checked> Add the watermark</label> · <label><input type="checkbox" id="wmNums"> Add page numbers ("Page 1 of 10")</label></p>
+      <p class="sb-row"><button class="sb-btn" id="wmGo">Save PDF</button></p>
+    </div>
+  </section>
+
+  <section class="sb-card panel" id="p-images" role="tabpanel" hidden>
+    <h2 style="margin-top:0">Photos to PDF</h2>
+    <label class="sb-drop" data-drop="images"><input type="file" accept="image/*" multiple data-input="images"><strong>Drop photos here</strong> or tap to choose<br><span class="sb-muted">Each photo becomes a page.</span></label>
+    <ul class="list" id="imgList"></ul>
+    <div class="sb-row">
+      <label class="sb-field">Page size <select id="imgSize"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as the photo</option></select></label>
+      <label class="sb-field">Margin <select id="imgMargin"><option value="0">None</option><option value="24" selected>Small</option><option value="48">Large</option></select></label>
+    </div>
+    <p class="sb-row"><button class="sb-btn" id="imgGo" disabled>Create PDF</button></p>
+  </section>
+
+  <section class="sb-card panel" id="p-compress" role="tabpanel" hidden>
+    <h2 style="margin-top:0">Compress a PDF</h2>
+    <label class="sb-drop" data-drop="compress"><input type="file" accept="application/pdf" data-input="compress"><strong>Drop a PDF here</strong> or tap to choose</label>
+    <div id="cmpBody" hidden>
+      <p class="sb-muted" id="cmpInfo"></p>
+      <div class="sb-row">
+        <label class="sb-field">Method
+          <select id="cmpMode"><option value="strong">Strong: shrink scanned or photo-heavy PDFs (pages become images)</option><option value="light">Light: keep text sharp, small savings</option></select>
+        </label>
+        <label class="sb-field" id="cmpQ1">Picture quality <select id="cmpQ"><option value="0.5">Smallest</option><option value="0.7" selected>Balanced</option><option value="0.85">Best</option></select></label>
+        <label class="sb-field" id="cmpQ2">Sharpness <select id="cmpDpi"><option value="100">Screen (100 dpi)</option><option value="130" selected>Good (130 dpi)</option><option value="170">Print (170 dpi)</option></select></label>
+      </div>
+      <p class="sb-muted" id="cmpNote">Strong compression turns each page into a picture, so text can no longer be selected or searched. Keep your original.</p>
+      <p class="sb-row"><button class="sb-btn" id="cmpGo">Compress</button></p>
+    </div>
+  </section>
+
+  <p id="msg" class="sb-muted" aria-live="polite" style="min-height:1.5em"></p>
+  <p class="sb-muted">Your documents never leave this device.</p>
+</main>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@ export function scanText(text, file = '') {
 function walk(dir, acc = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
-    if (statSync(p).isDirectory()) walk(p, acc);
+    if (statSync(p).isDirectory()) { if (n !== 'vendor') walk(p, acc); } // vendored libraries are covered by checksum (see validate-apps)
     else if (/\.(html|js|mjs|css|webmanifest)$/.test(n) && !n.endsWith('.test.mjs')) acc.push(p);
   }
   return acc;

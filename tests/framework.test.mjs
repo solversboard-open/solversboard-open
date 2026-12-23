@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, rmSync } from 'node:fs';
+import { existsSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { validate, schema, validateApp, ROOT, APPS_DIR } from '../scripts/lib.mjs';
 import { scanText } from '../scripts/check-privacy.mjs';
@@ -53,5 +54,22 @@ test('validateApp catches a missing file and slug mismatch', () => {
     rmSync(join(dir, 'sw.js'));
     const errs = validateApp(APPS_DIR, slug);
     assert.ok(errs.some(e => e.includes('missing file: sw.js')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('vendored files must be declared and match their checksum', () => {
+  const slug = 'zz-vendor-test', dir = join(APPS_DIR, slug);
+  try {
+    execFileSync('node', ['scripts/new-app.mjs', slug, 'Vendor Test', 'A throwaway app for vendor checks'], { cwd: ROOT });
+    execFileSync('node', ['scripts/sync-ui.mjs'], { cwd: ROOT });
+    mkdirSync(join(dir, 'vendor'));
+    writeFileSync(join(dir, 'vendor', 'lib.min.js'), 'var x=1;');
+    assert.ok(validateApp(APPS_DIR, slug).some(e => e.includes('vendor.json')));
+    const sha = createHash('sha256').update('var x=1;').digest('hex');
+    const entry = { name: 'lib', version: '1.0.0', license: 'MIT', source: 'https://example.com', why: 'test', sha256: sha };
+    writeFileSync(join(dir, 'vendor.json'), JSON.stringify({ files: { 'lib.min.js': entry } }));
+    assert.deepEqual(validateApp(APPS_DIR, slug), []);
+    writeFileSync(join(dir, 'vendor', 'lib.min.js'), 'var x=2;');
+    assert.ok(validateApp(APPS_DIR, slug).some(e => e.includes('does not match')));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
