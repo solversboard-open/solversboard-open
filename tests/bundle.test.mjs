@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
-import { bundleClassic } from '../scripts/bundle-classic.mjs';
+import { bundleClassic, localizeIcons } from '../scripts/bundle-classic.mjs';
 
 const f = (name, s) => ({ name, data: Buffer.from(s) });
 
@@ -28,4 +28,11 @@ test('rejects unsupported syntax', () => {
 test('leaves apps without module scripts alone', () => {
   const files = [f('index.html', '<script src="x.js"></script>')];
   assert.equal(bundleClassic(files), files);
+});
+
+test('portable zip carries the shared icons it uses', () => {
+  const files = [{ name: 'index.html', data: Buffer.from('<img src="/icons/a.webp"><link href="/icons/b.png">') }, { name: 'app.js', data: Buffer.from('x') }];
+  const out = localizeIcons(files, n => Buffer.from('icon ' + n));
+  assert.equal(out[0].data.toString(), '<img src="icons/a.webp"><link href="icons/b.png">');
+  assert.deepEqual(out.map(f => f.name), ['index.html', 'app.js', 'icons/a.webp', 'icons/b.png']);
 });

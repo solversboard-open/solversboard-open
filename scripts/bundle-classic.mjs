@@ -47,3 +47,14 @@ export function bundleClassic(files) {
   result.push({ name: 'app.bundle.js', data: Buffer.from(bundle) });
   return result;
 }
+
+/** Portable zips have no website around them: copy the shared /icons/ files the app uses into the zip and point to them. */
+export function localizeIcons(files, readIcon) {
+  const used = new Set();
+  const out = files.map(f => {
+    if (f.name !== 'index.html' && f.name !== 'sw.js') return f;
+    const s = f.data.toString('utf8').replace(/(["'])\/icons\/([\w.-]+)\1/g, (_, q, n) => { used.add(n); return `${q}icons/${n}${q}`; });
+    return { ...f, data: Buffer.from(s) };
+  });
+  return [...out, ...[...used].sort().map(n => ({ name: `icons/${n}`, data: readIcon(n) }))];
+}
