@@ -50,15 +50,16 @@ export function validateApp(dir, slug) {
   try { m = JSON.parse(readFileSync(join(base, 'app.json'), 'utf8')); } catch (e) { return [...errs, `app.json is not valid JSON: ${e.message}`]; }
   errs.push(...validate(m, schema));
   if (m.slug !== slug) errs.push(`slug "${m.slug}" must equal folder name "${slug}"`);
-  if (m.network === 'none' && m.models?.length) errs.push('network "none" cannot list models');
-  if (m.network === 'model-download' && !m.models?.length) errs.push('network "model-download" must list models');
+  // Project rule: no AI. Apps are plain, functional software, so model files are refused.
+  const all = readdirSync(base, { recursive: true }).map(String);
+  for (const f of all.filter(n => /\.(onnx|ort|tflite|gguf|ggml|safetensors|pt|pth|pb|mlmodel)$/i.test(n))) errs.push(`${f}: AI model files are not allowed`);
   // Vendored libraries must be declared in vendor.json (name, version, license, source, why, sha256) and match their checksum.
   const vdir = join(base, 'vendor');
   if (existsSync(vdir)) {
     let vj = null;
     try { vj = JSON.parse(readFileSync(join(base, 'vendor.json'), 'utf8')); } catch { errs.push('vendor/ exists but vendor.json is missing or invalid'); }
     if (vj) {
-      for (const f of readdirSync(vdir).filter(n => /\.(js|mjs|css|wasm|onnx)$/.test(n))) {
+      for (const f of readdirSync(vdir).filter(n => /\.(js|mjs|css|wasm)$/.test(n))) {
         const e = vj.files?.[f];
         if (!e) { errs.push(`vendor/${f} is not declared in vendor.json`); continue; }
         for (const k of ['name', 'version', 'license', 'source', 'why', 'sha256']) if (!e[k]) errs.push(`vendor.json: ${f} is missing "${k}"`);

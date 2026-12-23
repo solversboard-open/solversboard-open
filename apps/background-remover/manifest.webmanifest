@@ -1,7 +1,7 @@
 {
   "name": "Image Background Remover",
   "short_name": "Image Background Remover",
-  "description": "Cut out the background from any photo in one click",
+  "description": "Cut out the subject of a photo and give it a new background",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",

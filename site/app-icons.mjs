@@ -4,7 +4,6 @@ const byCategory = {
   'video-processing': '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-3v8l-6-3"/>',
   'audio-processing': '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>',
   'pdf-documents': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/>',
-  'artificial-intelligence': '<path d="m12 3 2.2 6.8L21 12l-6.8 2.200L12 21l-2.2-6.800L3 12l6.8-2.200z"/>',
   education: '<path d="m2 9 10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.5"/>',
   'academic-research': '<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.200a1.5 1.5 0 0 0 1.4-2L14 9V3M8 15h8"/>',
   productivity: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>',
@@ -26,7 +25,6 @@ const byApp = {
   'passport-photo-generator': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.8-2.5 2.5-3.5 4.5-3.500s3.7 1 4.5 3.5"/>',
   'background-remover': '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
-  'offline-transcription': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   'screen-recorder': '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M8 21h8"/>',
 };
 export const iconFor = (slug, category) =>

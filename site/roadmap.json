@@ -1,11 +1,9 @@
 [
-  {"slug":"ai-photo-naturalizer","name":"AI Photo Naturalizer","tagline":"Make AI-looking or over-edited photos look natural again","category":"image-processing"},
   {"slug":"noise-remover","name":"Audio and Video Background Noise Remover","tagline":"Clean up voices by removing background noise, fully offline","category":"audio-processing"},
   {"slug":"video-compressor","name":"Universal Video Compressor","tagline":"Shrink any video to share easily without losing quality","category":"video-processing"},
   {"slug":"pdf-toolkit","name":"PDF Toolkit","tagline":"Merge, split, compress and watermark PDFs on your device","category":"pdf-documents"},
   {"slug":"passport-photo-generator","name":"Passport Photo Generator","tagline":"Make correctly sized passport and ID photos at home","category":"image-processing"},
   {"slug":"file-converter","name":"Universal File Converter","tagline":"Convert images, documents, audio and video between formats","category":"file-management"},
-  {"slug":"offline-transcription","name":"Offline Audio and Video Transcription","tagline":"Turn speech into text without uploading anything","category":"artificial-intelligence"},
   {"slug":"screen-recorder","name":"Screen Recorder and Screenshot Editor","tagline":"Record your screen and annotate screenshots with no watermark","category":"productivity"},
   {"slug":"bulk-image-resizer","name":"Bulk Image Resizer and Compressor","tagline":"Resize and compress hundreds of images in one go","category":"image-processing"}
 ]

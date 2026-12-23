@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { ROOT, APPS_DIR, listApps } from './lib.mjs';
 import { makeZip } from '../site/zip.mjs';
-import { bundleClassic, embedFiles, localizeIcons } from './bundle-classic.mjs';
+import { bundleClassic, localizeIcons } from './bundle-classic.mjs';
 
 const dry = process.argv.includes('--dry-run');
 const outDir = (process.argv.find(a => a.startsWith('--out=')) ?? '--out=release').slice(6);
@@ -18,7 +18,7 @@ for (const slug of listApps()) {
   const src = join(APPS_DIR, slug);
   const m = JSON.parse(readFileSync(join(src, 'app.json'), 'utf8'));
   const tag = `${slug}-v${m.version}`;
-  const files = localizeIcons(embedFiles(bundleClassic(walk(src).filter(f => !f.endsWith('.test.mjs')).sort().map(f => ({ name: relative(src, f), data: readFileSync(f) })))), n => readFileSync(join(ROOT, 'site/assets/icons', n))).map(f => ({ ...f, name: `${slug}/${f.name}` }));
+  const files = localizeIcons(bundleClassic(walk(src).filter(f => !f.endsWith('.test.mjs')).sort().map(f => ({ name: relative(src, f), data: readFileSync(f) }))), n => readFileSync(join(ROOT, 'site/assets/icons', n))).map(f => ({ ...f, name: `${slug}/${f.name}` }));
   const zip = makeZip(files), zipName = `${slug}-${m.version}-portable.zip`;
   const sum = createHash('sha256').update(zip).digest('hex');
   writeFileSync(join(outDir, zipName), zip);

@@ -1,7 +1,6 @@
 // Pure image maths for the background remover. No DOM, so it can be unit tested in Node.
-export const MODEL_SIZE = 320;           // the AI looks at a 320 x 320 copy of the photo
+export const WORK_SIDE = 320;             // the subject is found on a small copy of the photo
 export const MAX_PIXELS = 12_000_000;    // keeps phones from running out of memory
-const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 
 /** Size that keeps the shape but stays under maxPixels. */
 export function fitPixels(w, h, maxPixels = MAX_PIXELS) {
@@ -9,24 +8,90 @@ export function fitPixels(w, h, maxPixels = MAX_PIXELS) {
   return { w: Math.max(1, Math.floor(w * s)), h: Math.max(1, Math.floor(h * s)), scaled: s < 1 };
 }
 
-/** RGBA bytes (n x n) -> the model's input: planar RGB, scaled by the brightest value, then normalised. */
-export function toModelInput(rgba, n = MODEL_SIZE) {
-  let max = 1;
-  for (let i = 0; i < rgba.length; i += 4) max = Math.max(max, rgba[i], rgba[i + 1], rgba[i + 2]);
-  const out = new Float32Array(3 * n * n);
-  for (let p = 0; p < n * n; p++) for (let c = 0; c < 3; c++) out[c * n * n + p] = (rgba[p * 4 + c] / max - MEAN[c]) / STD[c];
+/** First guess before looking at colours: the subject is somewhere in the middle, and may touch the bottom edge. */
+export function centreGuess(w, h) {
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = (x / w - 0.5) / 0.4, dy = (Math.min(y / h, 0.55) - 0.55) / 0.5;
+    out[y * w + x] = dx * dx + dy * dy < 1 ? 1 : 0;
+  }
   return out;
 }
 
-/** Stretches the raw mask to 0..1. `confident` is false when the AI saw no clear subject. */
-export function normaliseMask(raw) {
-  let lo = Infinity, hi = -Infinity;
-  for (const v of raw) { if (v < lo) lo = v; if (v > hi) hi = v; }
-  const confident = hi >= 0.5, range = hi - lo;
-  const mask = new Float32Array(raw.length);
-  if (confident && range > 1e-6) for (let i = 0; i < raw.length; i++) mask[i] = (raw[i] - lo) / range;
-  else if (confident) mask.fill(1);
-  return { mask, confident };
+/**
+ * What is known for sure: 1 = background, 2 = subject, 0 = to be worked out.
+ * The top and upper sides of a photo are taken as background, except near places the user marked to keep.
+ * strokes: [{ keep: boolean, r, pts: [[x, y], ...] }] in the same pixels as w x h. Later strokes win.
+ */
+export function buildMarks(w, h, strokes) {
+  const marks = new Uint8Array(w * h), side = Math.max(w, h), b = Math.max(2, Math.round(side * 0.02));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (y < b || ((x < b || x >= w - b) && y < h * 0.6)) marks[y * w + x] = 1;
+  const disc = (cx, cy, r, value, only) => {
+    for (let y = Math.max(0, Math.ceil(cy - r)); y <= Math.min(h - 1, cy + r); y++) for (let x = Math.max(0, Math.ceil(cx - r)); x <= Math.min(w - 1, cx + r); x++)
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r && (only === undefined || marks[y * w + x] === only)) marks[y * w + x] = value;
+  };
+  for (const s of strokes) if (s.keep) for (const [x, y] of s.pts) disc(x, y, s.r + side * 0.08, 0, 1);
+  for (const s of strokes) for (const [x, y] of s.pts) disc(x, y, Math.max(0.8, s.r), s.keep ? 2 : 1);
+  return marks;
+}
+
+/**
+ * How firmly each pixel should stay as it is after a new scribble: hardly at all next to it, more further away.
+ * Colours like the ones scribbled on get a push the other way, so one scribble can clear a whole lawn or wall.
+ */
+export function holdMap(rgba, w, h, pts, strength = 20, pull = 7, spread = 12) {
+  const d = new Float32Array(w * h).fill(1e6), side = Math.max(w, h), seeds = [];
+  for (const [x, y] of pts) { const X = Math.round(x), Y = Math.round(y); if (X >= 0 && Y >= 0 && X < w && Y < h && d[Y * w + X]) { d[Y * w + X] = 0; seeds.push((Y * w + X) * 4); } }
+  const near = (i, j, step) => { if (d[j] + step < d[i]) d[i] = d[j] + step; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (x) near(i, i - 1, 1); if (y) { near(i, i - w, 1); if (x) near(i, i - w - 1, 1.4); if (x < w - 1) near(i, i - w + 1, 1.4); } }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; if (x < w - 1) near(i, i + 1, 1); if (y < h - 1) { near(i, i + w, 1); if (x) near(i, i + w - 1, 1.4); if (x < w - 1) near(i, i + w + 1, 1.4); } }
+  const every = Math.max(1, Math.floor(seeds.length / 40)), samples = seeds.filter((_, k) => k % every === 0);
+  for (let i = 0; i < d.length; i++) {
+    let like = 0;                          // how much of the scribble has this colour; a few stray colours count for little
+    for (const s of samples) like += Math.exp(-((rgba[i * 4] - rgba[s]) ** 2 + (rgba[i * 4 + 1] - rgba[s + 1]) ** 2 + (rgba[i * 4 + 2] - rgba[s + 2]) ** 2) / (2 * spread * spread));
+    d[i] = Math.min(strength, 0.5 + strength * d[i] / side) - pull * Math.min(1, 3 * like / samples.length);
+  }
+  return d;
+}
+
+/** Takes from `next` only what the scribble was for: changes in its direction that are connected to it. */
+export function acceptChanges(prev, next, marks, keep, pts, w, h) {
+  const out = prev.slice(), to = keep ? 1 : 0, stack = [], seen = new Uint8Array(w * h);
+  const visit = i => { if (!seen[i] && (next[i] === to || marks[i] === to + 1)) { seen[i] = 1; stack.push(i); } };
+  for (const [x, y] of pts) { const X = Math.round(x), Y = Math.round(y); if (X >= 0 && Y >= 0 && X < w && Y < h) visit(Y * w + X); }
+  while (stack.length) {
+    const p = stack.pop(), x = p % w; out[p] = to;
+    if (x) visit(p - 1); if (x < w - 1) visit(p + 1); if (p >= w) visit(p - w); if (p < w * (h - 1)) visit(p + w);
+  }
+  return out;
+}
+
+/** Drops small stray pieces and fills small holes, unless the user marked them. Changes and returns `label`. */
+export function tidy(label, marks, w, h) {
+  const n = w * h, seen = new Int32Array(n).fill(-1), parts = [], stack = [];
+  for (let i = 0; i < n; i++) {
+    if (seen[i] >= 0) continue;
+    const id = parts.length, part = { value: label[i], size: 0, marked: false, border: false };
+    parts.push(part); stack.push(i); seen[i] = id;
+    while (stack.length) {
+      const p = stack.pop(), x = p % w, y = (p - x) / w;
+      part.size++; if (marks[p] === part.value + 1) part.marked = true;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) part.border = true;
+      for (const [ok, q] of [[x > 0, p - 1], [x < w - 1, p + 1], [y > 0, p - w], [y < h - 1, p + w]]) if (ok && seen[q] < 0 && label[q] === part.value) { seen[q] = id; stack.push(q); }
+    }
+  }
+  const largest = Math.max(0, ...parts.filter(p => p.value).map(p => p.size));
+  for (let i = 0; i < n; i++) {
+    const p = parts[seen[i]]; if (p.marked) continue;
+    if (p.value ? p.size < largest * 0.05 : !p.border && p.size < largest * 0.012) label[i] = p.value ? 0 : 1;
+  }
+  return label;
+}
+
+/** True when the split is useful: neither nothing nor nearly everything is subject. */
+export function looksRight(label) {
+  let s = 0; for (const v of label) s += v;
+  return s > label.length * 0.005 && s < label.length * 0.97;
 }
 
 /** Bilinear resize of a single-channel image. */
@@ -75,7 +140,7 @@ export function toGray(rgba) {
 }
 
 /**
- * Guided filter: makes the soft AI mask follow the real edges in the photo.
+ * Guided filter: makes the rough mask follow the real edges in the photo.
  * Returns per-pixel a and b so that alpha = a * brightness + b, which can be applied at any size.
  * Areas that are clearly subject or clearly background are left alone.
  */

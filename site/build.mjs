@@ -55,7 +55,7 @@ export function build() {
     const badge = (c, t) => `<b class="b ${c}">${esc(t)}</b>`;
     const body = `<p><a href="../../">← All apps</a></p>
 <span class="cat">${esc(categories[m.category])}</span><h1 style="margin:4px 0">${esc(m.name)}</h1><p class="muted" style="font-size:1.1rem">${esc(m.tagline)}</p>
-<p class="badges">${badge(m.status, m.status)}${badge('', 'v' + m.version)}${m.offline ? badge('', 'works offline') : ''}${m.runsIn.map(r => badge('', r === 'browser' ? 'runs in browser' : 'best on desktop')).join('')}${badge('', m.network === 'none' ? 'no network use' : 'one-time model download')}</p>
+<p class="badges">${badge(m.status, m.status)}${badge('', 'v' + m.version)}${m.offline ? badge('', 'works offline') : ''}${m.runsIn.map(r => badge('', r === 'browser' ? 'runs in browser' : 'best on desktop')).join('')}${badge('', 'no network use')}</p>
 <div class="actions">
 <a class="sb-btn" href="../../launch/${slug}/">Launch online</a>
 <a class="sb-btn sb-secondary" href="${zipUrl}">Download (portable .zip)</a>
@@ -63,9 +63,8 @@ export function build() {
 <a class="sb-btn sb-secondary" href="${REPO}/tree/main/apps/${slug}">View source</a>
 <a class="sb-btn sb-secondary" href="#docs">Documentation</a></div>
 <div class="card"><p style="margin-top:0">${esc(m.description)}</p>
-<dl class="facts"><dt>Version</dt><dd>${esc(m.version)}</dd><dt>Licence</dt><dd>${esc(m.license)}</dd><dt>Privacy</dt><dd>${m.network === 'none' ? 'Never uses the network. Your files stay on your device.' : 'Downloads an AI model once, then works offline. Your files stay on your device.'}</dd>
+<dl class="facts"><dt>Version</dt><dd>${esc(m.version)}</dd><dt>Licence</dt><dd>${esc(m.license)}</dd><dt>Privacy</dt><dd>Never uses the network. Your files stay on your device.</dd>
 <dt>Releases</dt><dd><a href="${REPO}/releases/tag/${slug}-v${m.version}">v${esc(m.version)} on GitHub</a> (checksums included)</dd><dt>Desktop installers</dt><dd>Windows, macOS and Linux installers: coming soon</dd></dl></div>
-${m.models?.length ? `<div class="card"><b>Models</b><ul>${m.models.map(x => `<li>${esc(x.name)} (${x.sizeMB} MB)</li>`).join('')}</ul></div>` : ''}
 <div class="card doc" id="docs">${readme}</div>
 <p class="muted"><a href="${REPO}/issues/new?template=bug-report.yml&title=${encodeURIComponent('[' + slug + '] ')}">Report a problem</a> · <a href="${REPO}/releases">Previous versions</a></p>`;
     mkdirSync(join(DIST, 'a', slug), { recursive: true });
@@ -98,7 +97,7 @@ ${m.models?.length ? `<div class="card"><b>Models</b><ul>${m.models.map(x => `<l
 
   const about = `<h1>About SolversBoard Open</h1>
 <p>SolversBoard Open is an open-source collection of small, practical apps that solve everyday problems. The goal is 1,000+ apps, all free to use, with public source code.</p>
-<h2>Our promises</h2><ul><li>No registration, ads, usage limits or subscriptions.</li><li>Private by default: your files are processed on your device.</li><li>Works offline wherever possible.</li><li>Plain, lightweight code you can read, change and share (MIT licence).</li></ul>
+<h2>Our promises</h2><ul><li>No registration, ads, usage limits or subscriptions.</li><li>Private by default: your files are processed on your device.</li><li>Works offline wherever possible.</li><li>No AI: every app is plain, functional software that does its job by itself.</li><li>Plain, lightweight code you can read, change and share (MIT licence).</li></ul>
 <h2>Take part</h2><p><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}">Source on GitHub</a></p>
 <div class="card"><img src="../icons/solversboard-wordmark.webp" alt="SolversBoard" width="156" height="48"><p style="margin-bottom:0">SolversBoard Open shares a brand and a mission with <a href="${MAIN}">SolversBoard</a>, an AI whiteboard and tutor for students, families and schools. They run on separate, independent infrastructure: nothing here depends on, or sends data to, the main product. <a href="${MAIN}">Visit SolversBoard ↗</a></p></div>`;
   mkdirSync(join(DIST, 'about'), { recursive: true });

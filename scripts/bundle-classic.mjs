@@ -58,14 +58,3 @@ export function localizeIcons(files, readIcon) {
   });
   return [...out, ...[...used].sort().map(n => ({ name: `icons/${n}`, data: readIcon(n) }))];
 }
-
-/** Pages opened from file:// cannot read data files, so vendor files marked "embed" in vendor.json become scripts (<file>.js) that fill SB_FILES. */
-export function embedFiles(files) {
-  const decl = files.find(f => f.name === 'vendor.json');
-  const names = decl ? Object.entries(JSON.parse(decl.data.toString('utf8')).files).filter(([, v]) => v.embed).map(([n]) => `vendor/${n}`) : [];
-  return files.map(f => {
-    if (names.includes(f.name)) return { name: f.name + '.js', data: Buffer.from(`(self.SB_FILES=self.SB_FILES||{})[${JSON.stringify(f.name)}]="${f.data.toString('base64')}";\n`) };
-    if (f.name === 'sw.js') return { ...f, data: Buffer.from(names.reduce((s, n) => s.replaceAll(`'${n}'`, `'${n}.js'`), f.data.toString('utf8'))) };
-    return f;
-  });
-}

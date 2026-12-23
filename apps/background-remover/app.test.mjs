@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fitPixels, toModelInput, normaliseMask, resizeMask, boxMean, edgeCoefficients, level, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, outputName } from './logic.js';
+import { runInNewContext } from 'node:vm';
+import { segment } from './cut.js';
+import { fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, edgeCoefficients, level, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, outputName } from './logic.js';
 
 test('fitPixels only shrinks photos over the limit and keeps their shape', () => {
   assert.deepEqual(fitPixels(800, 600, 1e6), { w: 800, h: 600, scaled: false });
@@ -8,19 +10,56 @@ test('fitPixels only shrinks photos over the limit and keeps their shape', () =>
   assert.ok(r.scaled && r.w * r.h <= 12e6 && Math.abs(r.w / r.h - 4 / 3) < 0.01);
 });
 
-test('model input is planar and normalised by the brightest value', () => {
-  const x = toModelInput(new Uint8ClampedArray([200, 100, 0, 255]), 1);
-  assert.ok(Math.abs(x[0] - (1 - 0.485) / 0.229) < 1e-5);
-  assert.ok(Math.abs(x[1] - (0.5 - 0.456) / 0.224) < 1e-5);
-  assert.ok(Math.abs(x[2] - (0 - 0.406) / 0.225) < 1e-5);
-  assert.ok(toModelInput(new Uint8ClampedArray(4), 1).every(Number.isFinite));
+// A red disc on a mottled green background, w x h pixels.
+function scene(w, h) {
+  const rgba = new Uint8ClampedArray(w * h * 4), truth = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const x = i % w, y = Math.floor(i / w), noise = (x * 7 + y * 13) % 17; truth[i] = (x - w / 2) ** 2 + (y - h / 2) ** 2 < (h * 0.3) ** 2 ? 1 : 0;
+    rgba.set(truth[i] ? [200 + noise, 40 + noise, 40, 255] : [40, 120 + noise * 3, 60 + noise, 255], i * 4);
+  }
+  return { rgba, truth };
+}
+test('finds a clear subject with no help', () => {
+  const w = 60, h = 48, { rgba, truth } = scene(w, h), marks = buildMarks(w, h, []);
+  const label = segment(rgba, w, h, marks, centreGuess(w, h));
+  assert.equal(label.reduce((n, v, i) => n + (v !== truth[i]), 0), 0); assert.ok(looksRight(label));
 });
-
-test('mask is stretched to 0..1, and a faint mask means no clear subject', () => {
-  const r = normaliseMask(new Float32Array([0.1, 0.5, 0.9]));
-  assert.ok(r.confident); assert.equal(r.mask[0], 0); assert.equal(r.mask[2], 1);
-  const none = normaliseMask(new Float32Array([0.01, 0.05]));
-  assert.equal(none.confident, false); assert.ok(none.mask.every(v => v === 0));
+test('marks always win over what the colours suggest', () => {
+  const w = 60, h = 48, { rgba } = scene(w, h), marks = buildMarks(w, h, [{ keep: false, r: 2, pts: [[30, 24]] }, { keep: true, r: 2, pts: [[8, 40]] }]);
+  const label = segment(rgba, w, h, marks, centreGuess(w, h));
+  assert.equal(label[24 * w + 30], 0); assert.equal(label[40 * w + 8], 1);
+});
+test('a plain photo has no subject, and does not crash', () => {
+  const label = segment(new Uint8ClampedArray(20 * 20 * 4).fill(128), 20, 20, buildMarks(20, 20, []), centreGuess(20, 20));
+  assert.equal(looksRight(label), false);
+});
+test('segment still works when rebuilt from its source, as the worker does', () => {
+  const { rgba, truth } = scene(40, 32), copy = runInNewContext(`(${segment.toString()})`, { Math, Infinity });
+  const label = copy(rgba, 40, 32, buildMarks(40, 32, []), centreGuess(40, 32));
+  assert.deepEqual([...label], [...truth]);
+});
+test('marks: edges are background unless the user keeps something there', () => {
+  assert.equal(buildMarks(100, 100, [])[50 * 100], 1);
+  const m = buildMarks(100, 100, [{ keep: true, r: 3, pts: [[4, 50]] }]);
+  assert.equal(m[50 * 100 + 4], 2); assert.equal(m[45 * 100], 0); assert.equal(m[5 * 100], 1);
+});
+test('holdMap: near or same-coloured pixels change easily, far ones stay', () => {
+  const w = 50, h = 10, rgba = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < w * h; i++) rgba.set(i % w < 5 || i % w === 45 ? [200, 30, 30, 255] : [30, 30, 200, 255], i * 4);
+  const d = holdMap(rgba, w, h, [[2, 5]]), at = x => d[5 * w + x];
+  assert.ok(at(2) < 0); assert.ok(at(6) > 0 && at(6) < at(40)); assert.ok(at(45) < at(44));
+});
+test('a scribble only changes what is connected to it, in its own direction', () => {
+  const prev = Uint8Array.from([1, 1, 1, 0, 1, 1]), next = Uint8Array.from([0, 0, 1, 1, 0, 0]), marks = new Uint8Array(6);
+  assert.deepEqual([...acceptChanges(prev, next, marks, false, [[0, 0]], 6, 1)], [0, 0, 1, 0, 1, 1]);
+  assert.deepEqual([...acceptChanges(prev, next, marks, true, [[3, 0]], 6, 1)], [1, 1, 1, 1, 1, 1]);
+});
+test('tidy drops strays and fills pinholes, but respects marks', () => {
+  const w = 40, h = 40, label = new Uint8Array(w * h), marks = new Uint8Array(w * h);
+  for (let y = 8; y < 36; y++) for (let x = 8; x < 36; x++) label[y * w + x] = 1;
+  label[20 * w + 20] = 0; label[2 * w + 2] = 1; label[25 * w + 25] = 0; marks[25 * w + 25] = 1;
+  tidy(label, marks, w, h);
+  assert.equal(label[20 * w + 20], 1); assert.equal(label[2 * w + 2], 0); assert.equal(label[25 * w + 25], 0);
 });
 
 test('resizeMask and boxMean keep flat areas flat, including at the borders', () => {
