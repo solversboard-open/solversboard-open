@@ -7,10 +7,13 @@ export const STANDARDS = [
   { id: 'schengen', label: 'Schengen visa / EU passport (35 × 45 mm)', w: 35, h: 45 },
   { id: 'canada', label: 'Canada passport (50 × 70 mm)', w: 50, h: 70 },
   { id: 'india', label: 'India passport (51 × 51 mm)', w: 51, h: 51 },
+  { id: 'nigeria-online', label: 'Nigeria passport, online upload (900 × 1200 pixels)', px: [900, 1200], maxKB: 1900, note: 'The Nigeria Immigration upload page asks for more than 600 × 800 pixels, less than 2 MB and a white background. If your wall is not white, change it first with our Background Remover app.' },
+  { id: 'nigeria', label: 'Nigeria passport, printed (35 × 45 mm)', w: 35, h: 45 },
   { id: 'china', label: 'China passport / visa (33 × 48 mm)', w: 33, h: 48 },
   { id: 'australia', label: 'Australia passport (35 × 45 mm)', w: 35, h: 45 },
   { id: 'id-small', label: 'Small ID / school photo (25 × 35 mm)', w: 25, h: 35 },
-  { id: 'custom', label: 'Custom size…', w: 35, h: 45 },
+  { id: 'custom', label: 'Custom size in millimetres…', w: 35, h: 45 },
+  { id: 'custom-px', label: 'Custom size in pixels, for online forms…', px: [600, 800] },
 ];
 
 export const SHEETS = [
@@ -22,6 +25,11 @@ export const SHEETS = [
 
 export const DPI = 300;
 export const mmToPx = (mm, dpi = DPI) => Math.round((mm / 25.4) * dpi);
+
+/** Pixels of the single photo: exact for online presets, otherwise the print size at 300 dpi. */
+export const outputPixels = s => (s.px ? { w: s.px[0], h: s.px[1] } : { w: mmToPx(s.w), h: mmToPx(s.h) });
+/** The smaller of the limits that are set (KB). Infinity = no limit. */
+export const sizeLimit = (typed, preset) => Math.min(typed > 0 ? typed : Infinity, preset || Infinity);
 
 /** Region of the source image to draw into the frame. zoom >= 1 (1 = image just covers the frame). cx, cy = centre, 0..1. */
 export function cropRect(iw, ih, fw, fh, zoom = 1, cx = 0.5, cy = 0.5) {

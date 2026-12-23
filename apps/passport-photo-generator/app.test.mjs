@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mmToPx, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, STANDARDS, SHEETS } from './logic.js';
+import { mmToPx, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, outputPixels, sizeLimit, STANDARDS, SHEETS } from './logic.js';
 
 test('mm to pixels at 300 dpi', () => {
   assert.equal(mmToPx(50.8), 600);
@@ -8,7 +8,15 @@ test('mm to pixels at 300 dpi', () => {
   assert.equal(mmToPx(45), 531);
 });
 test('every preset and sheet has positive sizes', () => {
-  for (const s of [...STANDARDS, ...SHEETS]) assert.ok(s.w > 0 && s.h > 0, s.id);
+  for (const s of [...STANDARDS, ...SHEETS]) assert.ok(s.px ? s.px[0] > 0 && s.px[1] > 0 : s.w > 0 && s.h > 0, s.id);
+});
+test('the Nigeria upload photo is more than 600 x 800, the same shape, and under 2 MB', () => {
+  const s = STANDARDS.find(x => x.id === 'nigeria-online'), o = outputPixels(s);
+  assert.ok(o.w > 600 && o.h > 800); assert.equal(o.w / o.h, 600 / 800); assert.ok(s.maxKB * 1024 < 2e6);
+  assert.deepEqual(outputPixels({ w: 35, h: 45 }), { w: 413, h: 531 });
+});
+test('the smaller size limit wins', () => {
+  assert.equal(sizeLimit(0, undefined), Infinity); assert.equal(sizeLimit(200, 1900), 200); assert.equal(sizeLimit(0, 1900), 1900); assert.equal(sizeLimit(5000, 1900), 1900);
 });
 test('cropRect covers the frame and keeps its aspect ratio', () => {
   const r = cropRect(4000, 3000, 35, 45);

@@ -1,11 +1,14 @@
-import { STANDARDS, SHEETS, DPI, mmToPx, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, formatBytes } from './logic.js';
+import { STANDARDS, SHEETS, DPI, mmToPx, outputPixels, sizeLimit, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, formatBytes } from './logic.js';
 
 const $ = id => document.getElementById(id);
 const st = { img: null, zoom: 1, cx: 0.5, cy: 0.5 };
 const PREVIEW_H = 420;
 
+const within = (v, lo, hi, d) => Math.round(Math.min(hi, Math.max(lo, +v || d)));
+/** The chosen photo type. w and h are its shape: millimetres, or pixels when px is set. */
 function size() {
   const s = STANDARDS.find(x => x.id === $('std').value);
+  if (s.px) { const px = s.id === 'custom-px' ? [within($('pw').value, 50, 4000, 600), within($('ph').value, 50, 4000, 800)] : s.px; return { ...s, px, w: px[0], h: px[1] }; }
   if (s.id === 'custom') return { w: Math.max(10, +$('cw').value || 35), h: Math.max(10, +$('ch').value || 45) };
   return { w: s.w, h: s.h };
 }
@@ -21,7 +24,7 @@ function drawPhoto(ctx, W, H) {
 
 function preview() {
   if (!st.img) return;
-  const { w, h } = size(), c = $('view');
+  const s = size(), { w, h } = s, out = outputPixels(s), c = $('view');
   const ph = PREVIEW_H, pw = Math.round(ph * (w / h));
   c.width = pw; c.height = ph; c.style.aspectRatio = `${w} / ${h}`;
   const ctx = c.getContext('2d'); drawPhoto(ctx, pw, ph);
@@ -31,8 +34,10 @@ function preview() {
     ctx.beginPath(); ctx.moveTo(0, ph * 0.40); ctx.lineTo(pw, ph * 0.40); ctx.stroke();                       // eye line
     ctx.setLineDash([]);
   }
-  $('dims').textContent = `${w} × ${h} mm  ·  ${mmToPx(w)} × ${mmToPx(h)} px at ${DPI} dpi`;
-  sheetInfo();
+  $('dims').textContent = s.px ? `${w} × ${h} pixels, for uploading` : `${w} × ${h} mm  ·  ${out.w} × ${out.h} px at ${DPI} dpi`;
+  $('soft').hidden = cropRect(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy).sw >= out.w * 0.98;
+  $('note').textContent = s.note ?? ''; $('note').hidden = !s.note; $('print').hidden = !!s.px; $('dlOne').classList.toggle('sb-secondary', !s.px);
+  if (!s.px) sheetInfo();
 }
 
 function sheetInfo() {
@@ -64,20 +69,20 @@ function save(blob, name) {
 }
 
 function photoCanvas() {
-  const { w, h } = size(), c = document.createElement('canvas');
-  c.width = mmToPx(w); c.height = mmToPx(h); drawPhoto(c.getContext('2d'), c.width, c.height); return c;
+  const out = outputPixels(size()), c = document.createElement('canvas');
+  c.width = out.w; c.height = out.h; drawPhoto(c.getContext('2d'), c.width, c.height); return c;
 }
 
 async function downloadSingle() {
-  const c = photoCanvas(), maxKB = +$('maxkb').value || 0;
+  const c = photoCanvas(), maxKB = sizeLimit(+$('maxkb').value, size().maxKB);
   let res;
-  if (maxKB > 0) {
+  if (maxKB < Infinity) {
     const fit = await fitQuality(q => encodeJpeg(c, q), maxKB * 1024);
     if (!fit) { $('msg').textContent = `Could not get under ${maxKB} KB at this size. Try a larger limit.`; return; }
     res = fit.result;
   } else res = await encodeJpeg(c, 0.95);
   save(res.blob, 'passport-photo.jpg');
-  $('msg').textContent = `Saved passport-photo.jpg (${formatBytes(res.size)}).`;
+  $('msg').textContent = `Saved passport-photo.jpg (${c.width} × ${c.height} pixels, ${formatBytes(res.size)}).`;
 }
 
 async function downloadSheet() {
@@ -101,8 +106,8 @@ async function downloadSheet() {
 if (typeof document !== 'undefined') {
   $('std').innerHTML = STANDARDS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
   $('sheet').innerHTML = SHEETS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
-  $('std').addEventListener('change', () => { $('custom').hidden = $('std').value !== 'custom'; preview(); });
-  ['cw', 'ch', 'bright', 'contrast', 'guides'].forEach(id => $(id).addEventListener('input', preview));
+  $('std').addEventListener('change', () => { $('custom').hidden = $('std').value !== 'custom'; $('customPx').hidden = $('std').value !== 'custom-px'; $('msg').textContent = ''; preview(); });
+  ['cw', 'ch', 'pw', 'ph', 'bright', 'contrast', 'guides'].forEach(id => $(id).addEventListener('input', preview));
   $('sheet').addEventListener('change', sheetInfo);
   $('zoom').addEventListener('input', () => { st.zoom = +$('zoom').value; const { w, h } = size(); Object.assign(st, clampCenter(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy)); preview(); });
   $('file').addEventListener('change', e => { load(e.target.files[0]); e.target.value = ''; });
