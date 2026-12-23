@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, st
 import { join, relative } from 'node:path';
 import { ROOT, APPS_DIR, listApps, validateApp } from '../scripts/lib.mjs';
 import { md } from './markdown.mjs';
+import { iconFor } from './app-icons.mjs';
 
 const REPO = 'https://github.com/solversboard-open/solversboard-open';
 const MAIN = 'https://solversboard.com';
@@ -25,7 +26,8 @@ function shell({ title, desc, root, body, hero = '' }) {
 <link rel="stylesheet" href="${root}site.css"></head><body data-root="${root}">
 <div class="navwrap"><nav class="nav" aria-label="Main"><a class="brand" href="${root}" aria-label="SolversBoard Open home"><img src="${root}icons/solversboard-wordmark.webp" alt="SolversBoard" width="104" height="32"><span>Open</span></a><a href="${root}about/">About</a><a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a><a class="main-link" href="${MAIN}">SolversBoard ↗</a></nav></div>
 ${hero}<main class="main">${body}</main>
-<footer>SolversBoard Open · MIT licensed · No accounts, no ads, no tracking.<br>A project of the <a href="${MAIN}">SolversBoard</a> family, on separate infrastructure.</footer>
+<footer><div class="in"><div class="ask"><div><h2>Missing an app?</h2><p>Tell us the everyday problem. Good ideas join the wall.</p></div><a class="btn-light" href="${REPO}/issues/new?template=app-request.yml">Request an app</a></div>
+<p class="fine">SolversBoard Open · MIT licensed · No accounts, no ads, no tracking.<br>A project of the <a href="${MAIN}">SolversBoard</a> family, on separate infrastructure.</p></div></footer>
 </body></html>`;
 }
 
@@ -72,14 +74,26 @@ ${m.models?.length ? `<div class="card"><b>Models</b><ul>${m.models.map(x => `<l
   }
   for (const r of roadmap) if (!apps.some(a => a.slug === r.slug)) apps.push({ ...r, description: '', tags: [], status: 'planned', offline: false, planned: true });
 
+  for (const a of apps) a.icon = iconFor(a.slug, a.category);
+
   writeFileSync(join(DIST, 'index.json'), JSON.stringify({ categories, apps }));
   const built = apps.filter(a => !a.planned).length;
-  const hero = `<section class="hero"><div class="in"><h1>SolversBoard Open</h1>
-<p>Practical software for everyday problems. Free to use, open source, private by design. No sign-up, no ads, no tracking.</p>
-<div class="bar"><input id="q" type="search" placeholder="Search apps, e.g. pdf, resize, noise…" aria-label="Search apps" autofocus><select id="cat" aria-label="Category"></select></div></div></section>`;
-  const home = `<p class="muted" id="count" aria-live="polite"></p><div class="grid" id="results"></div>
-<noscript><p>Please enable JavaScript to search. Apps are on <a href="${REPO}/tree/main/apps">GitHub</a>.</p></noscript><script src="site.js"></script>
-<p class="muted" style="margin-top:24px">${built} available · ${apps.length - built} on the roadmap · goal: 1,000+</p>`;
+  const planned = apps.length - built;
+  // The wall: one block per real app, then planned apps, then open slots. It fills from the bottom as apps ship.
+  const COLS = 5;
+  const shown = [...apps.filter(a => !a.planned).slice(0, 15), ...apps.filter(a => a.planned).slice(0, 7)];
+  const slots = Math.max(COLS * 4, Math.ceil(shown.length / COLS) * COLS + COLS) - shown.length;
+  const blocks = shown.map((a, i) => a.planned
+    ? `<li class="block next" style="--i:${i}" title="${esc(a.name)} (planned)">${a.icon}<span class="sb-sr">${esc(a.name)}, planned</span></li>`
+    : `<li class="block built" style="--i:${i}"><a href="a/${a.slug}/" title="${esc(a.name)}" aria-label="${esc(a.name)}">${a.icon}</a></li>`).join('')
+    + '<li class="block slot" aria-hidden="true"></li>'.repeat(slots);
+  const hero = `<section class="hero home"><div class="in"><div class="pitch"><h1>Free apps for everyday problems, built in the open</h1>
+<p>They run on your own device, so your files never leave it. No sign-up, no ads, no tracking.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search apps, e.g. pdf, resize, noise…" aria-label="Search apps"><select id="cat" aria-label="Category"></select></div></div>
+<div class="wall"><ul aria-label="Apps built and planned">${blocks}</ul>
+<p><b>${built} built</b>, ${planned} planned, room for 1,000+</p></div></div></section>`;
+  const home = `<p class="sb-sr" id="count" aria-live="polite"></p><div id="results"></div>
+<noscript><p>Please enable JavaScript to search. Apps are on <a href="${REPO}/tree/main/apps">GitHub</a>.</p></noscript><script src="site.js"></script>`;
   writeFileSync(join(DIST, 'index.html'), shell({ title: 'SolversBoard Open · Free, private, open-source apps', desc: 'Search practical open-source apps that run in your browser or on your desktop. No sign-up, no ads, no tracking.', root: '', body: home, hero }));
 
   const about = `<h1>About SolversBoard Open</h1>
@@ -97,7 +111,7 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('sb-open-site-')).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r;}).catch(()=>caches.match(e.request)));});`);
   writeFileSync(join(DIST, 'robots.txt'), 'User-agent: *\nAllow: /\n');
-  return { built, planned: apps.length - built };
+  return { built, planned };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) console.log('site built:', build());

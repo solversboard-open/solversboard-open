@@ -22,7 +22,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - `packages/ui/open.css`: shared design; `npm run sync-ui` copies it into every app. Edit only the source.
 - `packages/template/`: scaffold used by `npm run new-app -- <slug> "<Name>" "<tagline>"`.
 - `schema/app.schema.json`: manifest schema. `scripts/`: tooling. `tests/`: framework tests.
-- `site/`: the directory generator (`node site/build.mjs` writes `dist/`). Search runs in the browser. Roadmap cards come from `site/roadmap.json`; categories from `site/categories.json`.
+- `site/`: the directory generator (`node site/build.mjs` writes `dist/`). Search runs in the browser. Roadmap cards come from `site/roadmap.json`; categories from `site/categories.json`. Home page and wall-of-blocks icons come from `site/app-icons.mjs` (add an entry per app, otherwise the category icon is used); the wall and its counts are generated from the real app list.
 - `.github/workflows/ci.yml` (checks) and `release.yml` (publishes GitHub Releases).
 
 ## Workflow for a new app
