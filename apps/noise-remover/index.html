@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio and Video Background Noise Remover · SolversBoard Open</title>
+<meta name="description" content="Clean up voices by removing background noise, fully offline">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0;align-items:center}
+ .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
+ .chip{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:20px}
+ .check{display:flex;gap:10px;align-items:flex-start;min-height:32px}
+ .check input{width:20px;height:20px;margin:2px 0 0;flex:none}
+ .check small{display:block;color:var(--sb-muted)}
+ video{display:block;width:100%;max-height:50vh;border-radius:12px;background:#111;margin-bottom:14px}
+ #wave{display:block;width:100%;height:110px;cursor:pointer;touch-action:pan-y}
+ #wave[data-pick]{cursor:crosshair;touch-action:none}
+ #seek{width:100%;margin:4px 0 0}
+ .play{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}
+ .play .sb-btn{width:auto;min-width:104px}
+ #time{font-variant-numeric:tabular-nums}
+ #range{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+ #range input{width:100px}
+ #work{margin:12px 0 0}
+ @media (max-width:640px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio and Video Background Noise Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <p id="msg" class="sb-banner" role="status" hidden></p>
+
+  <section class="sb-card" id="start">
+    <h2 style="margin-top:0">Add a recording</h2>
+    <label class="sb-drop" id="drop">
+      <input type="file" id="file" accept="audio/*,video/*,.mkv,.m4a,.opus">
+      <strong>Drop a sound or video file here</strong>, or tap to choose<br>
+      <span class="sb-muted">Best at steady noise: fans, traffic, wind, hiss and electrical hum. Up to 1 hour. Nothing is uploaded.</span>
+    </label>
+  </section>
+
+  <section class="sb-card" id="opening" hidden><p style="margin:0" role="status"><strong id="openingText">Opening…</strong></p></section>
+
+  <section class="sb-card" id="editor" hidden>
+    <h2 id="title" tabindex="-1" style="margin-top:0;outline:0;overflow-wrap:anywhere"></h2>
+    <video id="video" muted playsinline hidden></video>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position">
+    <div class="play">
+      <button class="sb-btn" id="play">Play</button>
+      <div class="chips" role="group" aria-label="Which sound to hear">
+        <button type="button" class="chip" data-hear="before" aria-pressed="false">Before</button>
+        <button type="button" class="chip" data-hear="after" aria-pressed="true">After</button>
+      </div>
+      <span id="time" class="sb-muted"></span>
+    </div>
+    <div id="work"><div class="sb-progress" id="bar"><i></i></div><p class="sb-muted" id="result" role="status" style="margin:8px 0 0"></p></div>
+
+    <div class="cols">
+      <div style="display:grid;gap:18px;align-content:start">
+        <fieldset class="chips"><legend>How much to remove</legend>
+          <button type="button" class="chip" data-strength="light" aria-pressed="false">Light</button>
+          <button type="button" class="chip" data-strength="normal" aria-pressed="true">Normal</button>
+          <button type="button" class="chip" data-strength="strong" aria-pressed="false">Strong</button>
+        </fieldset>
+        <div>
+          <fieldset class="chips"><legend>What is noise?</legend>
+            <button type="button" class="chip" data-find="auto" aria-pressed="true">Find it for me</button>
+            <button type="button" class="chip" data-find="pick" aria-pressed="false">I'll show you</button>
+          </fieldset>
+          <div id="range" hidden>
+            <p class="sb-muted" style="margin:0;flex-basis:100%">Drag across a part of the picture above where nobody speaks, or type the times in seconds.</p>
+            <label class="sb-field">From <input type="number" id="from" min="0" step="0.1"></label>
+            <label class="sb-field">To <input type="number" id="to" min="0" step="0.1"></label>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px;align-content:start">
+        <label class="check"><input type="checkbox" id="rumble" checked><span>Remove low rumble<small>Wind, traffic and desk bumps. Switch off for music.</small></span></label>
+        <label class="check"><input type="checkbox" id="hum" checked><span>Remove electrical hum, if there is any</span></label>
+        <label class="check"><input type="checkbox" id="louder"><span>Make a quiet recording louder</span></label>
+      </div>
+    </div>
+    <div class="sb-row" style="margin-top:20px">
+      <button class="sb-btn" id="saveVideo" hidden>Download video</button>
+      <button class="sb-btn" id="saveSmall">Download sound</button>
+      <button class="sb-btn sb-secondary" id="saveWav">Download WAV</button>
+      <button class="sb-btn sb-secondary" id="another">Use a different file</button>
+    </div>
+    <p class="sb-muted" id="saveNote" style="margin:12px 0 0"></p>
+  </section>
+
+  <p class="sb-muted">Your files never leave this device. Listen to the result before you delete the original.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
