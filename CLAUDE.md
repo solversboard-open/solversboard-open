@@ -1,0 +1,62 @@
+# SolversBoard Open: project guide for Claude
+
+Read this first. It records decisions already made so you don't re-ask them.
+
+## What this is
+SolversBoard Open is an open-source collection of small, practical, privacy-first apps (goal: 1,000+), published at **open.solversboard.com**. It shares a brand with SolversBoard (an AI whiteboard platform) but is a **separate project with separate infrastructure**: own GitHub org (`solversboard-open`), own Vercel project (a different Vercel team from the main product), no shared database, no shared secrets. Never reference or depend on the main SolversBoard repo, Supabase, or keys.
+
+The owner is a self-funded solo founder. Keep everything free to run: static hosting, no databases, no paid services.
+
+## Decisions (do not re-litigate)
+- **Licence:** MIT.
+- **Targets:** browser, offline PWA, portable `.zip`, and (planned) Windows/macOS/Linux installers from one shared Tauri shell built in GitHub Actions. **No iOS. No Android.**
+- **Visible wording:** on this site "free" is fine ("free for everyone, open forever"). No accounts, no ads, no tracking, no usage limits, no subscriptions.
+- **Privacy:** files are processed on the user's device. Apps must not make network requests. The only exception is `network: "model-download"` (a one-time AI model download from Hugging Face or GitHub, then cached). Never send user data anywhere.
+- **No backend or database** for the apps or the directory.
+- **Dependencies:** plain HTML/CSS/JS, no build step, no framework. A library may be vendored only when re-implementing it would be unreasonable, and it must be declared in the app's `vendor.json` (name, version, licence, source, why, sha256) and justified in the app README. CI verifies checksums. Currently vendored: pdf-lib (MIT) and pdf.js (Apache-2.0) in `pdf-toolkit`.
+- **Honesty:** only mark an app `stable` when it is functional, tested, documented and works offline. Say plainly what an app can't do. For rules that change by country (passport photo sizes etc.), tell users to check the official source.
+- **Design:** one purple brand (`--sb-purple`), shared CSS only in `packages/ui/open.css`. Mobile first (no sideways scroll at 360px), keyboard accessible.
+
+## Repo layout
+- `apps/<slug>/`: one folder per app (`index.html`, `app.js` and optional `logic.js`, `app.json`, `README.md`, `manifest.webmanifest`, `sw.js`, `open.css`, `app.test.mjs`, optional `vendor/` + `vendor.json`).
+- `packages/ui/open.css`: shared design; `npm run sync-ui` copies it into every app. Edit only the source.
+- `packages/template/`: scaffold used by `npm run new-app -- <slug> "<Name>" "<tagline>"`.
+- `schema/app.schema.json`: manifest schema. `scripts/`: tooling. `tests/`: framework tests.
+- `site/`: the directory generator (`node site/build.mjs` writes `dist/`). Search runs in the browser. Roadmap cards come from `site/roadmap.json`; categories from `site/categories.json`.
+- `.github/workflows/ci.yml` (checks) and `release.yml` (publishes GitHub Releases).
+
+## Workflow for a new app
+1. `npm run new-app -- my-app "My App" "One-line tagline"` then edit `app.json` first.
+2. Put testable logic in exported functions (`logic.js`), write tests in `app.test.mjs`.
+3. `npm run sync-ui && npm run check` (design sync, manifest validation, privacy scan, vendor checksums, all tests). It must pass.
+4. **Test in a real browser** (Playwright with Chromium is available in the cloud sandbox: `/opt/node22/lib/node_modules/playwright`), with real files. Cover the main flow, offline reload (service worker), and 360px width. Don't claim it works from unit tests alone.
+5. Write an honest README (how to use, good to know, limits).
+6. Commit and push to `main`. Always check the check/build exit code before pushing.
+
+## How apps are packaged
+- Online: the app folder is copied to `dist/launch/<slug>/` (ES modules over http are fine).
+- Portable zip: `scripts/release-apps.mjs` zips each app and **bundles module scripts into a single classic `app.bundle.js`** (`scripts/bundle-classic.mjs`), because browsers block ES modules on `file://`. Only named imports/exports of `./files` are supported in `app.js`/`logic.js`; no `export default`, no `import.meta`. Vendor `<script>` tags stay classic.
+- Downloads are **GitHub Releases** (tag `<slug>-v<version>`, zip + sha256), not files on the website, to keep Vercel storage small. Bump `version` in `app.json` to publish a new release. The release workflow can also be run by hand.
+- The site's service worker caches the directory for offline use.
+
+## Current apps
+- `bulk-image-resizer` 1.0.0 (beta): resize/compress batches in the browser, zip download.
+- `passport-photo-generator` 0.1.0 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
+- `pdf-toolkit` 0.1.0 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
+
+## Roadmap (initial ten, in `site/roadmap.json`)
+Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit. Next candidates: Image Background Remover, Universal File Converter, Audio/Video Noise Remover, Universal Video Compressor, Offline Transcription, Screen Recorder and Screenshot Editor, AI Photo Naturalizer. Heavy AI/media apps need models (hosted on Hugging Face/GitHub, cached offline) and sometimes the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
+
+## Still to do
+- Confirm CI and the release workflow run green on GitHub (Actions tab); run **Release apps** so Download buttons work.
+- Test the apps on real phones and in Safari/Firefox (so far only Chromium).
+- Planned CI gates: Playwright smoke test, axe accessibility, size budget, dependency audit.
+- Tauri desktop shell and installer workflow (Windows/macOS/Linux). Code signing costs money, so first installers will show an "unrecognized app" warning; document it.
+- Directory: screenshots/demos on app pages, a built-in Install button.
+- Vercel storage: watch the usage meter; if it nears the limit move hosting to Cloudflare Pages or GitHub Pages (Cloudflare caps ~20k files).
+
+## Working with the owner
+- Plain, honest, concise answers. Give a recommendation, not a survey. Say what was and wasn't verified.
+- They are not a developer: explain steps they must do themselves (GitHub/Vercel/DNS settings) one by one.
+- Don't create pull requests unless asked; push to `main` after checks pass.
+- Commit messages end with the attribution lines the session provides.
