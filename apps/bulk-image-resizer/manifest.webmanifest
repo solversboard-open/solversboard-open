@@ -1,0 +1,10 @@
+{
+  "name": "Bulk Image Resizer and Compressor",
+  "short_name": "Bulk Image Resizer and Compressor",
+  "description": "Resize and compress hundreds of images in one go",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#7c3aed",
+  "icons": []
+}

@@ -3,7 +3,6 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT, APPS_DIR, listApps, validateApp } from '../scripts/lib.mjs';
-import { makeZip } from './zip.mjs';
 import { md } from './markdown.mjs';
 
 const REPO = 'https://github.com/solversboard-open/solversboard-open';
@@ -43,10 +42,9 @@ export function build() {
     const files = walk(src).filter(f => !f.endsWith('.test.mjs')).map(f => ({ name: relative(src, f), data: readFileSync(f) }));
     // Launch online + offline PWA
     for (const f of files) { const out = join(DIST, 'launch', slug, f.name); mkdirSync(join(out, '..'), { recursive: true }); writeFileSync(out, f.data); }
-    // Portable zip
+    // Portable zip: lives on GitHub Releases (see scripts/release-apps.mjs), not on the website, to keep hosting small.
     const zipName = `${slug}-${m.version}-portable.zip`;
-    mkdirSync(join(DIST, 'downloads'), { recursive: true });
-    writeFileSync(join(DIST, 'downloads', zipName), makeZip(files.map(f => ({ name: `${slug}/${f.name}`, data: f.data }))));
+    const zipUrl = `${REPO}/releases/download/${slug}-v${m.version}/${zipName}`;
     const readme = md(readFileSync(join(src, 'README.md'), 'utf8'));
     const badge = (c, t) => `<b class="b ${c}">${esc(t)}</b>`;
     const body = `<p><a href="../../">← All apps</a></p>
@@ -54,13 +52,13 @@ export function build() {
 <p class="badges">${badge(m.status, m.status)}${badge('', 'v' + m.version)}${m.offline ? badge('', 'works offline') : ''}${m.runsIn.map(r => badge('', r === 'browser' ? 'runs in browser' : 'best on desktop')).join('')}${badge('', m.network === 'none' ? 'no network use' : 'one-time model download')}</p>
 <div class="actions">
 <a class="sb-btn" href="../../launch/${slug}/">Launch online</a>
-<a class="sb-btn sb-secondary" href="../../downloads/${zipName}" download>Download (portable .zip)</a>
+<a class="sb-btn sb-secondary" href="${zipUrl}">Download (portable .zip)</a>
 <a class="sb-btn sb-secondary" href="../../launch/${slug}/" title="Open it, then use Install in your browser's address bar">Install (PWA)</a>
 <a class="sb-btn sb-secondary" href="${REPO}/tree/main/apps/${slug}">View source</a>
 <a class="sb-btn sb-secondary" href="#docs">Documentation</a></div>
 <div class="card"><p style="margin-top:0">${esc(m.description)}</p>
 <dl class="facts"><dt>Version</dt><dd>${esc(m.version)}</dd><dt>Licence</dt><dd>${esc(m.license)}</dd><dt>Privacy</dt><dd>${m.network === 'none' ? 'Never uses the network. Your files stay on your device.' : 'Downloads an AI model once, then works offline. Your files stay on your device.'}</dd>
-<dt>Desktop installers</dt><dd>Windows, macOS and Linux installers: coming soon</dd></dl></div>
+<dt>Releases</dt><dd><a href="${REPO}/releases/tag/${slug}-v${m.version}">v${esc(m.version)} on GitHub</a> (checksums included)</dd><dt>Desktop installers</dt><dd>Windows, macOS and Linux installers: coming soon</dd></dl></div>
 ${m.models?.length ? `<div class="card"><b>Models</b><ul>${m.models.map(x => `<li>${esc(x.name)} (${x.sizeMB} MB)</li>`).join('')}</ul></div>` : ''}
 <div class="card doc" id="docs">${readme}</div>
 <p class="muted"><a href="${REPO}/issues/new?template=bug-report.yml&title=${encodeURIComponent('[' + slug + '] ')}">Report a problem</a> · <a href="${REPO}/releases">Previous versions</a></p>`;

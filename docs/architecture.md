@@ -6,7 +6,7 @@ One engine, many outputs. Each app is a self-contained static web app in `apps/<
 |---|---|
 | Browser | the folder itself |
 | Offline PWA | `sw.js` + `manifest.webmanifest` |
-| Portable zip | the folder, zipped by the release workflow (planned) |
+| Portable zip | the folder, zipped by `scripts/release-apps.mjs` and attached to a GitHub Release (tag `<slug>-v<version>`, with SHA-256) |
 | Windows / macOS / Linux installers | one shared Tauri shell wrapping the folder, built in GitHub Actions (planned) |
 | Source, old versions | GitHub releases, one tag per app version |
 
