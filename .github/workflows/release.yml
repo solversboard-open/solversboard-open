@@ -1,5 +1,6 @@
 name: Release apps
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['apps/**']
