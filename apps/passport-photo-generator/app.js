@@ -30,8 +30,9 @@ function preview() {
   const ctx = c.getContext('2d'); drawPhoto(ctx, pw, ph);
   if ($('guides').checked) {
     ctx.strokeStyle = 'rgba(124,58,237,.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
-    ctx.beginPath(); ctx.ellipse(pw / 2, ph * 0.46, pw * 0.28, ph * 0.33, 0, 0, Math.PI * 2); ctx.stroke();   // head
-    ctx.beginPath(); ctx.moveTo(0, ph * 0.40); ctx.lineTo(pw, ph * 0.40); ctx.stroke();                       // eye line
+    // Head: one line, or the smallest and largest allowed height when the rules give them.
+    for (const k of s.head ?? [0.66]) { ctx.beginPath(); ctx.ellipse(pw / 2, ph * (s.head ? 0.48 : 0.46), ph * k * 0.36, ph * k / 2, 0, 0, Math.PI * 2); ctx.stroke(); }
+    const eyes = ph * (s.head ? 0.46 : 0.40); ctx.beginPath(); ctx.moveTo(0, eyes); ctx.lineTo(pw, eyes); ctx.stroke();                       // eye line
     ctx.setLineDash([]);
   }
   $('dims').textContent = s.px ? `${w} × ${h} pixels, for uploading` : `${w} × ${h} mm  ·  ${out.w} × ${out.h} px at ${DPI} dpi`;
@@ -54,11 +55,11 @@ async function load(file) {
   $('editor').hidden = false; $('start').hidden = true; preview();
 }
 
-function toBlob(canvas, q) { return new Promise(res => canvas.toBlob(res, 'image/jpeg', q)); }
+// Not canvas.toBlob: browsers may put that off until the page is idle, which can take many seconds.
+function jpegBytes(canvas, q) { return Uint8Array.from(atob(canvas.toDataURL('image/jpeg', q).split(',')[1]), c => c.charCodeAt(0)); }
 
 async function encodeJpeg(canvas, q) {
-  const blob = await toBlob(canvas, q);
-  const bytes = setJpegDpi(new Uint8Array(await blob.arrayBuffer()), DPI);
+  const bytes = setJpegDpi(jpegBytes(canvas, q), DPI);
   return { size: bytes.length, blob: new Blob([bytes], { type: 'image/jpeg' }) };
 }
 

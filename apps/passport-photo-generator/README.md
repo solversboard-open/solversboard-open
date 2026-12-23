@@ -9,7 +9,7 @@ Make correctly sized passport, visa and ID photos at home. Your photo never leav
 4. Download a **print sheet** (4×6 in, 5×7 in, A4 or US Letter) to print at a shop or at home, or a **single photo**. For online forms with a size limit, enter the maximum KB first.
 
 ## Good to know
-- **Online forms** often ask for pixels, not millimetres. **Nigeria passport, online upload** saves 900 × 1200 pixels under 2 MB, because the upload page refuses photos that are not larger than 600 × 800. For other forms choose **Custom size in pixels**.
+- **Online forms** often ask for pixels, not millimetres. **Nigeria passport, online upload** saves 900 × 1200 pixels under 2 MB, because the upload page refuses photos that are not larger than 600 × 800. The two dashed lines show the smallest and largest head the page allows (29 to 34 mm of a 45 mm high photo). For other forms choose **Custom size in pixels**.
 - The app warns you when your photo is too small for a sharp result.
 - Printed sizes are 300 dpi and the file records its real print size.
 - Print at 100% / "actual size", then cut along the grey lines.
