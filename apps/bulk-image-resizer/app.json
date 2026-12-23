@@ -5,7 +5,7 @@
   "description": "Drop in as many photos as you like, choose a size and quality, and get smaller images back in seconds. Everything happens on your device: nothing is uploaded, and location data in photos is removed.",
   "category": "image-processing",
   "tags": ["resize", "compress", "jpeg", "webp", "png", "photos", "batch"],
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "MIT",
   "status": "beta",
   "runsIn": ["browser"],

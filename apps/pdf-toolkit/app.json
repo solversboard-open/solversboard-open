@@ -5,7 +5,7 @@
   "description": "Everything you need for everyday PDF jobs in one place: merge files, extract or split pages, rotate and reorder, add a watermark or page numbers, turn photos into a PDF and shrink big files. Your documents never leave your device.",
   "category": "pdf-documents",
   "tags": ["pdf", "merge", "split", "compress", "watermark", "rotate", "images-to-pdf"],
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "status": "beta",
   "runsIn": ["browser"],
