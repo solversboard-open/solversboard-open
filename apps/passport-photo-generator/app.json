@@ -5,7 +5,7 @@
   "description": "Crop your photo to the exact size for a passport, visa or ID, then download a print-ready sheet or a single photo, even under a file-size limit for online forms. Your photo never leaves your device.",
   "category": "image-processing",
   "tags": ["passport", "id-photo", "visa", "crop", "print", "photo"],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "status": "beta",
   "runsIn": ["browser"],

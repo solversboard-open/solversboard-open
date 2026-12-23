@@ -15,7 +15,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - **No backend or database** for the apps or the directory.
 - **Dependencies:** plain HTML/CSS/JS, no build step, no framework. A library may be vendored only when re-implementing it would be unreasonable, and it must be declared in the app's `vendor.json` (name, version, licence, source, why, sha256) and justified in the app README. CI verifies checksums. Currently vendored: pdf-lib (MIT) and pdf.js (Apache-2.0) in `pdf-toolkit`.
 - **Honesty:** only mark an app `stable` when it is functional, tested, documented and works offline. Say plainly what an app can't do. For rules that change by country (passport photo sizes etc.), tell users to check the official source.
-- **Design:** one purple brand (`--sb-purple`), shared CSS only in `packages/ui/open.css`. Mobile first (no sideways scroll at 360px), keyboard accessible. The directory site is always white-background (no dark mode, no purple bands) with purple as the accent: owner's choice.
+- **Design:** one purple brand (`--sb-purple`), shared CSS only in `packages/ui/open.css`. Mobile first (no sideways scroll at 360px), keyboard accessible. The directory site and all apps are always white-background (no dark mode, no purple bands) with purple as the accent: owner's choice.
 
 ## Repo layout
 - `apps/<slug>/`: one folder per app (`index.html`, `app.js` and optional `logic.js`, `app.json`, `README.md`, `manifest.webmanifest`, `sw.js`, `open.css`, `app.test.mjs`, optional `vendor/` + `vendor.json`).
@@ -41,9 +41,9 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - **Logos/icons** live once on the site at `/icons/` (from `site/assets/icons/`, taken from the main SolversBoard brand). Apps reference them by absolute path (`/icons/icon-96.png` favicon, `/icons/icon-192.png` and `/icons/icon-512.png` in `manifest.webmanifest`), so they are not copied into each app. The source logos have solid white backgrounds, so they sit on white (nav bar, About card), never directly on purple. App headers link back to open.solversboard.com; the site links to https://solversboard.com in the nav, footer and About page.
 
 ## Current apps
-- `bulk-image-resizer` 1.0.1 (beta): resize/compress batches in the browser, zip download.
-- `passport-photo-generator` 0.1.1 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
-- `pdf-toolkit` 0.1.1 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
+- `bulk-image-resizer` 1.0.2 (beta): resize/compress batches in the browser, zip download.
+- `passport-photo-generator` 0.1.2 (beta): crop to country sizes, print sheets, size-limited JPEG, 300 dpi.
+- `pdf-toolkit` 0.1.2 (beta): merge, split, reorder/rotate, watermark, photos to PDF, compress. Not yet: password-protected PDFs, non-Latin watermark text.
 
 ## Roadmap (initial ten, in `site/roadmap.json`)
 Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit. Next candidates: Image Background Remover, Universal File Converter, Audio/Video Noise Remover, Universal Video Compressor, Offline Transcription, Screen Recorder and Screenshot Editor, AI Photo Naturalizer. Heavy AI/media apps need models (hosted on Hugging Face/GitHub, cached offline) and sometimes the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
