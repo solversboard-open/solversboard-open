@@ -53,7 +53,7 @@ The owner is a self-funded solo founder. Keep everything free to run: static hos
 - `file-converter` 0.1.0 (beta): pictures, video, sound, PDF (out of), DOCX, HTML, Markdown, text, XLSX, CSV, JSON, in batches. Our own DOCX/XLSX/GIF/ICO/BMP code. Not yet: anything to PDF except pictures, PDF to Word, PPTX, old .doc/.xls, AVI.
 
 ## Roadmap (initial ten, in `site/roadmap.json`)
-Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover, Screen Recorder and Screenshot Editor, Noise Remover, Universal Video Compressor, Universal File Converter. The initial list is finished; plan new ideas with the owner. (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
+Done: Bulk Image Resizer, Passport Photo Generator, PDF Toolkit, Image Background Remover, Screen Recorder and Screenshot Editor, Noise Remover, Universal Video Compressor, Universal File Converter. The initial list is finished. The proposed next apps, with every idea from the owner's lists mapped, are in `docs/app-plan.md`; check its status line before building. (Transcription and AI Photo Naturalizer were dropped: they need AI.) Heavy media apps sometimes need the desktop build. Label each app honestly ("works in browser" / "best on desktop"). When an app ships, remove its entry from `site/roadmap.json` (the real app replaces it automatically if the slug matches).
 
 ## Still to do
 - Confirm CI and the release workflow run green on GitHub (Actions tab); run **Release apps** so Download buttons work.

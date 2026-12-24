@@ -1,0 +1,110 @@
+# App plan
+
+Status: **proposed**, waiting for the owner's choice. Made from the owner's two idea lists (20 and 100 ideas) plus five extra ideas. Nothing here is announced on the website until it is added to `site/roadmap.json`.
+
+## Rules for choosing
+
+1. An everyday problem that people often pay, sign up or install something for.
+2. Works offline, without AI and without live data.
+3. Light: works on old phones and uses little mobile data. A new app should be under 300 KB to download, unless a library is really needed.
+4. Ready for other languages: all words of a new app live in one file, and names such as Ọlá or 你好 must work, also in PDFs. English first; translations are checked by a speaker before they go live.
+5. One good app instead of several tiny ones that share the same data.
+
+Apps that keep data store it only in that browser, so each one gets **Save backup** and **Open backup**. People can't share live data between devices. A closed web app can't send reminders reliably, so dates are exported as a file for the person's own calendar app.
+
+Effort: S small, M medium, L large.
+
+## Wave 1: the next ten
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 1 | **Invoice and Receipt Maker** | Invoice Generator, 075 Purchase Order Generator, 076 Delivery Note Generator | Invoices, quotes, receipts, purchase orders and delivery notes as PDF. Logo, tax, any currency including ₦. Saved customers and items. | M | PDF pages, saved data |
+| 2 | **CV Builder** | 061 Resume Builder, 062 Resume Keyword Comparator, 065 Cover Letter Formatter | CV and matching cover letter as PDF. Shows which words from a job advert are missing (plain word matching, no AI). | M | PDF pages, saved data |
+| 3 | **GPA and Exam Score Calculator** | 051 GPA and CGPA Calculator, 052 Required Exam Score Calculator | GPA and CGPA on 4, 5, 7, 10 point and custom scales, and the score needed for a target grade. | S | saved data |
+| 4 | **PDF Form Filler and Signer** | 009 Form Filler, 001 Signature Extractor | Type on any PDF, tick boxes, add a signature drawn by hand or lifted from a photo. | M | PDF reader |
+| 5 | **QR Code Maker and Scanner** | extra idea | Links, Wi-Fi and contacts, with a logo. Also reads codes from the camera or a picture. | S | QR codes |
+| 6 | **Certificate Maker** | 004 Certificate Generator | One certificate, or hundreds from an Excel or CSV list of names. | M | PDF pages, lists |
+| 7 | **ID and Business Card Maker** | 007 ID Card Generator, 071 Business Card Generator | ID cards with photo and QR code, and business cards, on print sheets with cut lines. | M | PDF pages, lists, QR codes |
+| 8 | **Document Scanner** | 002 Document Scanner, 003 Document Straightener | A phone photo of a page becomes a straight, clean PDF. Corners can be moved by hand. Curved book pages come later. | L | picture straightening |
+| 9 | **Bill Splitter** | 021 Shared Bill Splitter | Who paid, who owes whom, in the fewest payments. Uneven shares and several currencies with a rate you type. | S | saved data |
+| 10 | **Photo Privacy Cleaner** | 035 Face Privacy Blurrer, 036 Screenshot Cleaner | Removes hidden location and camera details, blurs what you mark, trims screenshot edges. | S | picture editor |
+
+## Wave 2
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 11 | **Video Trimmer and Joiner** | extra idea | Cut, join and crop videos. | M | video engine |
+| 12 | **Teleprompter** | 084 Teleprompter | Scrolling script with speed, size and mirror mode. | S | - |
+| 13 | **Photo Print and Collage Maker** | 032 Photo Print Layout Maker, 033 Image Border Extender, 038 Photo Contact Sheet Generator, 040 Photo Collage Maker | Different photos on one sheet, collages, contact sheets, borders. | M | print sheets |
+| 14 | **Attendance Register** | 091 Attendance Register | Classes, churches, clubs and meetings, with Excel export. | S | saved data, lists |
+| 15 | **Study and Exam Planner** | 053 Examination Timetable Generator, 054 Assignment Deadline Manager | Exam timetable, revision plan and deadlines, with a file for your calendar app. | M | calendar file |
+| 16 | **Text Tools** | 081 Text Case Converter, 082 Text Cleanup Tool, 083 Duplicate Text Remover, 058 Reading Time Estimator | Change case, clean up, remove duplicate lines, count words and reading time. | S | - |
+| 17 | **Budget and Expense Tracker** | 022 Subscription Cost Analyzer, 028 Savings Challenge Generator, 050 Public Transport Expense Tracker | Income, spending, subscriptions, transport and savings goals. | M | saved data |
+| 18 | **Timesheet and Shift Planner** | 068 Timesheet Generator, 069 Shift Schedule Planner, 093 Volunteer Schedule Manager | Hours worked, rotas for staff or volunteers, printable. | M | saved data, PDF pages |
+| 19 | **Event Ticket Maker** | 080 Event Ticket Generator | Numbered tickets with QR codes, and a check-in list on one device. | M | PDF pages, QR codes, lists |
+| 20 | **Flashcards and Exam Practice** | extra idea | Repeats the cards you forget, timed practice tests. | M | saved data |
+
+## Wave 3 and later
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 21 | **Price and Profit Calculator** | 073 Profit Margin Calculator, 026 Discount Comparison Tool, 027 Unit Price Comparator | Margin, markup, break-even, best offer, price per unit. | S | - |
+| 22 | **Sales Register** | 074 Small Business Sales Register | Daily sales and summaries for a small shop. | M | saved data |
+| 23 | **Loan, Rent and Salary Calculator** | 023 Salary Breakdown Calculator, 024 Rent Affordability Simulator, 025 Debt Repayment Simulator, 030 Inflation Purchasing Power Calculator | Repayments, affordable rent, pay breakdown, effect of an inflation rate you type. | S | - |
+| 24 | **Label and Envelope Maker** | 072 Product Label Designer, 006 Envelope Address Printer | Product labels and addressed envelopes, one or many. | S | PDF pages, lists |
+| 25 | **Menu and Catalogue Maker** | 077 Digital Product Catalog Maker, 078 Restaurant Menu Designer | Menus and price lists with photos. | M | PDF pages |
+| 26 | **Letterhead and Poster Maker** | 005 Letterhead Designer, 100 Community Lost and Found Poster Maker | Letterheads, notices, lost and found posters. | S | PDF pages |
+| 27 | **Practice Sheet and Graph Paper Maker** | 055 Handwriting Practice Sheet Generator, 056 Graph Paper Generator, 057 Printable Worksheet Generator | Handwriting sheets, graph paper, maths worksheets with answers. | S | PDF pages |
+| 28 | **Tournament Maker** | 096 Sports Tournament Generator | Brackets, fixtures and tables. | M | - |
+| 29 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
+| 30 | **Calendar Maker** | 098 Printable Calendar Designer, 094 Birthday and Anniversary Reminder | Printable calendars with your own holidays and birthdays, and a file for your calendar app. | S | PDF pages, calendar file |
+| 31 | **Subtitle Fixer** | 090 Subtitle Synchronizer | Moves and stretches subtitle timing. | S | - |
+| 32 | **Document Compare** | 008 Document Comparison | Shows what changed between two texts, Word files or PDFs. | M | Word and PDF reader |
+| 33 | **Picture Colour and Compare Tools** | 037 Image Color Palette Extractor, 039 Image Difference Detector, 088 Color Vision Simulator | Colour codes, differences between pictures, colour-blind view. | S | - |
+| 34 | **Travel Planner** | 041 Travel Packing Assistant, 042 Travel Budget Planner, 045 Luggage Weight Planner, 047 Passport Expiry Reminder, 048 Travel Itinerary Builder | Packing, budget, luggage weight, day plan and document expiry dates. | M | saved data, calendar file |
+| 35 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 36 | **Kitchen Planner** | 012 Grocery List Organizer, 013 Food Expiry Tracker, 020 Recipe Portion Converter | Shopping list, expiry dates and recipe portions. | M | saved data |
+| 37 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
+| 38 | **Home and Fuel Calculator** | 015 Appliance Energy Calculator, 017 Paint Quantity Calculator, 044 Fuel Cost Calculator | Electricity, paint and journey costs. | S | - |
+| 39 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
+| 40 | **Event Planner** | 092 Event Seating Planner, 099 Wedding and Event Budget Planner | Guests, seating, vendors and budget. | M | saved data |
+| 41 | **Meeting Minutes Maker** | 097 Meeting Minutes Generator | Notes, decisions and actions as PDF or Word. | S | PDF pages |
+| 42 | **Job Application Tracker** | 063 Job Application Tracker, 067 Work Experience Calculator | Applications, interviews and total work experience. | S | saved data |
+| 43 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
+| 44 | **Typing Trainer** | 059 Typing Speed Trainer | Speed and accuracy in several languages. | S | - |
+| 45 | **Email Signature and Portfolio Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A signature to paste, or a one-page website to download. | M | - |
+| 46 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
+| 47 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 48 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 49 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 50 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
+| 51 | **File Locker** | extra idea | Password protection for any file. A forgotten password can't be recovered. | S | - |
+
+## Improve apps we already have
+
+| App | Idea | Change |
+|---|---|---|
+| Bulk Image Resizer | 031 Social Media Image Resizer, 034 Photo Date Stamper | Ready-made social media sizes; date stamp. |
+| PDF Toolkit | 010 Booklet Maker | Page order for booklets. |
+| Screen Recorder | 064 Interview Practice Recorder | Camera-only recording for interview practice. |
+
+## Already built
+
+From the first list: Noise Remover, Passport Photo Maker, PDF Toolkit, Video Compressor, Image Background Remover, and Universal Image Converter (inside the Universal File Converter).
+
+## Not building
+
+| Idea | Why |
+|---|---|
+| AI Photo Naturalizer | Needs AI. |
+| Offline Transcription | Needs an AI speech model. |
+| 029 Remittance Cost Comparator | Needs live fees and exchange rates. Our apps don't use the internet, and old rates would mislead people. |
+| 085 Live Caption Display | Needs speech AI, or sends your voice to a company's server. |
+
+## Shared parts to build once
+
+- **PDF pages:** lays out text, pictures and tables on pages, with a font that has ₦ and accented letters. First used by the Invoice Maker.
+- **Saved data:** keeps records in the browser, with backup files.
+- **QR codes:** our own maker; also used on ID cards and tickets.
+- **Lists:** reads names from Excel or CSV (the File Converter already does this).
+- **Calendar file:** dates that open in any calendar app.
