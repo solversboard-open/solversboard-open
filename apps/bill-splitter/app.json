@@ -1,0 +1,25 @@
+{
+  "slug": "bill-splitter",
+  "name": "Bill Splitter",
+  "tagline": "See who owes whom, in the fewest payments",
+  "description": "Split restaurant bills, trips, rent and shopping. Share equally, by item, by percent or by exact amounts, with several payers and several currencies, then settle everyone up in the fewest payments. Share the result in your chat.",
+  "category": "personal-finance",
+  "tags": [
+    "bill",
+    "split",
+    "expenses",
+    "trip",
+    "roommates",
+    "restaurant",
+    "money",
+    "tip"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

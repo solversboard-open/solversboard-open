@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill Splitter · SolversBoard Open</title>
+<meta name="description" content="Split bills, trips and rent. See who owes whom in the fewest payments. Free, private, no account, works offline.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 16px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;align-items:start}
+ .stack{display:grid;gap:12px;align-content:start}
+ main input:not([type=checkbox],[type=file],[type=color]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ input[type=date],input[type=search],textarea{padding:0 10px;border:1px solid var(--sb-border);border-radius:10px;background:var(--sb-card);color:var(--sb-text)}
+ textarea{padding:9px 10px;resize:vertical}
+ input[type=color]{width:64px;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem}
+ .check{display:flex;gap:10px;align-items:center;min-height:40px}
+ .check input{width:20px;height:20px;flex:none}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .sb-wrap{max-width:1080px}.sb-header{padding-inline:max(16px,calc((100% - 1048px) / 2))}
+ .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:start}
+ .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:0 0 10px}.people>div{display:flex;gap:4px}.people input{flex:1}
+ .adder{display:flex;gap:8px;align-items:end}.adder label{flex:1}.adder .mini{min-height:44px}
+ .rate{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-weight:600}.rate input{width:130px!important}
+ ul.list{list-style:none;margin:0;padding:0}.list>li{border-top:1px solid var(--sb-border)}.list>li:first-child{border-top:0}
+ .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;width:100%;padding:12px 6px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}.entry:hover{background:#faf8ff}.entry:focus-visible{outline:3px solid var(--sb-purple);outline-offset:-2px}.entry b{overflow-wrap:anywhere}.entry small{color:var(--sb-muted);font-size:.85rem;overflow-wrap:anywhere}.entry .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.entry small.n{font-weight:400}.entry .bad{margin:0}
+ .pay{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 0}.pay>span{flex:1 1 160px;overflow-wrap:anywhere}.pay strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+ .bal summary{display:flex;flex-wrap:wrap;gap:0 12px;padding:10px 4px;cursor:pointer;min-height:44px;align-items:center}.bal summary>:first-child{flex:1 1 110px;font-weight:600;overflow-wrap:anywhere}.bal summary>:first-child::before{content:"›";display:inline-block;width:16px;color:var(--sb-link);font-weight:800}.bal[open] summary>:first-child::before{transform:rotate(90deg);transform-origin:4px 60%}.bal summary::-webkit-details-marker{display:none}.up{color:#047857;font-weight:700}.down{color:var(--sb-bad);font-weight:700}.meter{flex-basis:100%;height:6px;background:var(--sb-purple-soft);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:#059669}.meter.minus i{background:var(--sb-bad);margin-left:auto}
+ .bal dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0 0 12px;padding:0 4px 0 20px;font-size:.9rem}.bal dt{overflow-wrap:anywhere;color:var(--sb-muted)}.bal dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.bal .sum{color:var(--sb-text);font-weight:600}
+ .bar{position:sticky;bottom:0;z-index:2;display:flex;gap:12px;align-items:center;padding:10px 14px;margin-block:16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}.bar span{margin-right:auto;overflow-wrap:anywhere}.bar strong{font-size:1.1rem;font-variant-numeric:tabular-nums}.bar .sb-btn{width:auto;flex:none}
+ dialog{width:min(620px,100%);max-width:100%;max-height:min(92dvh,900px);padding:0;border:1px solid var(--sb-border);border-radius:var(--sb-radius);color:inherit}dialog::backdrop{background:#1e103880}dialog form{display:flex;flex-direction:column;max-height:inherit}.in{flex:1;overflow:auto;padding:18px;display:grid;gap:16px;align-content:start}.in h2{margin:0}.in h3{margin:0 0 8px;font-size:1rem}
+ .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--sb-border);background:#fff}.foot p{flex:1 1 100%;margin:0;font-weight:600;font-size:.92rem}.foot .sb-btn{width:auto}.foot .push{margin-right:auto}.foot p.bad{margin:0}
+ dialog input:not([type=checkbox]),dialog select{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+ .each{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(84px,auto);gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:.92rem;border-top:1px solid #f1ecfb;padding:4px 0}.each>:first-child{overflow-wrap:anywhere}.each output{text-align:right;font-variant-numeric:tabular-nums;font-weight:400;color:var(--sb-muted)}.each.tick{grid-template-columns:22px minmax(0,1fr) auto;cursor:pointer}.each.tick input{width:20px;height:20px}
+ .food{border-top:1px solid var(--sb-border);padding:10px 0}.food .line{display:grid;grid-template-columns:minmax(0,1fr) 100px 44px;gap:8px;margin-bottom:8px}.food .chip{min-height:36px;padding:0 12px;font-size:.88rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}#toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
+ @media(max-width:860px){.cols{display:block}}
+ @media(max-width:480px){dialog{width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}dialog form{height:100%}.in{padding:14px}.foot{padding:10px 14px}.foot .push{flex:1 1 100%;margin:-8px 0 0}.foot .sb-btn{flex:1}.each{grid-template-columns:minmax(0,1fr) 92px minmax(72px,auto)}.bar{gap:8px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Bill Splitter</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="full" role="alert" data-t="noRoom" hidden></p>
+  <section class="sb-card"><h2 data-t="groups"></h2><div class="chips" id="groups" role="group" data-label="groups"></div>
+    <div class="grid" style="margin:16px 0"><label class="sb-field"><span data-t="groupName"></span><input type="text" id="name" maxlength="80" autocomplete="off"></label><label class="sb-field"><span data-t="home"></span><select id="home"></select></label></div>
+    <h3 data-t="people" style="margin:0 0 8px;font-size:1rem"></h3><div class="people" id="people"></div>
+    <form class="adder" id="adder"><label class="sb-field"><span data-t="addNames"></span><input type="text" id="names" autocomplete="off" aria-describedby="names-hint"></label><button class="mini" data-t="add"></button></form><p class="hint" id="names-hint" data-t="namesHint" style="margin:6px 0 0"></p>
+    <div id="rates-box" hidden><h3 data-t="rates" style="margin:18px 0 0;font-size:1rem"></h3><p class="hint" data-t="ratesHint" style="margin:4px 0"></p><div id="rates"></div></div></section>
+  <p class="sb-muted" id="start" data-t="start"></p>
+  <div id="work" hidden><div class="cols">
+    <section class="sb-card"><h2 data-t="entries"></h2><ul class="list" id="entries"></ul><p class="hint" id="none" data-t="none"></p><p style="margin:12px 0 0"><button class="mini" type="button" id="add-pay" data-t="addPayment"></button></p></section>
+    <div><section class="sb-card"><h2 data-t="settleTitle"></h2><p class="bad" id="wrong" hidden style="margin:0 0 8px"></p><ul class="list" id="settle"></ul><p id="settle-note" class="hint" style="margin:8px 0 0"></p><div class="sb-row" style="margin-top:12px"><button class="mini" type="button" id="share" data-t="shareText" hidden></button><button class="mini" type="button" id="copy" data-t="copyText"></button><button class="mini" type="button" id="csv" data-t="csv"></button></div></section>
+    <section class="sb-card"><h2 data-t="balances"></h2><div id="balances"></div></section></div>
+  </div><div class="bar"><span><span data-t="total"></span><br><strong id="total"></strong></span><button class="sb-btn" type="button" id="add-spend" data-t="addExpense"></button></div></div>
+  <section class="sb-card"><h2 data-t="saveBox"></h2><p class="sb-muted" data-t="saved"></p><div class="sb-row"><button class="mini" type="button" id="one" data-t="one"></button><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label><button class="mini" type="button" id="delete" data-t="deleteGroup"></button></div></section>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<dialog id="box" aria-labelledby="box-title"><form method="dialog" id="form" novalidate><div class="in" id="in"></div><div class="foot"><p id="state" role="status"></p><button class="mini" type="button" id="remove" data-t="remove"></button><button class="mini" type="button" id="again" data-t="again"></button><span class="push"></span><button class="mini" type="button" id="cancel" data-t="cancel"></button><button class="sb-btn" type="submit" data-t="save"></button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
