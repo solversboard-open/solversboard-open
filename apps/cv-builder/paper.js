@@ -1,0 +1,103 @@
+// Pages with text, lines, boxes and pictures. The same pages can be shown on screen and saved as a PDF, so both always match.
+// Sizes are in points (72 per inch), measured from the top left. Text comes from Noto Sans; letters it lacks (such as Chinese, Arabic
+// or emoji) are drawn by the browser and placed as small pictures.
+import { openFont } from './font.js';
+import { join, text as ascii } from './bytes.js';
+
+export const A4 = [595.28, 841.89], LETTER = [612, 792];
+const through = async (b, kind) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(kind)).arrayBuffer());
+const safe = url => { try { return encodeURI(decodeURI(url)).replace(/[()\\]/g, c => '%' + c.charCodeAt(0).toString(16)); } catch { return encodeURI(url).replace(/[()\\]/g, c => '%' + c.charCodeAt(0).toString(16)); } };
+export const inflate = b => through(b, new DecompressionStream('deflate-raw')), squeeze = b => through(b, new CompressionStream('deflate'));
+
+/** packed: { regular, bold }, each a compressed font as base64 text. */
+export async function openFonts(packed) {
+  const out = {}; for (const k of ['regular', 'bold']) { const b = await inflate(Uint8Array.from(atob(packed[k]), c => c.charCodeAt(0))); out[k] = openFont(b); if (typeof FontFace !== 'undefined' && typeof document !== 'undefined') { const f = new FontFace('SB Print', b, { weight: k === 'bold' ? '700' : '400' }); document.fonts.add(await f.load()); } }
+  return out;
+}
+
+const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/, isMark = c => c >= 0x300 && c <= 0x36f, SOLO = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/;
+let ruler = null; const inkFont = (size, bold) => `${bold ? 'bold ' : ''}${size}px system-ui, sans-serif`;
+const inkWidth = (s, bold) => { if (typeof document === 'undefined') return [...s].length * 1000; ruler ??= document.createElement('canvas').getContext('2d'); ruler.font = inkFont(100, bold); return ruler.measureText(s).width * 10; };
+
+export class Paper {
+  constructor(fonts, size = A4) { this.fonts = fonts; [this.w, this.h] = size; this.pages = []; }
+  page() { this.pages.push([]); return this; }
+  add(op, page = this.pages.length - 1) { this.pages[page].push(op); }
+  /** Splits text into stretches: { glyphs: [{ g, c, x, y, w }], w } from the font, or { ink: text, w } for the browser to draw. Widths per 1000. */
+  shape(s, bold) {
+    const f = this.fonts[bold ? 'bold' : 'regular']; s = s.normalize('NFC').replace(/[\t\u2000-\u200a]/g, ' ').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, ''); if (!s) return [];
+    if (RIGHT_TO_LEFT.test(s)) return [{ ink: s, w: inkWidth(s, bold) }]; const runs = [], kinds = Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map(x => x.segment) : s.match(/.[\u0300-\u036f]*/gu) ?? [];
+    for (const piece of kinds) {
+      const codes = [...piece].map(c => c.codePointAt(0)), last = runs.at(-1);
+      if (codes.some(c => !f.glyph(c))) { if (last?.ink) { last.ink += piece; last.w = inkWidth(last.ink, bold); } else runs.push({ ink: piece, w: inkWidth(piece, bold) }); continue; }
+      let run = last?.glyphs ? last : null; if (!run) runs.push(run = { glyphs: [], w: 0 }); let base = null, top = 0;
+      for (const c of codes) {
+        const g = f.glyph(c), box = f.box(g); if (!isMark(c) || !base || !box) { const w = f.width(g); base = { x: run.w, w, box: box ?? [0, 0, w, 500] }; top = base.box[3]; run.glyphs.push({ g, c, x: run.w, y: 0, w }); run.w += w; continue; }
+        const under = box[3] < 100, x = base.x + (base.box[0] + base.box[2]) / 2 - (box[0] + box[2]) / 2, y = under ? 0 : Math.max(0, top + 50 - box[1]); if (!under) top = box[3] + y; run.glyphs.push({ g, c, x, y, w: 0 });     // accents sit centred above or below their letter
+      }
+    }
+    return runs;
+  }
+  width(s, size, bold) { return this.shape(s, bold).reduce((n, r) => n + r.w, 0) * size / 1000; }
+  /** Breaks text into lines that fit. Line breaks in the text are kept. */
+  wrap(s, room, size, bold) {
+    const out = [];
+    for (const para of String(s ?? '').replace(/\r\n?/g, '\n').split('\n')) {
+      let line = ''; const words = para.split(/( +)/).flatMap(w => (SOLO.test(w) ? [...w] : [w]));
+      for (let w of words) {
+        if (!w || this.width((line + w).trimEnd(), size, bold) <= room) { line += w; continue; } if (line.trim()) { out.push(line.trimEnd()); line = ''; } w = w.trimStart();
+        while (this.width(w, size, bold) > room) { const c = [...w]; let n = c.length - 1; while (n > 1 && this.width(c.slice(0, n).join(''), size, bold) > room) n--; out.push(c.slice(0, Math.max(1, n)).join('')); w = c.slice(Math.max(1, n)).join(''); } line = w;
+      }
+      out.push(line.trimEnd());
+    }
+    return out;
+  }
+  /** One line of text with its baseline at y. align: 'left', 'right' or 'center' around x. */
+  text(s, x, y, { size = 10, bold = false, color = '#000000', align = 'left', page } = {}) { const runs = this.shape(String(s), bold), w = runs.reduce((n, r) => n + r.w, 0) * size / 1000; if (runs.length) this.add({ t: 'text', runs, x: align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, y, size, bold, color }, page); return w; }
+  box(x, y, w, h, color, page) { this.add({ t: 'box', x, y, w, h, color }, page); }
+  /** picture: a canvas. */
+  picture(picture, x, y, w, h, page) { this.add({ t: 'picture', picture, x, y, w, h }, page); }
+
+  /** Makes a rectangle of the PDF open a web, email or phone address. */
+  link(url, x, y, w, h, page) { this.add({ t: 'link', url, x, y, w, h }, page); }
+
+  /* ---------- on screen ---------- */
+  draw(ctx, n, scale) {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, this.w, this.h); ctx.imageSmoothingQuality = 'high'; ctx.fontKerning = 'none'; ctx.textBaseline = 'alphabetic';
+    for (const o of this.pages[n]) {
+      if (o.t === 'link') continue;
+      if (o.t === 'picture') { ctx.drawImage(o.picture, o.x, o.y, o.w, o.h); continue; } ctx.fillStyle = o.color; if (o.t === 'box') { ctx.fillRect(o.x, o.y, o.w, o.h); continue; } let x = o.x; const k = o.size / 1000;
+      for (const r of o.runs) { if (r.ink) { ctx.font = inkFont(o.size, o.bold); ctx.fillText(r.ink, x, o.y); } else { ctx.font = `${o.bold ? 700 : 400} ${o.size}px "SB Print"`; for (const g of r.glyphs) ctx.fillText(String.fromCodePoint(g.c), x + g.x * k, o.y - g.y * k); } x += r.w * k; }
+    }
+  }
+
+  /* ---------- as a PDF ---------- */
+  async pdf({ title = '', lang = 'en' } = {}) {
+    const objects = [], put = (head, body) => { objects.push(body ? join([ascii(`${head.replace(/>>$/, '')}/Length ${body.length}>>\nstream\n`), body, ascii('\nendstream')]) : ascii(head)); return objects.length; }, hold = () => { objects.push(null); return objects.length; }, fill = (id, s) => { objects[id - 1] = ascii(s); };
+    const num = v => String(+v.toFixed(3)), rgb = c => [1, 3, 5].map(i => num(parseInt(c.slice(i, i + 2), 16) / 255)).join(' '), root = hold(), tree = hold(), names = {}, cuts = {};
+    for (const k of ['regular', 'bold']) {
+      const used = new Map(); for (const p of this.pages) for (const o of p) if (o.t === 'text' && o.bold === (k === 'bold')) for (const r of o.runs) for (const g of r.glyphs ?? []) used.set(g.g, g.c); if (!used.size) continue; const f = this.fonts[k], { file, order } = f.cut([...used.keys()]); cuts[k] = new Map(order.map((g, i) => [g, i]));
+      const tag = 'SBOPEN+NotoSans-' + (k === 'bold' ? 'Bold' : 'Regular'), data = put(`<</Filter/FlateDecode/Length1 ${file.length}>>`, await squeeze(file)), about = put(`<</Type/FontDescriptor/FontName/${tag}/Flags 32/FontBBox[${f.frame.join(' ')}]/ItalicAngle 0/Ascent ${Math.round(f.ascent)}/Descent ${Math.round(f.descent)}/CapHeight ${Math.round(f.cap)}/StemV ${k === 'bold' ? 140 : 80}/FontFile2 ${data} 0 R>>`);
+      const inner = put(`<</Type/Font/Subtype/CIDFontType2/BaseFont/${tag}/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor ${about} 0 R/CIDToGIDMap/Identity/W[0[${order.map(g => Math.round(f.width(g))).join(' ')}]]>>`), hex = (n, l = 4) => n.toString(16).padStart(l, '0'), utf16 = c => [...String.fromCodePoint(c)].join('').split('').map(x => hex(x.charCodeAt(0))).join(''), list = [...used].map(([g, c]) => `<${hex(cuts[k].get(g))}><${utf16(c)}>`), blocks = []; for (let i = 0; i < list.length; i += 100) blocks.push(`${Math.min(100, list.length - i)} beginbfchar\n${list.slice(i, i + 100).join('\n')}\nendbfchar`);
+      const back = put('<</Filter/FlateDecode>>', await squeeze(ascii(`/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo<</Registry(Adobe)/Ordering(UCS)/Supplement 0>>def\n/CMapName/Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000><ffff>\nendcodespacerange\n${blocks.join('\n')}\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend`))); names[k] = put(`<</Type/Font/Subtype/Type0/BaseFont/${tag}/Encoding/Identity-H/DescendantFonts[${inner} 0 R]/ToUnicode ${back} 0 R>>`);
+    }
+    const images = new Map(), image = async c => { if (images.has(c)) return images.get(c); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, n = d.length / 4, col = new Uint8Array(n * 3), see = new Uint8Array(n); let clear = false; for (let i = 0; i < n; i++) { col[i * 3] = d[i * 4]; col[i * 3 + 1] = d[i * 4 + 1]; col[i * 3 + 2] = d[i * 4 + 2]; see[i] = d[i * 4 + 3]; if (see[i] < 255) clear = true; } const size = `/Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/BitsPerComponent 8/Filter/FlateDecode`, soft = clear ? put(`<<${size}/ColorSpace/DeviceGray>>`, await squeeze(see)) : 0, id = put(`<<${size}/ColorSpace/DeviceRGB${soft ? `/SMask ${soft} 0 R` : ''}>>`, await squeeze(col)); images.set(c, id); return id; };
+    const sheets = [];
+    for (const p of this.pages) {
+      const out = [], links = [], uses = new Set(), show = (id, x, y, w, h) => { uses.add(id); out.push(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(this.h - y - h)} cm /I${id} Do Q`); };
+      for (const o of p) {
+        if (o.t === 'link') { links.push(put(`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${[o.x, this.h - o.y - o.h, o.x + o.w, this.h - o.y].map(num).join(' ')}]/A<</S/URI/URI(${safe(o.url)})>>>>`)); continue; }
+        if (o.t === 'box') { out.push(`${rgb(o.color)} rg ${num(o.x)} ${num(this.h - o.y - o.h)} ${num(o.w)} ${num(o.h)} re f`); continue; } if (o.t === 'picture') { show(await image(o.picture), o.x, o.y, o.w, o.h); continue; } let x = o.x; const k = o.size / 1000, map = cuts[o.bold ? 'bold' : 'regular'];
+        for (const r of o.runs) {
+          if (r.ink) { const big = 4, c = document.createElement('canvas'), pad = o.size * 0.3; c.width = Math.ceil((r.w * k + pad * 2) * big); c.height = Math.ceil(o.size * 1.9 * big); const q = c.getContext('2d'); q.scale(big, big); q.font = inkFont(o.size, o.bold); q.fillStyle = o.color; q.fillText(r.ink, pad, o.size * 1.35); show(await image(c), x - pad, o.y - o.size * 1.35, c.width / big, c.height / big); }
+          else { out.push(`BT /${o.bold ? 'B' : 'R'} ${num(o.size)} Tf ${rgb(o.color)} rg`); let line = null; const flush = () => { if (line) out.push(`1 0 0 1 ${num(x + line.x * k)} ${num(this.h - o.y + line.y * k)} Tm <${line.s}> Tj`); line = null; }; for (const g of r.glyphs) { if (!line || g.y !== line.y || Math.abs(line.end - g.x) > 0.01) { flush(); line = { x: g.x, y: g.y, s: '' }; } line.s += map.get(g.g).toString(16).padStart(4, '0'); line.end = g.x + g.w; } flush(); out.push('ET'); }
+          x += r.w * k;
+        }
+      }
+      const body = put('<</Filter/FlateDecode>>', await squeeze(ascii(out.join('\n')))); sheets.push(put(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 ${num(this.w)} ${num(this.h)}]/Contents ${body} 0 R${links.length ? `/Annots[${links.map(i => i + ' 0 R').join(' ')}]` : ''}/Resources<</Font<<${names.regular ? `/R ${names.regular} 0 R` : ''}${names.bold ? `/B ${names.bold} 0 R` : ''}>>/XObject<<${[...uses].map(i => `/I${i} ${i} 0 R`).join('')}>>>>>>`));
+    }
+    const wide = s => '<feff' + [...s].flatMap(c => c.split('')).map(c => c.charCodeAt(0).toString(16).padStart(4, '0')).join('') + '>'; fill(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(${lang})/ViewerPreferences<</DisplayDocTitle true>>>>`); fill(tree, `<</Type/Pages/Kids[${sheets.map(i => i + ' 0 R').join(' ')}]/Count ${sheets.length}>>`); const info = put(`<</Title${wide(title)}/Producer(SolversBoard Open)>>`);
+    const parts = [ascii('%PDF-1.7\n%\xe2\xe3\xcf\xd3\n')], at = []; let size = parts[0].length; objects.forEach((b, i) => { at.push(size); for (const x of [ascii(`${i + 1} 0 obj\n`), b, ascii('\nendobj\n')]) { parts.push(x); size += x.length; } });
+    parts.push(ascii(`xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${at.map(v => String(v).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${objects.length + 1}/Root ${root} 0 R/Info ${info} 0 R>>\nstartxref\n${size}\n%%EOF\n`)); return new Blob(parts, { type: 'application/pdf' });
+  }
+}

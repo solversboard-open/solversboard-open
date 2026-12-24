@@ -1,5 +1,4 @@
 [
-  {"slug": "cv-builder", "name": "CV Builder", "tagline": "Make a clean CV and cover letter as PDF", "category": "business"},
   {"slug": "gpa-calculator", "name": "GPA and Exam Score Calculator", "tagline": "Work out your GPA, CGPA and the score you still need", "category": "education"},
   {"slug": "pdf-form-filler", "name": "PDF Form Filler and Signer", "tagline": "Type on any PDF, tick boxes and add your signature", "category": "pdf-documents"},
   {"slug": "qr-code-maker", "name": "QR Code Maker and Scanner", "tagline": "Make and read QR codes for links, Wi-Fi and contacts", "category": "everyday-utilities"},

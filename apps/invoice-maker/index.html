@@ -39,7 +39,7 @@
  .bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-block:16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}
  .bar strong{margin-right:auto;font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
  .bar .sb-btn{width:auto}
- @media(max-width:480px){.bar{padding:8px 10px;flex-wrap:nowrap}.bar strong{font-size:.95rem;min-width:0}.bar .sb-btn{padding:0 14px;flex:none}}
+ @media(max-width:480px){.bar{padding:8px 10px;gap:6px 10px}.bar strong{flex:1 0 auto;max-width:100%;font-size:.95rem}.bar .sb-btn{padding:0 14px}#share:not([hidden])+.sb-btn{flex:1}#toast{bottom:124px}}
  #logo-now{max-width:150px;max-height:60px;display:block}
  .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
  .pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}

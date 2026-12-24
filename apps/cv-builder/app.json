@@ -1,0 +1,26 @@
+{
+  "slug": "cv-builder",
+  "name": "CV Builder",
+  "tagline": "Make a clean CV and cover letter as PDF or Word",
+  "description": "Build a clean, professional CV and a matching cover letter. Fill in a simple form, pick a design and download a PDF or Word file with no watermark. Keep a version for each job, and see which words from a job advert are missing. Everything stays on your own device and no account is needed.",
+  "category": "business",
+  "tags": [
+    "cv",
+    "resume",
+    "cover-letter",
+    "job",
+    "application",
+    "career",
+    "pdf",
+    "word",
+    "docx"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Builder · SolversBoard Open</title>
+<meta name="description" content="Make a clean CV and cover letter as PDF or Word. Free, private, no account, no watermark.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 16px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;align-items:start}
+ .stack{display:grid;gap:12px;align-content:start}
+ main input:not([type=checkbox],[type=file],[type=color]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ input[type=date],input[type=search],input[type=email],input[type=tel],textarea{padding:0 10px;border:1px solid var(--sb-border);border-radius:10px;background:var(--sb-card);color:var(--sb-text)}
+ textarea{padding:9px 10px;resize:vertical}
+ input[type=color]{width:64px;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem}
+ .check{display:flex;gap:10px;align-items:center;min-height:40px}
+ .check input{width:20px;height:20px;flex:none}
+ #paper{display:block;width:100%;max-width:640px;margin:0 auto;border:1px solid var(--sb-border);border-radius:6px;box-shadow:0 6px 24px #1e103814}
+ .bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-block:16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}
+ .bar strong{margin-right:auto;font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .bar .sb-btn{width:auto}
+ @media(max-width:480px){.bar{padding:8px 10px;gap:6px}.bar strong{flex:1 0 calc(100% - 100px);font-size:.95rem;padding-left:4px}.bar .sb-btn{flex:1}#toast{bottom:124px}}
+ #logo-now{max-width:150px;max-height:60px;display:block}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+ .pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ #list{list-style:none;margin:12px 0 0;padding:0}
+ #list li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--sb-border)}
+ #list .what{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+ .tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--sb-purple-soft);color:var(--sb-link)}.tag.ok{background:#d9f5ea;color:#046045}
+ #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
+ .sec>summary{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}
+ .sec>summary::marker{content:""}.sec>summary::-webkit-details-marker{display:none}
+ .sec>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--sb-link);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}
+ .sec[open]>summary::after{transform:rotate(225deg) translate(-4px,-4px)}
+ .sec[open]>summary{margin-bottom:12px}
+ .off>summary{color:var(--sb-muted);font-weight:600}
+ .entry{display:grid;gap:12px;padding:14px 0;border-top:1px solid var(--sb-border)}
+ .entry:first-child{border-top:0;padding-top:0}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.pair.three{grid-template-columns:2fr 1fr 1fr}
+ @media(max-width:560px){.pair{grid-template-columns:1fr}.pair.three{grid-template-columns:1fr 1fr}.pair.three>:first-child{grid-column:1/-1}}
+ .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .words{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 18px;padding:0}
+ .words li{padding:4px 12px;border-radius:99px;background:var(--sb-purple-soft);color:var(--sb-link);font-weight:600;overflow-wrap:anywhere}.words.ok li{background:#d9f5ea;color:#046045}
+ #photo-now{width:72px;height:72px;border-radius:50%}
+ h3{margin:14px 0 0;font-size:1rem}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>CV Builder</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <section class="sb-card" aria-labelledby="h-tabs"><h2 id="h-tabs" data-t="tabs"></h2><div class="chips" id="tabs" role="group" aria-labelledby="h-tabs"></div></section>
+  <div id="panel-cv">
+    <section class="sb-card stack"><h2 data-t="about"></h2><div class="grid"><label class="sb-field"><span data-t="name"></span><input type="text" id="name" maxlength="150" autocomplete="name"></label><label class="sb-field"><span data-t="headline"></span><input type="text" id="headline" aria-describedby="h-headline" maxlength="200" autocomplete="off"><span class="hint" id="h-headline" data-t="headlineHint"></span></label><label class="sb-field"><span data-t="email"></span><input type="email" id="email" maxlength="200" autocomplete="email"></label><label class="sb-field"><span data-t="phone"></span><input type="tel" id="phone" maxlength="60" autocomplete="tel"></label><label class="sb-field"><span data-t="place"></span><input type="text" id="place" maxlength="150" autocomplete="off"></label></div><label class="sb-field"><span data-t="links"></span><textarea id="links" rows="2" aria-describedby="h-links" autocomplete="off"></textarea><span class="hint" id="h-links" data-t="linksHint"></span></label><label class="sb-field"><span data-t="summary"></span><textarea id="summary" rows="4" aria-describedby="h-summary" ></textarea><span class="hint" id="h-summary" data-t="summaryHint"></span></label>
+      <div><strong data-t="photo"></strong><p class="hint" style="margin:0 0 8px" data-t="photoHint"></p><div class="sb-row"><img id="photo-now" alt="" hidden><label class="mini pick"><span data-t="addPhoto"></span><input type="file" id="photo" accept="image/*"></label><button class="mini" id="photo-off" type="button" data-t="photoOff" hidden></button></div><p class="bad" id="photo-bad" role="alert" data-t="photoBad" hidden></p></div></section>
+    <div id="sections"></div>
+    <section class="sb-card"><label class="sb-field"><span data-t="addSection"></span><select id="add-section"></select></label></section>
+  </div>
+  <div id="panel-letter" hidden>
+    <section class="sb-card stack"><h2 data-t="to_"></h2><div class="grid"><label class="sb-field"><span data-t="role"></span><input type="text" id="l-role" maxlength="200" autocomplete="off"></label><label class="sb-field"><span data-t="company"></span><input type="text" id="l-company" maxlength="200" autocomplete="off"></label><label class="sb-field"><span data-t="person"></span><input type="text" id="l-person" aria-describedby="h-l-person" maxlength="150" autocomplete="off"><span class="hint" id="h-l-person" data-t="personHint"></span></label><label class="sb-field"><span data-t="date"></span><input type="date" id="l-date" ></label></div><label class="sb-field"><span data-t="address"></span><textarea id="l-address" rows="2" ></textarea></label></section>
+    <section class="sb-card stack"><h2 data-t="letter"></h2><label class="sb-field"><span data-t="body"></span><textarea id="l-body" rows="12" ></textarea></label><p class="bad" id="brackets" style="margin:0" data-t="brackets" hidden></p><div class="sb-row" id="starter-box"><button class="mini" type="button" id="starter" data-t="starter"></button><span class="hint" data-t="starterHint"></span></div><label class="sb-field"><span data-t="bye"></span><input type="text" id="l-bye" maxlength="100" autocomplete="off"></label></section>
+  </div>
+  <section class="sb-card" id="panel-check" hidden><label class="sb-field"><span data-t="advert"></span><textarea id="advert" rows="8" aria-describedby="h-advert" ></textarea><span class="hint" id="h-advert" data-t="advertNote"></span></label><div id="match" aria-live="polite"></div></section>
+  <section class="sb-card" id="look-box"><h2 data-t="look"></h2><div class="grid"><label class="sb-field"><span data-t="design"></span><select id="design" aria-describedby="h-design"><option value="classic" data-t="classic"></option><option value="modern" data-t="modern"></option><option value="side" data-t="side"></option></select></label><label class="sb-field"><span data-t="color"></span><input type="color" id="color" ></label><label class="sb-field"><span data-t="size"></span><select id="size"><option value="small" data-t="small"></option><option value="normal" data-t="normal"></option><option value="large" data-t="large"></option><option value="fit1" data-t="fit1"></option><option value="fit2" data-t="fit2"></option></select></label><label class="sb-field"><span data-t="paper"></span><select id="paper-size"><option value="a4" data-t="a4"></option><option value="letter" data-t="letterPaper"></option></select></label></div><p class="hint" id="h-design" style="margin:10px 0 0" data-t="designHint"></p><p class="bad" id="no-fit" data-t="noFit" hidden></p></section>
+  <section class="sb-card" id="preview-box" style="scroll-margin-top:12px"><h2 data-t="preview"></h2><p class="sb-muted" id="example" data-t="example" hidden></p><canvas id="paper" role="img"></canvas><p class="sb-row" id="pages" style="justify-content:center;margin:12px 0 0" hidden><button class="mini" type="button" id="prev" data-t="prev"></button><span id="page-no"></span><button class="mini" type="button" id="forward" data-t="forward"></button></p></section>
+  <div class="bar" id="bar"><strong id="count" role="status"></strong><button class="mini" type="button" id="see" data-t="see"></button><button class="mini" type="button" id="share" data-t="share" hidden></button><button class="mini" type="button" id="word" data-t="word" disabled></button><button class="sb-btn" type="button" id="download" data-t="download" disabled></button></div>
+  <section class="sb-card"><div class="sb-row"><h2 data-t="saved" style="margin:0 auto 0 0"></h2><button class="mini" type="button" id="fresh" data-t="fresh"></button></div>
+    <div style="margin-top:12px"><label class="sb-field"><span data-t="label"></span><input type="text" id="label" aria-describedby="h-label" maxlength="100" autocomplete="off"><span class="hint" id="h-label" data-t="labelHint"></span></label></div><p id="none" class="sb-muted" data-t="none"></p><ul id="list"></ul>
+    <p class="sb-muted" data-t="backupNote"></p><div class="sb-row"><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label></div></section>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/noto-sans.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

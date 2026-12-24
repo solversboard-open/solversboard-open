@@ -6,6 +6,7 @@ import { join, text as ascii } from './bytes.js';
 
 export const A4 = [595.28, 841.89], LETTER = [612, 792];
 const through = async (b, kind) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(kind)).arrayBuffer());
+const safe = url => { try { return encodeURI(decodeURI(url)).replace(/[()\\]/g, c => '%' + c.charCodeAt(0).toString(16)); } catch { return encodeURI(url).replace(/[()\\]/g, c => '%' + c.charCodeAt(0).toString(16)); } };
 export const inflate = b => through(b, new DecompressionStream('deflate-raw')), squeeze = b => through(b, new CompressionStream('deflate'));
 
 /** packed: { regular, bold }, each a compressed font as base64 text. */
@@ -57,10 +58,14 @@ export class Paper {
   /** picture: a canvas. */
   picture(picture, x, y, w, h, page) { this.add({ t: 'picture', picture, x, y, w, h }, page); }
 
+  /** Makes a rectangle of the PDF open a web, email or phone address. */
+  link(url, x, y, w, h, page) { this.add({ t: 'link', url, x, y, w, h }, page); }
+
   /* ---------- on screen ---------- */
   draw(ctx, n, scale) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, this.w, this.h); ctx.imageSmoothingQuality = 'high'; ctx.fontKerning = 'none'; ctx.textBaseline = 'alphabetic';
     for (const o of this.pages[n]) {
+      if (o.t === 'link') continue;
       if (o.t === 'picture') { ctx.drawImage(o.picture, o.x, o.y, o.w, o.h); continue; } ctx.fillStyle = o.color; if (o.t === 'box') { ctx.fillRect(o.x, o.y, o.w, o.h); continue; } let x = o.x; const k = o.size / 1000;
       for (const r of o.runs) { if (r.ink) { ctx.font = inkFont(o.size, o.bold); ctx.fillText(r.ink, x, o.y); } else { ctx.font = `${o.bold ? 700 : 400} ${o.size}px "SB Print"`; for (const g of r.glyphs) ctx.fillText(String.fromCodePoint(g.c), x + g.x * k, o.y - g.y * k); } x += r.w * k; }
     }
@@ -79,8 +84,9 @@ export class Paper {
     const images = new Map(), image = async c => { if (images.has(c)) return images.get(c); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, n = d.length / 4, col = new Uint8Array(n * 3), see = new Uint8Array(n); let clear = false; for (let i = 0; i < n; i++) { col[i * 3] = d[i * 4]; col[i * 3 + 1] = d[i * 4 + 1]; col[i * 3 + 2] = d[i * 4 + 2]; see[i] = d[i * 4 + 3]; if (see[i] < 255) clear = true; } const size = `/Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/BitsPerComponent 8/Filter/FlateDecode`, soft = clear ? put(`<<${size}/ColorSpace/DeviceGray>>`, await squeeze(see)) : 0, id = put(`<<${size}/ColorSpace/DeviceRGB${soft ? `/SMask ${soft} 0 R` : ''}>>`, await squeeze(col)); images.set(c, id); return id; };
     const sheets = [];
     for (const p of this.pages) {
-      const out = [], uses = new Set(), show = (id, x, y, w, h) => { uses.add(id); out.push(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(this.h - y - h)} cm /I${id} Do Q`); };
+      const out = [], links = [], uses = new Set(), show = (id, x, y, w, h) => { uses.add(id); out.push(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(this.h - y - h)} cm /I${id} Do Q`); };
       for (const o of p) {
+        if (o.t === 'link') { links.push(put(`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${[o.x, this.h - o.y - o.h, o.x + o.w, this.h - o.y].map(num).join(' ')}]/A<</S/URI/URI(${safe(o.url)})>>>>`)); continue; }
         if (o.t === 'box') { out.push(`${rgb(o.color)} rg ${num(o.x)} ${num(this.h - o.y - o.h)} ${num(o.w)} ${num(o.h)} re f`); continue; } if (o.t === 'picture') { show(await image(o.picture), o.x, o.y, o.w, o.h); continue; } let x = o.x; const k = o.size / 1000, map = cuts[o.bold ? 'bold' : 'regular'];
         for (const r of o.runs) {
           if (r.ink) { const big = 4, c = document.createElement('canvas'), pad = o.size * 0.3; c.width = Math.ceil((r.w * k + pad * 2) * big); c.height = Math.ceil(o.size * 1.9 * big); const q = c.getContext('2d'); q.scale(big, big); q.font = inkFont(o.size, o.bold); q.fillStyle = o.color; q.fillText(r.ink, pad, o.size * 1.35); show(await image(c), x - pad, o.y - o.size * 1.35, c.width / big, c.height / big); }
@@ -88,7 +94,7 @@ export class Paper {
           x += r.w * k;
         }
       }
-      const body = put('<</Filter/FlateDecode>>', await squeeze(ascii(out.join('\n')))); sheets.push(put(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 ${num(this.w)} ${num(this.h)}]/Contents ${body} 0 R/Resources<</Font<<${names.regular ? `/R ${names.regular} 0 R` : ''}${names.bold ? `/B ${names.bold} 0 R` : ''}>>/XObject<<${[...uses].map(i => `/I${i} ${i} 0 R`).join('')}>>>>>>`));
+      const body = put('<</Filter/FlateDecode>>', await squeeze(ascii(out.join('\n')))); sheets.push(put(`<</Type/Page/Parent ${tree} 0 R/MediaBox[0 0 ${num(this.w)} ${num(this.h)}]/Contents ${body} 0 R${links.length ? `/Annots[${links.map(i => i + ' 0 R').join(' ')}]` : ''}/Resources<</Font<<${names.regular ? `/R ${names.regular} 0 R` : ''}${names.bold ? `/B ${names.bold} 0 R` : ''}>>/XObject<<${[...uses].map(i => `/I${i} ${i} 0 R`).join('')}>>>>>>`));
     }
     const wide = s => '<feff' + [...s].flatMap(c => c.split('')).map(c => c.charCodeAt(0).toString(16).padStart(4, '0')).join('') + '>'; fill(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(${lang})/ViewerPreferences<</DisplayDocTitle true>>>>`); fill(tree, `<</Type/Pages/Kids[${sheets.map(i => i + ' 0 R').join(' ')}]/Count ${sheets.length}>>`); const info = put(`<</Title${wide(title)}/Producer(SolversBoard Open)>>`);
     const parts = [ascii('%PDF-1.7\n%\xe2\xe3\xcf\xd3\n')], at = []; let size = parts[0].length; objects.forEach((b, i) => { at.push(size); for (const x of [ascii(`${i + 1} 0 obj\n`), b, ascii('\nendobj\n')]) { parts.push(x); size += x.length; } });
