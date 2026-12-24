@@ -1,0 +1,27 @@
+{
+  "slug": "menu-maker",
+  "name": "Menu and Catalogue Maker",
+  "tagline": "Menus and price lists with photos",
+  "description": "Make a restaurant menu, a price list or a product catalogue with photos. Save it as a PDF, a folded leaflet, pictures for WhatsApp, or a web page where customers pick items and send you the order. Paste your list or open an Excel file, and change all prices at once.",
+  "category": "business",
+  "tags": [
+    "menu",
+    "price-list",
+    "catalogue",
+    "catalog",
+    "restaurant",
+    "products",
+    "whatsapp",
+    "leaflet",
+    "small-business",
+    "printable"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

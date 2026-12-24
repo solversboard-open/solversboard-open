@@ -1,5 +1,4 @@
 [
-  {"slug": "menu-maker", "name": "Menu and Catalogue Maker", "tagline": "Menus and price lists with photos", "category": "business"},
   {"slug": "calendar-maker", "name": "Calendar Maker", "tagline": "Printable calendars with your own dates", "category": "creative-design"},
   {"slug": "event-planner", "name": "Event Planner", "tagline": "Guests, seating, vendors and budget", "category": "everyday-utilities"}
 ]
