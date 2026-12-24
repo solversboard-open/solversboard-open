@@ -1,5 +1,4 @@
 [
-  {"slug": "loan-calculator", "name": "Loan, Rent and Salary Calculator", "tagline": "Repayments, affordable rent and pay, worked out", "category": "personal-finance"},
   {"slug": "label-maker", "name": "Label and Envelope Maker", "tagline": "Product labels and addressed envelopes, one or many", "category": "business"},
   {"slug": "document-compare", "name": "Document Compare", "tagline": "See what changed between two documents", "category": "pdf-documents"},
   {"slug": "menu-maker", "name": "Menu and Catalogue Maker", "tagline": "Menus and price lists with photos", "category": "business"},

@@ -1,0 +1,27 @@
+{
+  "slug": "loan-calculator",
+  "name": "Loan, Rent and Salary Calculator",
+  "tagline": "Repayments, affordable rent and pay, worked out",
+  "description": "Work out loan payments, how much you can borrow and what a loan truly costs. Plan how to pay off several debts, see which rent you can afford, go from pay to take-home pay, and see what rising prices do to your money.",
+  "category": "personal-finance",
+  "tags": [
+    "loan",
+    "repayment",
+    "interest",
+    "debt",
+    "rent",
+    "salary",
+    "take-home-pay",
+    "tax",
+    "inflation",
+    "mortgage"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
