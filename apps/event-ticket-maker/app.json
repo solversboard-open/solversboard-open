@@ -1,0 +1,27 @@
+{
+  "slug": "event-ticket-maker",
+  "name": "Event Ticket Maker",
+  "tagline": "Numbered tickets with QR codes and a check-in list",
+  "description": "Design tickets for a show, party, conference or church event, numbered and with QR codes that can’t be guessed. Print them or send them as pictures, then scan them at the door with your phone: used, cancelled and fake tickets are refused, even offline.",
+  "category": "business",
+  "tags": [
+    "tickets",
+    "event",
+    "qr-code",
+    "check-in",
+    "guest-list",
+    "door",
+    "scanner",
+    "concert",
+    "raffle",
+    "seats"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
