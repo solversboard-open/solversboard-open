@@ -1,5 +1,4 @@
 [
-  {"slug": "file-locker", "name": "File Locker", "tagline": "Put a password on any file", "category": "privacy-security"},
   {"slug": "sales-register", "name": "Sales Register", "tagline": "Daily sales and summaries for a small shop", "category": "business"},
   {"slug": "practice-sheets", "name": "Practice Sheet and Graph Paper Maker", "tagline": "Handwriting sheets, graph paper and maths worksheets", "category": "education"},
   {"slug": "loan-calculator", "name": "Loan, Rent and Salary Calculator", "tagline": "Repayments, affordable rent and pay, worked out", "category": "personal-finance"},

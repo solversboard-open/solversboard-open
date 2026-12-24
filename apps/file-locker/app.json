@@ -1,0 +1,27 @@
+{
+  "slug": "file-locker",
+  "name": "File Locker",
+  "tagline": "Put a password on any file",
+  "description": "Lock documents, photos, videos or whole folders with a password before you send or store them. Make a locked file, or a page that opens itself in the browser when the right password is typed. Also locks text messages.",
+  "category": "privacy-security",
+  "tags": [
+    "encrypt",
+    "password",
+    "lock",
+    "protect",
+    "aes",
+    "private",
+    "files",
+    "secret",
+    "decrypt",
+    "security"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
