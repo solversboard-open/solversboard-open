@@ -10,6 +10,13 @@ Make staff, student or visitor ID cards, or business cards. Make one, or hundred
 5. Add a QR code or barcode if you want one. `{contact}` makes a QR code that saves the person's name, phone and email to a phone.
 6. Choose how to print, and download.
 
+## The back of the card
+**ID cards.** Pick ready-made words (staff, student, visitor, member, event or emergency), then change them. The back can hold a title, where to return a lost card, up to 5 details such as an emergency contact or blood group, rules, signature lines for you and for the card holder, your logo, a code, and an ownership line. There are five designs.
+
+**Business cards.** Choose what the back is for: your logo and a code, a list of what you offer, a stamp card, an appointment card, or lines to write on. Each keeps its own words when you switch.
+
+**Ownership or copyright line.** "This card is the property of ...", "© 2026 ... All rights reserved." or "Issued by ...". It is only text: it does not register a copyright.
+
 ## Ways to print
 - **Front and back:** ten cards on an A4 page with cutting marks. Print on both sides and choose "flip on long edge".
 - **Fold and glue:** front and back side by side, for printers that print on one side. Cut out the pair, fold, glue, and laminate if you like.
@@ -26,6 +33,7 @@ Always print at **actual size** or **100%**. Try one page on plain paper first: 
 
 ## Limits
 - Anyone can copy a printed card. This app has no holograms, chips or magnetic stripes, and does not check who somebody is.
+- The ready-made rules are plain examples, not legal advice. Change them to match your own.
 - Only make ID cards for your own school, company or group. It is not for copying government IDs.
 - At most 1,000 people at a time and 6 details on a card. Only the first sheet of an Excel file is read. Old .xls files must be saved as .xlsx first.
 - Barcodes are Code 128 and hold English letters, numbers and simple signs only.
