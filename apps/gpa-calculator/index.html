@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA and Exam Score Calculator · SolversBoard Open</title>
+<meta name="description" content="Work out your GPA, CGPA, class of degree and the exam score you still need. Free, private, no account.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ main input:not([type=checkbox],[type=file]),main select{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+ .check{display:flex;gap:10px;align-items:center;min-height:44px}
+ .check input{width:20px;height:20px;flex:none;margin:0}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 16px;align-items:start}
+ .rows{margin:0;padding:0}
+ .row{display:grid;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--sb-border)}
+ .c{grid-template-columns:1fr 76px 116px 70px 44px}
+ .p{grid-template-columns:1fr 92px 92px 120px 44px}
+ .g{grid-template-columns:1fr 1fr 1fr 44px;max-width:460px}.k{grid-template-columns:2fr 1fr 44px;max-width:460px}
+ .row .check{flex-direction:column;gap:4px;justify-content:flex-end;font-weight:600;font-size:.9rem;min-height:66px}
+ .row .check input{margin:8px 0 12px}
+ .row small{font-weight:700;color:var(--sb-link)}
+ .off>label:not(.check){opacity:.55}
+ @media(max-width:600px){.c{grid-template-columns:1fr 1.5fr 52px 44px}.c>:first-child,.p>:first-child{grid-column:1/-1}.p{grid-template-columns:1fr 1fr 1.2fr 44px}}
+ .sem-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;justify-content:space-between}
+ .sem-head label{flex:0 1 260px}
+ .sem-gpa{font-size:1.15rem;font-weight:800;color:var(--sb-link);font-variant-numeric:tabular-nums}
+ .plan{border-style:dashed}
+ .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
+ .big{font-size:1.25rem;font-weight:800;margin:16px 0 4px;overflow-wrap:anywhere}
+ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:9px 6px;border-bottom:1px solid var(--sb-border);text-align:left;vertical-align:top;overflow-wrap:anywhere}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+ h3{margin:18px 0 0;font-size:1rem}summary{cursor:pointer;font-weight:600;min-height:40px;padding-top:8px;color:var(--sb-link)}
+ .bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:12px 16px;margin-block:16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}
+ .bar strong{font-size:1.35rem;color:var(--sb-link);font-variant-numeric:tabular-nums}.bar span{overflow-wrap:anywhere}.bar .hint{flex-basis:100%;margin:0}
+ .tag{padding:1px 10px;border-radius:99px;font-weight:700;background:var(--sb-purple-soft);color:var(--sb-link)}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>GPA and Exam Score Calculator</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <section class="sb-card" aria-labelledby="h-tabs"><h2 id="h-tabs" data-t="tabs"></h2><div class="chips" id="tabs" role="group" aria-labelledby="h-tabs"></div></section>
+  <section class="sb-card"><h2 data-t="scaleBox"></h2><label class="sb-field"><span data-t="scale"></span><select id="scale" aria-describedby="h-scale"></select></label><p class="hint" id="h-scale" data-t="scaleNote"></p>
+    <details id="edit"><summary data-t="edit"></summary><div class="rows" id="grades"></div><p><button class="mini" type="button" id="add-grade" data-t="addGrade"></button></p><h3 data-t="classes"></h3><p class="hint" id="no-classes" data-t="noClasses"></p><div class="rows" id="classes"></div><p><button class="mini" type="button" id="add-class" data-t="addClass"></button></p></details></section>
+  <div id="panel-grades">
+    <section class="sb-card"><div class="sb-row" role="group" aria-labelledby="h-enter"><strong id="h-enter" data-t="enter"></strong><div class="chips" id="enter"></div></div>
+      <p class="hint" data-t="unitsHint"></p><p class="hint" data-t="countHint"></p>
+      <label class="check"><input type="checkbox" id="base-on"><span data-t="base"></span></label><div id="base-box" hidden><div class="grid"><label class="sb-field"><span data-t="baseGpa"></span><input type="text" id="base-gpa" inputmode="decimal" autocomplete="off"></label><label class="sb-field"><span data-t="baseUnits"></span><input type="text" id="base-units" inputmode="decimal" autocomplete="off"></label></div><p class="hint" data-t="baseHint"></p><p class="bad" id="base-bad" hidden></p></div></section>
+    <div id="semesters"></div>
+    <p><button class="sb-btn sb-secondary" type="button" id="add-semester" data-t="addSemester"></button></p>
+    <div class="bar" role="status" id="bar"></div>
+  </div>
+  <section class="sb-card" id="panel-target" hidden><h2 data-t="targetTitle"></h2><p id="now"></p><div class="grid"><label class="sb-field"><span data-t="goal"></span><input type="text" id="goal" inputmode="decimal" autocomplete="off"></label><label class="sb-field"><span data-t="left"></span><input type="text" id="left" inputmode="decimal" autocomplete="off" aria-describedby="h-left"><span class="hint" id="h-left" style="margin:0"></span></label></div><div id="target-out" aria-live="polite"></div></section>
+  <section class="sb-card" id="panel-exam" hidden><h2 data-t="examTitle"></h2><h3 data-t="parts" style="margin-top:0"></h3><p class="hint" data-t="partHint"></p><div class="rows" id="parts"></div><p><button class="mini" type="button" id="add-part" data-t="addPart"></button></p><div class="grid"><label class="sb-field"><span data-t="examWeight"></span><input type="text" id="exam-weight" inputmode="decimal" autocomplete="off" aria-describedby="h-weight"><span class="hint" id="h-weight" style="margin:0"></span></label><label class="sb-field"><span data-t="want"></span><input type="text" id="want" inputmode="decimal" autocomplete="off"></label></div><div id="exam-out" aria-live="polite"></div></section>
+  <section class="sb-card"><h2 data-t="saveBox"></h2><p class="sb-muted" data-t="saved"></p><div class="sb-row"><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label><button class="mini" type="button" id="csv" data-t="csv"></button><button class="mini" type="button" id="clear" data-t="clear"></button></div></section>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

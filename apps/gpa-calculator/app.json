@@ -1,0 +1,25 @@
+{
+  "slug": "gpa-calculator",
+  "name": "GPA and Exam Score Calculator",
+  "tagline": "Work out your GPA, CGPA and the score you still need",
+  "description": "Work out your GPA and CGPA on the 4, 4.3, 5, 7 or 10 point scale, or your school's own. See your class of degree, the average you need to reach your goal, and the exam score you need to pass or get the grade you want. Works offline, needs no account, and keeps your grades on your own device.",
+  "category": "education",
+  "tags": [
+    "gpa",
+    "cgpa",
+    "grades",
+    "university",
+    "student",
+    "exam",
+    "score",
+    "calculator"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
