@@ -44,41 +44,48 @@ Effort: S small, M medium, L large.
 | 19 | **Event Ticket Maker** | 080 Event Ticket Generator | Numbered tickets with QR codes, and a check-in list on one device. | M | PDF pages, QR codes, lists |
 | 20 | **Flashcards and Exam Practice** | extra idea | Repeats the cards you forget, timed practice tests. | M | saved data |
 
-## Wave 3 and later
+## Wave 3: proposed next ten
+
+Not approved yet. In this order.
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
 | 21 | **Price and Profit Calculator** | 073 Profit Margin Calculator, 026 Discount Comparison Tool, 027 Unit Price Comparator | Margin, markup, break-even, best offer, price per unit. | S | - |
-| 22 | **Sales Register** | 074 Small Business Sales Register | Daily sales and summaries for a small shop. | M | saved data |
-| 23 | **Loan, Rent and Salary Calculator** | 023 Salary Breakdown Calculator, 024 Rent Affordability Simulator, 025 Debt Repayment Simulator, 030 Inflation Purchasing Power Calculator | Repayments, affordable rent, pay breakdown, effect of an inflation rate you type. | S | - |
-| 24 | **Label and Envelope Maker** | 072 Product Label Designer, 006 Envelope Address Printer | Product labels and addressed envelopes, one or many. | S | PDF pages, lists |
-| 25 | **Menu and Catalogue Maker** | 077 Digital Product Catalog Maker, 078 Restaurant Menu Designer | Menus and price lists with photos. | M | PDF pages |
-| 26 | **Letterhead and Poster Maker** | 005 Letterhead Designer, 100 Community Lost and Found Poster Maker | Letterheads, notices, lost and found posters. | S | PDF pages |
-| 27 | **Practice Sheet and Graph Paper Maker** | 055 Handwriting Practice Sheet Generator, 056 Graph Paper Generator, 057 Printable Worksheet Generator | Handwriting sheets, graph paper, maths worksheets with answers. | S | PDF pages |
-| 28 | **Tournament Maker** | 096 Sports Tournament Generator | Brackets, fixtures and tables. | M | - |
-| 29 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
-| 30 | **Calendar Maker** | 098 Printable Calendar Designer, 094 Birthday and Anniversary Reminder | Printable calendars with your own holidays and birthdays, and a file for your calendar app. | S | PDF pages, calendar file |
-| 31 | **Subtitle Fixer** | 090 Subtitle Synchronizer | Moves and stretches subtitle timing. | S | - |
-| 32 | **Document Compare** | 008 Document Comparison | Shows what changed between two texts, Word files or PDFs. | M | Word and PDF reader |
-| 33 | **Picture Colour and Compare Tools** | 037 Image Color Palette Extractor, 039 Image Difference Detector, 088 Color Vision Simulator | Colour codes, differences between pictures, colour-blind view. | S | - |
-| 34 | **Travel Planner** | 041 Travel Packing Assistant, 042 Travel Budget Planner, 045 Luggage Weight Planner, 047 Passport Expiry Reminder, 048 Travel Itinerary Builder | Packing, budget, luggage weight, day plan and document expiry dates. | M | saved data, calendar file |
-| 35 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 36 | **Kitchen Planner** | 012 Grocery List Organizer, 013 Food Expiry Tracker, 020 Recipe Portion Converter | Shopping list, expiry dates and recipe portions. | M | saved data |
-| 37 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
-| 38 | **Home and Fuel Calculator** | 015 Appliance Energy Calculator, 017 Paint Quantity Calculator, 044 Fuel Cost Calculator | Electricity, paint and journey costs. | S | - |
-| 39 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
-| 40 | **Event Planner** | 092 Event Seating Planner, 099 Wedding and Event Budget Planner | Guests, seating, vendors and budget. | M | saved data |
-| 41 | **Meeting Minutes Maker** | 097 Meeting Minutes Generator | Notes, decisions and actions as PDF or Word. | S | PDF pages |
-| 42 | **Job Application Tracker** | 063 Job Application Tracker, 067 Work Experience Calculator | Applications, interviews and total work experience. | S | saved data |
-| 43 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
-| 44 | **Typing Trainer** | 059 Typing Speed Trainer | Speed and accuracy in several languages. | S | - |
-| 45 | **Email Signature and Portfolio Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A signature to paste, or a one-page website to download. | M | - |
-| 46 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
-| 47 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
-| 48 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
-| 49 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
-| 50 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
-| 51 | **File Locker** | extra idea | Password protection for any file. A forgotten password can't be recovered. | S | - |
+| 22 | **File Locker** | extra idea | Password protection for any file. A forgotten password can't be recovered. | S | - |
+| 23 | **Sales Register** | 074 Small Business Sales Register | Daily sales and summaries for a small shop. | M | saved data |
+| 24 | **Practice Sheet and Graph Paper Maker** | 055 Handwriting Practice Sheet Generator, 056 Graph Paper Generator, 057 Printable Worksheet Generator | Handwriting sheets, graph paper, maths worksheets with answers. | S | PDF pages |
+| 25 | **Loan, Rent and Salary Calculator** | 023 Salary Breakdown Calculator, 024 Rent Affordability Simulator, 025 Debt Repayment Simulator, 030 Inflation Purchasing Power Calculator | Repayments, affordable rent, pay breakdown, effect of an inflation rate you type. | S | - |
+| 26 | **Label and Envelope Maker** | 072 Product Label Designer, 006 Envelope Address Printer | Product labels and addressed envelopes, one or many. | S | PDF pages, lists |
+| 27 | **Document Compare** | 008 Document Comparison | Shows what changed between two texts, Word files or PDFs. | M | Word and PDF reader |
+| 28 | **Menu and Catalogue Maker** | 077 Digital Product Catalog Maker, 078 Restaurant Menu Designer | Menus and price lists with photos. | M | PDF pages |
+| 29 | **Calendar Maker** | 098 Printable Calendar Designer, 094 Birthday and Anniversary Reminder | Printable calendars with your own holidays and birthdays, and a file for your calendar app. | S | PDF pages, calendar file |
+| 30 | **Event Planner** | 092 Event Seating Planner, 099 Wedding and Event Budget Planner | Guests, seating, vendors and budget. | M | saved data |
+
+## Later
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 31 | **Letterhead and Poster Maker** | 005 Letterhead Designer, 100 Community Lost and Found Poster Maker | Letterheads, notices, lost and found posters. | S | PDF pages |
+| 32 | **Tournament Maker** | 096 Sports Tournament Generator | Brackets, fixtures and tables. | M | - |
+| 33 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
+| 34 | **Subtitle Fixer** | 090 Subtitle Synchronizer | Moves and stretches subtitle timing. | S | - |
+| 35 | **Picture Colour and Compare Tools** | 037 Image Color Palette Extractor, 039 Image Difference Detector, 088 Color Vision Simulator | Colour codes, differences between pictures, colour-blind view. | S | - |
+| 36 | **Travel Planner** | 041 Travel Packing Assistant, 042 Travel Budget Planner, 045 Luggage Weight Planner, 047 Passport Expiry Reminder, 048 Travel Itinerary Builder | Packing, budget, luggage weight, day plan and document expiry dates. | M | saved data, calendar file |
+| 37 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 38 | **Kitchen Planner** | 012 Grocery List Organizer, 013 Food Expiry Tracker, 020 Recipe Portion Converter | Shopping list, expiry dates and recipe portions. | M | saved data |
+| 39 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
+| 40 | **Home and Fuel Calculator** | 015 Appliance Energy Calculator, 017 Paint Quantity Calculator, 044 Fuel Cost Calculator | Electricity, paint and journey costs. | S | - |
+| 41 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
+| 42 | **Meeting Minutes Maker** | 097 Meeting Minutes Generator | Notes, decisions and actions as PDF or Word. | S | PDF pages |
+| 43 | **Job Application Tracker** | 063 Job Application Tracker, 067 Work Experience Calculator | Applications, interviews and total work experience. | S | saved data |
+| 44 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
+| 45 | **Typing Trainer** | 059 Typing Speed Trainer | Speed and accuracy in several languages. | S | - |
+| 46 | **Email Signature and Portfolio Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A signature to paste, or a one-page website to download. | M | - |
+| 47 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
+| 48 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 49 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 50 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 51 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
 
 ## Improve apps we already have
 
