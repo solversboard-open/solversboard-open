@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice and Receipt Maker · SolversBoard Open</title>
+<meta name="description" content="Make professional invoices, quotes and receipts as PDF. Free, private, no account, no watermark.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 16px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;align-items:start}
+ .stack{display:grid;gap:12px;align-content:start}
+ main input:not([type=checkbox],[type=file],[type=color]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ input[type=date],input[type=search],textarea{padding:0 10px;border:1px solid var(--sb-border);border-radius:10px;background:var(--sb-card);color:var(--sb-text)}
+ textarea{padding:9px 10px;resize:vertical}
+ input[type=color]{width:64px;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem}
+ .check{display:flex;gap:10px;align-items:center;min-height:40px}
+ .check input{width:20px;height:20px;flex:none}
+ .item{display:grid;grid-template-columns:1fr 84px 124px 116px auto;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--sb-border)}
+ .mixed .item{grid-template-columns:1fr 76px 112px 64px 108px auto}
+ .bare .item{grid-template-columns:1fr 100px auto}
+ .item output{min-height:44px;display:flex;align-items:center;justify-content:flex-end;font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere;text-align:right}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .bare .priced,.item .taxed{display:none}.mixed .item .taxed{display:grid}
+ @media(max-width:700px){.item,.mixed .item{grid-template-columns:1fr 1fr}.mixed .item{grid-template-columns:1fr 1.4fr 1fr}.bare .item{grid-template-columns:1fr auto}.item .wide{grid-column:1/-1}.item output{justify-content:flex-start}.mixed .item output{grid-column:1/3}.item .end{justify-content:flex-end}}
+ #paper{display:block;width:100%;max-width:640px;margin:0 auto;border:1px solid var(--sb-border);border-radius:6px;box-shadow:0 6px 24px #1e103814}
+ .bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;margin-block:16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}
+ .bar strong{margin-right:auto;font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .bar .sb-btn{width:auto}
+ @media(max-width:480px){.bar{padding:8px 10px;flex-wrap:nowrap}.bar strong{font-size:.95rem;min-width:0}.bar .sb-btn{padding:0 14px;flex:none}}
+ #logo-now{max-width:150px;max-height:60px;display:block}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+ .pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ #list{list-style:none;margin:12px 0 0;padding:0}
+ #list li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--sb-border)}
+ #list .what{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+ .tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--sb-purple-soft);color:var(--sb-link)}.tag.ok{background:#d9f5ea;color:#046045}
+ #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Invoice and Receipt Maker</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <section class="sb-card" aria-labelledby="h-kind"><h2 id="h-kind" data-t="kind"></h2><div class="chips" id="kinds" role="group" aria-labelledby="h-kind"></div></section>
+  <div class="two">
+    <section class="sb-card stack"><h2 data-t="from"></h2><label class="sb-field "><span data-t="name"></span><input type="text" id="from-name" maxlength="200" autocomplete="organization"></label>
+      <label class="sb-field"><span data-t="details"></span><textarea id="from-details" rows="3" aria-describedby="hint-a"></textarea><span class="hint" id="hint-a" data-t="detailsHint"></span></label><label class="sb-field "><span data-t="taxId"></span><input type="text" id="from-tax" ></label>
+      <div class="sb-row"><img id="logo-now" alt="" hidden><label class="mini pick"><span data-t="logo"></span><input type="file" id="logo" accept="image/*"></label><button class="mini" id="logo-off" type="button" data-t="logoOff" hidden></button></div><p class="bad" id="logo-bad" role="alert" data-t="logoBad" hidden></p></section>
+    <section class="sb-card stack"><h2 id="to-title"></h2><label class="sb-field "><span data-t="name"></span><input type="text" id="to-name" maxlength="200" autocomplete="off" list="people"></label><label class="sb-field "><span data-t="details"></span><textarea id="to-details" rows="3" ></textarea></label><datalist id="people"></datalist><datalist id="things"></datalist></section>
+  </div>
+  <section class="sb-card"><h2 data-t="about"></h2><div class="grid"><label class="sb-field "><span data-t="number"></span><input type="text" id="number" maxlength="60" autocomplete="off"></label><label class="sb-field "><span data-t="date"></span><input type="date" id="date" ></label><label class="sb-field" id="due-box"><span id="due-name"></span><input type="date" id="due"></label><label class="sb-field "><span data-t="ref"></span><input type="text" id="ref" maxlength="200" autocomplete="off"></label><label class="sb-field" id="cur-box"><span data-t="currency"></span><select id="currency"></select></label></div><p class="bad" id="same" hidden></p></section>
+  <section class="sb-card" id="items-box"><h2 data-t="items"></h2><div id="items"></div><p class="sb-row" style="margin:14px 0 0"><button class="sb-btn sb-secondary" type="button" id="add" data-t="addItem"></button></p></section>
+  <section class="sb-card" id="money-box"><h2 data-t="money"></h2><div class="grid"><label class="sb-field "><span data-t="taxName"></span><input type="text" id="tax-name" maxlength="60" placeholder="VAT"></label><label class="sb-field "><span data-t="taxRate"></span><input type="text" id="tax-rate" inputmode="decimal" autocomplete="off"></label><label class="sb-field"><span data-t="discount"></span><span style="display:flex;gap:6px"><input type="text" id="cut" inputmode="decimal" autocomplete="off"><select id="cut-type" style="width:88px" aria-label="Discount type"><option value="percent">%</option><option value="amount"></option></select></span></label><label class="sb-field paid"><span data-t="paid"></span><input type="text" id="paid" inputmode="decimal" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" id="included"><span data-t="included"></span></label><label class="check"><input type="checkbox" id="mixed"><span data-t="mixed"></span></label></section>
+  <section class="sb-card stack"><h2 data-t="extra"></h2><label class="sb-field "><span data-t="method"></span><input type="text" id="method" maxlength="200"></label><label class="sb-field" id="pay-box"><span data-t="payment"></span><textarea id="payment" rows="2" aria-describedby="hint-b"></textarea><span class="hint" id="hint-b" data-t="paymentHint"></span></label><label class="sb-field "><span data-t="notes"></span><textarea id="notes" rows="3" ></textarea></label>
+    <div class="grid"><label class="sb-field "><span data-t="title"></span><input type="text" id="title" maxlength="100" autocomplete="off"></label><label class="sb-field "><span data-t="color"></span><input type="color" id="color" ></label><label class="sb-field"><span data-t="paper"></span><select id="paper-size"><option value="a4" data-t="a4"></option><option value="letter" data-t="letter"></option></select></label></div></section>
+  <section class="sb-card"><h2 data-t="preview"></h2><canvas id="paper" role="img"></canvas><p class="sb-row" id="pages" style="justify-content:center;margin:12px 0 0" hidden><button class="mini" type="button" id="prev" data-t="prev"></button><span id="page-no"></span><button class="mini" type="button" id="forward" data-t="forward"></button></p></section>
+  <div class="bar"><strong id="total"></strong><button class="mini" type="button" id="share" data-t="share" hidden></button><button class="sb-btn" type="button" id="download" data-t="download" disabled></button></div>
+  <section class="sb-card"><div class="sb-row"><h2 data-t="saved" style="margin:0 auto 0 0"></h2><button class="mini" type="button" id="fresh" data-t="fresh"></button></div>
+    <p id="none" class="sb-muted" data-t="none"></p><p id="owed" hidden></p><label id="find-box" hidden><span class="sb-sr" data-t="find"></span><input type="search" id="find" style="margin-top:12px"></label><ul id="list"></ul><button class="mini" type="button" id="more" data-t="more" hidden></button>
+    <p class="sb-muted" data-t="backupNote"></p><div class="sb-row"><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label></div></section>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/noto-sans.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

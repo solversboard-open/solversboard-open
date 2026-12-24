@@ -1,0 +1,27 @@
+{
+  "slug": "invoice-maker",
+  "name": "Invoice and Receipt Maker",
+  "tagline": "Make professional invoices, quotes and receipts as PDF",
+  "description": "Make clean, professional invoices, quotes, receipts, purchase orders and delivery notes, with your logo, tax, discounts and any common currency. Download a PDF with no watermark. It remembers your business, customers and prices on your own device, so nothing is uploaded and no account is needed.",
+  "category": "business",
+  "tags": [
+    "invoice",
+    "receipt",
+    "quote",
+    "quotation",
+    "estimate",
+    "purchase-order",
+    "delivery-note",
+    "billing",
+    "pdf",
+    "small-business"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

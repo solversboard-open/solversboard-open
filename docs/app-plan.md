@@ -1,6 +1,6 @@
 # App plan
 
-Status: **proposed**, waiting for the owner's choice. Made from the owner's two idea lists (20 and 100 ideas) plus five extra ideas. Nothing here is announced on the website until it is added to `site/roadmap.json`.
+Status: **wave 1 approved by the owner**, built in this order; its unbuilt apps are in `site/roadmap.json`. App 1 is built. Waves 2 and 3 are still proposals. Made from the owner's two idea lists (20 and 100 ideas) plus five extra ideas.
 
 ## Rules for choosing
 
