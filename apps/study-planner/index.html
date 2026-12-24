@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study and Exam Planner · SolversBoard Open</title>
+<meta name="description" content="Make a revision plan from your exam dates and free times. Deadlines, focus timer, calendar file and PDF. Private and works offline.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+h2{margin:0 0 12px;font-size:1.1rem}h3{margin:6px 0 0;font-size:1rem}.sb-wrap{max-width:960px}.sb-header{padding-inline:max(16px,calc((100% - 928px)/2))}
+.chips,.tools{display:flex;flex-wrap:wrap;gap:8px}.chip,.mini{min-height:44px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.chip[aria-pressed=true],.mini[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.icon{width:44px;padding:0;font-size:1.15rem;flex:none}.mini:disabled{opacity:.4;cursor:default}.chip:hover,.mini:hover:enabled{border-color:var(--sb-purple)}
+button:focus-visible,textarea:focus-visible,.scroll:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}h2:focus{outline:0}
+main input:not([type=checkbox],[type=file]),main select,textarea,dialog input:not([type=checkbox]),dialog select{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}input[type=date],input[type=time],input[type=search],textarea{padding:0 10px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;color:var(--sb-text)}textarea{padding:9px 10px;resize:vertical}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--sb-purple);box-shadow:0 8px 30px rgba(76,29,149,.22)}#toast button{min-height:40px;border:0;background:none;color:var(--sb-link);font:inherit;font-weight:700;cursor:pointer}
+.hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}.bad{color:var(--sb-bad);font-weight:600}ul.list{list-style:none;margin:0;padding:0}.list>li{border-top:1px solid var(--sb-border)}.list>li:first-child{border-top:0}
+#tabs{margin-top:16px}#next{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;background:var(--sb-purple-soft);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--sb-link)}#next span{flex:1 1 240px}
+.head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}.head h2{margin:0 auto 0 0}
+.count{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-top:16px}.count>div{border:1px solid var(--sb-border);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px;overflow-wrap:anywhere}.count b{display:block;font-size:1.45rem;line-height:1.3;color:var(--sb-link)}.count small,.line small{display:block;color:var(--sb-muted);font-size:.85rem;font-weight:400}
+.line{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:60px}.tick{width:26px;height:26px;margin:9px;flex:none;cursor:pointer}.what{flex:1;min-width:0;border:0;border-left:4px solid var(--c,transparent);background:none;padding:4px 10px;margin:0;text-align:left;font:inherit;color:inherit;min-height:44px;overflow-wrap:anywhere;line-height:1.3;cursor:pointer;border-radius:4px}.what:hover{background:#faf8ff}.what b{font-weight:600}.done .what b,.done.s b{text-decoration:line-through;font-weight:500}.done .what,.done.s,.past{color:var(--sb-muted)}.days{flex:none;font-weight:700;color:var(--sb-link);font-size:.92rem;text-align:right;max-width:100px}.late{color:#c81e3a!important}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}.day{border:1px solid var(--sb-border);border-radius:12px;padding:8px 6px;min-width:0}.day.now{border:2px solid var(--sb-purple);padding:7px 5px}.day h3{margin:0 2px 6px;font-size:.85rem}.s{display:block;width:100%;margin:0 0 6px;padding:6px 7px;border:0;border-left:4px solid var(--c);border-radius:6px;background:#faf8ff;font:inherit;font-size:.8rem;line-height:1.3;text-align:left;color:inherit;cursor:pointer;overflow-wrap:anywhere}.s:hover{background:var(--sb-purple-soft)}.s small{display:block;color:var(--sb-muted);font-size:.75rem}.s.exam{background:var(--c);color:#fff;cursor:pointer}.s.exam small{color:#fff}
+.nav{display:flex;gap:8px;align-items:center}.nav b{flex:1;text-align:center}
+#timer{border:2px solid var(--sb-purple)}#clock{font-size:clamp(3rem,16vw,5rem);font-weight:800;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;color:var(--sb-link);margin:0}#timer p{text-align:center;margin:0 0 6px}#timer .chips{justify-content:center;margin-top:12px}.meter{height:8px;border-radius:9px;background:var(--sb-purple-soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--c,var(--sb-purple));border-radius:9px}
+.free{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--sb-border)}.free>b{flex:0 0 96px}.free .gap{display:flex;gap:6px;align-items:center}.free input{width:auto!important}input[aria-invalid=true]{border-color:#c81e3a;outline:2px solid #c81e3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 16px;align-items:end}.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.quick label{flex:1 1 190px}.quick .short{flex:0 1 110px}.gapup{margin-top:14px!important}
+dialog{width:min(520px,calc(100% - 20px));max-height:92dvh;padding:0;border:1px solid var(--sb-border);border-radius:var(--sb-radius);color:inherit}dialog::backdrop{background:#1e103880}dialog form{display:flex;flex-direction:column;max-height:92dvh}.in{padding:20px;overflow:auto;display:grid;gap:12px}.in h2,.in p{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:.92rem;overflow-wrap:anywhere}.check input{width:22px;height:22px;flex:none}.foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--sb-border)}#f-drop{margin-right:auto}.pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+@media(max-width:760px){.week{grid-template-columns:1fr}.day{padding:10px}.day.empty{display:flex;gap:10px;align-items:center;border-style:dashed}.day.empty h3{margin:0 2px}.s{font-size:.95rem;min-height:44px}.s small{font-size:.85rem}#tabs{display:grid;grid-template-columns:1fr 1fr}.chip{padding:0 8px}}
+@media(max-width:480px){.free .gap{width:100%}.free .gap input{flex:1;min-width:0;padding:0 8px}.free input::-webkit-calendar-picker-indicator{margin:0;padding:0;width:16px}.count{grid-template-columns:1fr 1fr;gap:8px}.count>div{padding:8px 10px}.count b{font-size:1.2rem}.line{gap:4px}.free>b{flex-basis:100%}.tick{margin:9px 4px}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Study and Exam Planner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <div class="chips" id="tabs" role="group" data-label="views"></div>
+  <div id="next" hidden><span></span><button type="button" class="mini"></button></div>
+  <section class="sb-card" id="timer" hidden><p id="t-what"></p><p id="clock" role="timer"></p><div class="chips"><button type="button" class="mini" id="t-pause"></button><button type="button" class="mini" id="t-end" data-t="finishNow"></button><button type="button" class="mini" id="t-stop" data-t="cancelTimer"></button></div><p class="hint" data-t="timerHint"></p></section>
+
+  <div data-tab="today">
+    <div class="count" id="count"></div>
+    <section class="sb-card"><div class="head"><h2 id="today-name"></h2></div><ul class="list" id="now"></ul><p class="hint" id="rest-day"></p></section>
+    <section class="sb-card" id="soon-box"><h2 data-t="soon"></h2><ul class="list" id="soon"></ul></section>
+    <section class="sb-card"><h2 data-t="focus"></h2><div class="quick"><label class="sb-field"><span data-t="subject"></span><select id="q-sub"></select></label><label class="sb-field short"><span data-t="minutesWord"></span><input type="number" id="q-min" min="1" max="180" inputmode="numeric" autocomplete="off"></label><button type="button" class="mini" id="q-go" data-t="start"></button></div><p class="hint" data-t="focusHint"></p></section>
+    <section class="sb-card" id="week-box"><h2 data-t="thisWeek"></h2><p id="week-sum" style="margin:0 0 6px;font-weight:600"></p><ul class="list" id="week-list"></ul></section>
+  </div>
+
+  <div data-tab="plan" hidden>
+    <section class="sb-card"><div class="nav"><button type="button" class="mini icon" id="prev" data-label="weekBefore">‹</button><b id="week-name"></b><button type="button" class="mini icon" id="after" data-label="weekAfter">›</button></div><ul id="notes" class="hint"></ul><div class="week" id="week"></div><div class="chips gapup"><button type="button" class="mini" id="again" data-t="planAgain"></button><button type="button" class="mini" id="own" data-t="addOwn"></button><button type="button" class="mini" id="to-now" data-t="thisWeek"></button></div><p class="hint" data-t="planHint"></p></section>
+    <section class="sb-card" id="take"><h2 data-t="takeAway"></h2><div class="sb-row"><button type="button" class="sb-btn" id="pdf-all" data-t="pdfAll"></button><button type="button" class="sb-btn sb-secondary" id="pdf-week" data-t="pdfWeek"></button><button type="button" class="sb-btn sb-secondary" id="ics" data-t="calendar"></button></div><p class="hint" data-t="calendarHint"></p></section>
+  </div>
+
+  <div data-tab="dates" hidden>
+    <section class="sb-card"><div class="head"><h2 data-t="exams"></h2><button type="button" class="mini" id="add-exam" data-t="addExam"></button></div><p class="bad" id="clash" role="alert" hidden></p><ul class="list" id="exams"></ul><p class="hint" id="no-exam" data-t="noExam"></p><p class="gapup" id="pdf-exams-box"><button type="button" class="mini" id="pdf-exams" data-t="pdfExams"></button></p></section>
+    <section class="sb-card"><div class="head"><h2 data-t="deadlines"></h2><button type="button" class="mini" id="add-task" data-t="addTask"></button></div><ul class="list" id="tasks"></ul><p class="hint" id="no-task" data-t="noTask"></p></section>
+  </div>
+
+  <div data-tab="setup" hidden>
+    <section class="sb-card"><h2 data-t="subjects"></h2><form class="quick" id="sub-form"><label class="sb-field"><span data-t="newSubject"></span><input type="text" id="sub-new" maxlength="400" data-hint="subjectSample" autocomplete="off"></label><button class="mini" data-t="add"></button></form><ul class="list gapup" id="subjects"></ul><p class="hint" data-t="subjectHint"></p></section>
+    <section class="sb-card"><h2 data-t="times"></h2><p class="hint" style="margin:0 0 10px" data-t="timesHint"></p><div id="free"></div><p class="hint" id="free-sum"></p><div class="grid gapup"><label class="sb-field"><span data-t="block"></span><input type="number" id="block" min="10" max="180" inputmode="numeric" autocomplete="off"></label><label class="sb-field"><span data-t="rest"></span><input type="number" id="rest" min="0" max="60" inputmode="numeric" autocomplete="off"></label></div></section>
+    <section class="sb-card"><h2 data-t="off"></h2><div class="quick"><label class="sb-field"><span data-t="from"></span><input type="date" id="off-from" autocomplete="off"></label><label class="sb-field"><span data-t="until"></span><input type="date" id="off-to" autocomplete="off"></label><button type="button" class="mini" id="off-add" data-t="add"></button></div><div class="chips gapup" id="off-list"></div><p class="hint" data-t="offHint"></p></section>
+    <section class="sb-card"><h2 data-t="plans"></h2><div class="quick"><label class="sb-field"><span data-t="planName"></span><input type="text" id="name" maxlength="120" data-hint="planSample" autocomplete="off"></label><label class="sb-field" id="which-box"><span data-t="openPlan"></span><select id="which"></select></label></div><div class="chips gapup"><button type="button" class="mini" id="fresh" data-t="freshPlan"></button><button type="button" class="mini" id="remove" data-t="removePlan"></button><button type="button" class="mini" id="backup" data-t="saveBackup"></button><label class="mini pick"><span data-t="openBackup"></span><input type="file" id="restore" accept=".json,application/json"></label></div><p class="hint" data-t="dataHint"></p></section>
+  </div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<dialog id="form" aria-labelledby="f-title"><form method="dialog" novalidate><div class="in"><h2 id="f-title"></h2><div id="f-body" class="in" style="padding:0"></div><p class="bad" id="f-bad" role="alert" hidden></p></div><div class="foot"><button type="button" class="mini" id="f-drop" data-t="remove"></button><button type="button" class="mini" id="f-close" data-t="cancel"></button><button class="mini" id="f-save" aria-pressed="true"></button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/noto-sans.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

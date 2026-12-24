@@ -1,0 +1,26 @@
+{
+  "slug": "study-planner",
+  "name": "Study and Exam Planner",
+  "tagline": "Exam timetable, revision plan and deadlines",
+  "description": "Add your subjects, exam dates and free times, and get a day-by-day revision plan that brings topics back before you forget them. Track deadlines, study with a focus timer, print the plan or put it in your calendar.",
+  "category": "education",
+  "tags": [
+    "study",
+    "exam",
+    "revision",
+    "timetable",
+    "student",
+    "homework",
+    "deadline",
+    "focus-timer",
+    "calendar"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
