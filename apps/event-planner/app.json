@@ -1,0 +1,27 @@
+{
+  "slug": "event-planner",
+  "name": "Event Planner",
+  "tagline": "Guests, seating, vendors and budget",
+  "description": "Plan a wedding, birthday, funeral, conference or party. Keep the guest list and replies, let the app find tables for everyone, draw the room, follow costs, vendors and payments, tick off tasks, check people in at the door, and print seating lists, name cards and table signs.",
+  "category": "everyday-utilities",
+  "tags": [
+    "event",
+    "wedding",
+    "guest-list",
+    "seating-plan",
+    "budget",
+    "vendors",
+    "party",
+    "checklist",
+    "rsvp",
+    "name-cards"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
