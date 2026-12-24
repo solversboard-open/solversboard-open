@@ -1,0 +1,27 @@
+{
+  "slug": "price-calculator",
+  "name": "Price and Profit Calculator",
+  "tagline": "Set prices that leave you a profit",
+  "description": "Work out a selling price from your costs, with margin, markup, tax and fees. See what a discount really costs you, how much you must sell to break even, price a whole list from Excel, and find which offer in a shop is cheaper per kilo.",
+  "category": "business",
+  "tags": [
+    "price",
+    "profit",
+    "margin",
+    "markup",
+    "break-even",
+    "discount",
+    "unit-price",
+    "small-business",
+    "price-list",
+    "calculator"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

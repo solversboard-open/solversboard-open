@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 and 2 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. All 20 apps are built. Wave 3 is still a proposal. Made from the owner's two idea lists (20 and 100 ideas) plus five extra ideas.
+Status: **waves 1, 2 and 3 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 21 are built. Made from the owner's two idea lists (20 and 100 ideas) plus five extra ideas.
 
 ## Rules for choosing
 
@@ -44,9 +44,7 @@ Effort: S small, M medium, L large.
 | 19 | **Event Ticket Maker** | 080 Event Ticket Generator | Numbered tickets with QR codes, and a check-in list on one device. | M | PDF pages, QR codes, lists |
 | 20 | **Flashcards and Exam Practice** | extra idea | Repeats the cards you forget, timed practice tests. | M | saved data |
 
-## Wave 3: proposed next ten
-
-Not approved yet. In this order.
+## Wave 3
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
