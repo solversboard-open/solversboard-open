@@ -1,0 +1,27 @@
+{
+  "slug": "calendar-maker",
+  "name": "Calendar Maker",
+  "tagline": "Printable calendars with your own dates",
+  "description": "Print month calendars with photos, a year on one page, a wall planner or week pages, with your birthdays, events and public holidays. Month and day names in 40 languages, Islamic, Hebrew, Chinese and other dates, moon phases. Save a PDF, pictures, a phone wallpaper, or a file with reminders for your calendar app.",
+  "category": "creative-design",
+  "tags": [
+    "calendar",
+    "printable",
+    "planner",
+    "birthday",
+    "holidays",
+    "photo-calendar",
+    "year-planner",
+    "weekly-planner",
+    "hijri",
+    "wallpaper"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
