@@ -1,0 +1,27 @@
+{
+  "slug": "flashcards",
+  "name": "Flashcards and Exam Practice",
+  "tagline": "Learn faster by repeating the cards you forget",
+  "description": "Make flashcards or paste past questions with their answers. Cards you forget come back sooner, cards you know come back later, all timed for your exam date. Take timed practice tests, see your weak topics, and print cards or question papers.",
+  "category": "education",
+  "tags": [
+    "flashcards",
+    "exam",
+    "past-questions",
+    "practice-test",
+    "quiz",
+    "revision",
+    "memory",
+    "spaced-repetition",
+    "vocabulary",
+    "student"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
