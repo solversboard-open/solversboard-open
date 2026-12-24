@@ -1,0 +1,12 @@
+{
+  "files": {
+    "noto-sans.js": {
+      "name": "Noto Sans (selected letters)",
+      "version": "@expo-google-fonts/noto-sans 0.4.2",
+      "license": "OFL-1.1",
+      "source": "https://www.npmjs.com/package/@expo-google-fonts/noto-sans",
+      "sha256": "02b98885e5606eeef9a5f2c6b421c0032e13c080ebbb0a44ae240e6db3c07b15",
+      "why": "PDFs must carry their own font; the fonts built into PDF readers have no naira sign and no Yoruba, Igbo, Polish or Vietnamese letters"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { SHEETS, PAPERS, ROLLS, ENVELOPES, MM, MOST, KINDS, grid, guess, headed, readItems, firstTexts, fill, unknown, countOn, plan, moreFor, fresh, clean, readBackup } from './logic.js';
+import { checkDigit, readEan, makeEan } from './ean.js';
+import { openFonts, Paper } from './paper.js';
+import { Setter, drawLabel, drawEnvelope } from './layout.js';
+const at = f => readFileSync(new URL(f, import.meta.url), 'utf8'), fonts = await openFonts(new Function(at('vendor/noto-sans.js').replace(/^\s*(const|let|var)\s+SB_FONT\s*=/m, 'return ') )()), D = (more = {}) => ({ ...fresh('a', false), ...more });
+const texts = p => p.pages.flat().flatMap(o => (o.t === 'text' ? [o.runs.flatMap(r => (r.glyphs ? r.glyphs.map(g => String.fromCodePoint(g.c)) : [r.ink])).join('')] : []));
+
+test('every ready-made sheet fits its paper and is centred', () => {
+  for (const [k, s] of Object.entries(SHEETS)) { const [p, w, h, a, d, left, top, sx, sy] = s, [pw, ph] = PAPERS[p], g = grid(D({ sheet: k })); assert.equal(g.cells.length, a * d); const right = pw - left - (a - 1) * sx - w, low = ph - top - (d - 1) * sy - h; assert.ok(Math.abs(right - left) < 0.6, `${k} across ${left} ${right}`); assert.ok(Math.abs(low - top) < 1.6, `${k} down ${top} ${low}`); assert.ok(sx >= w - 0.01 && sy >= h - 0.01, k); }
+  assert.equal(grid(D({ sheet: 'a21' })).cells.length, 21); assert.equal(grid(D({ sheet: 'u30' })).cells.length, 30); assert.equal(grid(D({ sheet: 'a65' })).cells.length, 65);
+});
+test('own sheets, cutting sheets and label printers', () => {
+  const own = D().own, g = grid(D({ sheet: 'cut' })); assert.equal(g.cells.length, 3 * 7); assert.ok(g.cells.every(([x, y]) => x >= 8 && y >= 8 && x + 60 <= 202.01 && y + 40 <= 289.01)); assert.deepEqual(grid(D({ sheet: 'own' })).cells[4], [10 + 62, 15 + 42]); assert.ok(grid(D({ sheet: 'own', own: { ...own, across: 4 } })).bad); assert.ok(grid(D({ sheet: 'cut', own: { ...own, w: 300 } })).bad); for (const roll of Object.keys(ROLLS)) assert.deepEqual(grid(D({ sheet: 'roll', roll })).page, ROLLS[roll]); assert.deepEqual(grid(D({ sheet: 'roll', roll: 'own' })).page, [60, 40]);
+});
+test('lists: columns, addresses, lines', () => {
+  assert.equal(guess('Ada\nBola'), 'lines'); assert.equal(guess('Ada\n1 Main St\n\nBola\n2 High St'), 'blocks'); assert.equal(guess('Ada\r\n1 Main St\r\n\r\nBola\r\n2 High St'), 'blocks'); assert.equal(guess('Name,City\nAda,Lagos'), 'table'); assert.equal(guess('Ada, 1 Main St, Lagos\nBola, 2 High St, Ibadan'), 'lines'); assert.equal(guess('a\tb'), 'table');
+  const b = readItems(D({ list: 'Ada\n1 Main St\nLagos\n\n\nBola\n2 High St' })); assert.deepEqual(b.rows, [{ name: 'Ada', address: '1 Main St\nLagos' }, { name: 'Bola', address: '2 High St' }]);
+  const c = readItems(D({ list: 'Name\tName\t\nAda\tx\t5\n\t\t\n', head: true })); assert.deepEqual(c.columns, ['name', 'name 2', 'column 3']); assert.equal(c.rows.length, 1); assert.deepEqual(readItems(D({ list: '__proto__\ta\n1\t2' })).rows[0].a, '2'); assert.deepEqual(readItems(D({ list: '  ' })).rows, []); assert.equal(readItems(D({ list: 'x\n'.repeat(MOST + 50) })).rows.length, MOST);
+  assert.ok(headed('Item\tPrice\nRice\t500')); assert.ok(headed('Obi\tChi\n1\t2')); assert.ok(!headed('Rice\t500\nBeans\t600')); assert.equal(readItems(D({ list: 'Rice\t500\nBeans\t600', head: false })).rows.length, 2);
+});
+test('columns find their place on the label', () => {
+  const f = firstTexts(readItems(D({ list: 'Product\tPrice\tQty\tBarcode\tWeight\nRice\t5\t2\t1\t5 kg' }))); assert.deepEqual([f.title, f.price, f.copies, f.code, f.body], ['{product}', '{price}', 'qty', '{barcode}', '{weight}']); assert.equal(firstTexts(readItems(D({ list: 'Name\tStreet\tTown\na\tb\tc' }))).to, '{name}\n{street}\n{town}'); assert.equal(firstTexts(readItems(D({ list: 'Ada' }))).title, '{text}');
+});
+test('words that change: columns, numbers, dates, empty lines left out', () => {
+  assert.equal(fill('{name}\n{ street 2 }\n{Town}, {country}', { name: 'Ada', 'street 2': '', town: 'Lagos', country: '' }, {}), 'Ada\nLagos,'.replace(/,$/, ',')); assert.equal(fill('{a}, {b}\nx', { a: '', b: '' }, {}), 'x'); assert.equal(fill('{who} {toString}', {}, {}), '{who} {toString}'); assert.equal(fill('{a}', { a: '{b}', b: 'no' }, {}), '{b}'); assert.deepEqual(unknown(['{a} {b} {date}', '{b}'], ['a']), ['b']);
+  assert.deepEqual(['SN-009', 'A9', '7/26', 'abc'].map(s => countOn(s, 1)), ['SN-010', 'A10', '7/27', 'abc']); const m = moreFor(D({ number: '08', days: 60 }), { n: 3 }, '2026-12-24', 'en-GB'); assert.deepEqual([m.number, m.date, m.until], ['11', '24 Dec 2026', '22 Feb 2027']);
+});
+test('how many labels: copies, copies from a column, the limit', () => {
+  const l = readItems(D({ list: 'Item\tQty\nA\t2\nB\t0\nC\t\nD\t3 pcs' })), names = d => plan(D(d), l, '2026-01-01').list.map(x => x.row.item).join(''); assert.equal(names({ many: true, copyCol: 'qty' }), 'AADDD'); assert.equal(names({ many: true, each: 2 }), 'AABBCCDD'); assert.equal(plan(D({ count: 7 }), l, '').list.length, 7); assert.deepEqual(plan(D({ many: true, each: 2 }), l, '').list.map(x => x.n), [0, 1, 2, 3, 4, 5, 6, 7]); const big = plan(D({ many: true, each: 500 }), { rows: Array(20).fill({}) }, ''); assert.equal(big.list.length, MOST); assert.ok(big.cut); assert.equal(plan(D({ mode: 'envelopes', count: 21 }), l, '').list.length, 1);
+});
+test('shop barcodes match the standard', () => {
+  assert.equal(checkDigit('400638133393'), '1'); assert.equal(readEan('4006381333931'), '4006381333931'); assert.equal(readEan('400638133393'), '4006381333931'); assert.equal(readEan('4006381333932'), null); assert.equal(readEan('036000291452'), '036000291452'); assert.equal(readEan('03600029145'), '036000291452'); assert.equal(readEan('9638507'), '96385074'); for (const bad of ['', 'abc', '123', '96385075']) assert.equal(readEan(bad), null);
+  assert.equal(makeEan('4006381333931').bits, '101' + '0001101' + '0100111' + '0101111' + '0111101' + '0001001' + '0110011' + '01010' + '1000010' + '1000010' + '1000010' + '1110100' + '1000010' + '1100110' + '101'); assert.equal(makeEan('96385074').bits.length, 67); assert.equal(makeEan('036000291452').bits, makeEan('0036000291452').bits);
+});
+test('nothing is drawn outside its label, whatever the size, look, code and length', () => {
+  const setter = new Setter(new Paper(fonts)), logo = { width: 300, height: 100 }, long = 'Supercalifragilisticexpialidocious and more words '.repeat(6), sets = [{ top: 'Top', title: 'Mango Jam', body: 'One\nTwo\nThree', price: '₦8,500', small: 'small', code: '4006381333931' }, { top: '', title: long, body: long, price: '9', small: long, code: 'https://example.com/a/very/long/link/to/something?with=words&and=more' }, { top: '', title: '', body: '', price: '', small: '', code: '12345670' }, { top: '', title: 'X', body: '', price: '', small: '', code: '' }]; let tight = 0;
+  for (const [w, h] of [...Object.values(SHEETS).map(s => [s[1], s[2]]), ...Object.values(ROLLS), [10, 8], [30, 100], [200, 20]]) for (const look of ['plain', 'line', 'frame', 'band']) for (const code of ['none', 'qr', 'ean', 'bars']) for (const pic of [null, logo]) for (const align of ['left', 'center']) for (const [i, l] of sets.entries()) {
+    const p = new Paper(fonts, [w * MM, h * MM]); p.page(); const r = drawLabel(p, setter, l, { look, code, align, logo: pic, accent: '#5b21b6', size: align === 'left' ? 'huge' : 'normal' }, 0, 0, w * MM, h * MM); if (r.tight) tight++; if (i === 0 && h > 30 && w > 60 && !pic && code === 'none') assert.ok(!r.tight, `${w}x${h} ${look}`); if (code === 'ean' && i === 1) assert.ok(r.noCode);
+    for (const o of p.pages[0]) { const b = o.t === 'text' ? [o.x, o.y - o.size * 0.95, o.x + o.runs.reduce((n, x) => n + x.w, 0) * o.size / 1000, o.y + o.size * 0.25] : o.t === 'path' ? (n => [Math.min(...n.filter((_, k) => k % 2 === 0)), Math.min(...n.filter((_, k) => k % 2)), Math.max(...n.filter((_, k) => k % 2 === 0)), Math.max(...n.filter((_, k) => k % 2))])(o.d.match(/-?[\d.]+/g).map(Number)) : [o.x, o.y, o.x + o.w, o.y + o.h]; assert.ok(b[0] > -0.6 && b[1] > -0.6 && b[2] < w * MM + 0.6 && b[3] < h * MM + 0.6, `${w}x${h} ${look} ${code} ${align} set ${i} pic ${!!pic} ${o.t} ${b.map(v => v.toFixed(1))}`); }
+  } assert.ok(tight > 0);
+});
+test('envelopes: the address stays inside and apart from the sender', () => {
+  const setter = new Setter(new Paper(fonts)), to = 'Ada Obi\n12 Marina Road\nLagos Island\nLagos'; for (const [w, h] of Object.values(ENVELOPES)) for (const x of [0, 50, 100]) for (const y of [0, 50, 100]) { const p = new Paper(fonts, [w * MM, h * MM]); p.page(); const r = drawEnvelope(p, setter, { to, from: 'Bright Shop\n5 Allen Avenue\nIkeja' }, { x, y, big: 'auto' }, w * MM, h * MM); assert.ok(!r.tight); const [f, a] = [p.pages[0].slice(0, 3), p.pages[0].slice(3)]; assert.deepEqual(texts(p).slice(3), to.split('\n')); for (const o of p.pages[0]) assert.ok(o.x > 8 * MM && o.y < (h - 8) * MM && o.x + o.runs.reduce((n, q) => n + q.w, 0) * o.size / 1000 < (w - 8) * MM, `${w} ${x} ${y}`); assert.ok(a[0].y - a[0].size > f[2].y + 1, `${w}x${h} ${y}`); }
+});
+test('saved designs are checked when opened', () => {
+  const d = clean({ ...D(), sheet: 'evil', count: 1e9, own: { w: 'x', h: 5 }, accent: 'red', logo: 'https://x', env: { size: 'c5', x: 500 }, texts: { title: '<b>', body: 5 }, extra: 1 }); assert.deepEqual([d.sheet, d.count, d.own.w, d.own.h, d.accent, d.logo, d.env.size, d.env.x, d.texts.title, d.texts.body, d.extra], ['a21', MOST, 60, 8, '#5b21b6', '', 'c5', 100, '<b>', '', undefined]); for (const x of [null, 5, {}, { id: 'a' }, { id: 'a', texts: null }]) assert.equal(clean(x), null); assert.deepEqual(clean(D()), D()); assert.equal(readBackup({ app: 'x', docs: [D()] }), null); assert.equal(readBackup({ app: 'label-maker', docs: [D(), null] }).length, 1);
+});
+test('every word is used once, and every module works offline', () => {
+  const w = at('words.js'), code = at('app.js') + at('index.html') + at('logic.js'), keys = [...w.slice(0, w.indexOf('const LISTS')).matchAll(/(?:^|[ {])([a-zA-Z]\w*): '/gm)].map(m => m[1]); assert.equal(new Set(keys).size, keys.length); for (const k of keys) assert.ok(new RegExp(`['"]${k}['"]`).test(code) || Object.hasOwn(ENVELOPES, k), `unused: ${k}`); for (const k of [...KINDS, ...Object.keys(ENVELOPES)]) assert.ok(keys.includes(k), k); for (const m of [...code.matchAll(/\bt\('(\w+)'/g), ...code.matchAll(/data-(?:t|label|hint)="(\w+)"/g)]) assert.ok(keys.includes(m[1]), `missing: ${m[1]}`);
+  for (const f of readdirSync(new URL('.', import.meta.url))) if (f.endsWith('.js') && f !== 'sw.js') assert.ok(at('sw.js').includes(`'${f}'`), f); for (const m of at('index.html').matchAll(/data-k="([\w.]+)"/g)) assert.notEqual(m[1].split('.').reduce((o, k) => o?.[k], D()), undefined, m[1]);
+});

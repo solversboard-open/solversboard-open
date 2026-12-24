@@ -1,0 +1,27 @@
+{
+  "slug": "label-maker",
+  "name": "Label and Envelope Maker",
+  "tagline": "Product labels and addressed envelopes, one or many",
+  "description": "Print address labels, product labels, price tags, name badges and parcel labels on ready-made label sheets, plain paper or a label printer, with QR codes and shop barcodes. Address envelopes in all common sizes. Make one design or thousands from an Excel list.",
+  "category": "business",
+  "tags": [
+    "labels",
+    "envelopes",
+    "address",
+    "product-label",
+    "price-tag",
+    "barcode",
+    "ean",
+    "qr-code",
+    "mail-merge",
+    "printable"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

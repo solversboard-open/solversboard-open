@@ -1,5 +1,4 @@
 [
-  {"slug": "label-maker", "name": "Label and Envelope Maker", "tagline": "Product labels and addressed envelopes, one or many", "category": "business"},
   {"slug": "document-compare", "name": "Document Compare", "tagline": "See what changed between two documents", "category": "pdf-documents"},
   {"slug": "menu-maker", "name": "Menu and Catalogue Maker", "tagline": "Menus and price lists with photos", "category": "business"},
   {"slug": "calendar-maker", "name": "Calendar Maker", "tagline": "Printable calendars with your own dates", "category": "creative-design"},

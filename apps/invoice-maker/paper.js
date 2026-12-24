@@ -19,7 +19,7 @@ export async function openFonts(packed) {
 
 const EXTRA = k => k !== 'regular' && k !== 'bold', faceOf = bold => (typeof bold === 'string' ? bold : bold ? 'bold' : 'regular');               // `bold` can also be the name of an extra face
 const RIGHT_TO_LEFT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/, isMark = c => c >= 0x300 && c <= 0x36f, SOLO = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/;
-let ruler = null; const inkFont = (size, bold) => `${bold ? 'bold ' : ''}${size}px system-ui, sans-serif`;
+let ruler = null, cutter = null; const inkFont = (size, bold) => `${bold ? 'bold ' : ''}${size}px system-ui, sans-serif`;
 const inkWidth = (s, bold) => { if (typeof document === 'undefined') return [...s].length * 1000; ruler ??= document.createElement('canvas').getContext('2d'); ruler.font = inkFont(100, bold); return ruler.measureText(s).width * 10; };
 
 export class Paper {
@@ -32,7 +32,7 @@ export class Paper {
     let face = faceOf(bold); s = s.normalize('NFC').replace(/[\t\u2000-\u200a]/g, ' ').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, ''); if (!s) return [];
     const spell = (f, piece) => { const c = [...piece].map(x => x.codePointAt(0)); return c.every(x => f.glyph(x)) ? c : [...piece.normalize('NFD')].map(x => x.codePointAt(0)); };
     if (EXTRA(face)) { const f = this.fonts[face]; if ([...s].some(p => spell(f, p).some(c => !f.glyph(c)))) face = 'bold'; bold = face; } const f = this.fonts[face]; bold = face === 'bold';      // a line never mixes a fancy face with a plain one
-    if (RIGHT_TO_LEFT.test(s)) return [{ ink: s, bold, w: inkWidth(s, bold) }]; const runs = [], kinds = Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map(x => x.segment) : s.match(/.[\u0300-\u036f]*/gu) ?? [];
+    if (RIGHT_TO_LEFT.test(s)) return [{ ink: s, bold, w: inkWidth(s, bold) }]; const runs = [], kinds = /^[\x20-\x7e]*$/.test(s) ? [...s] : Intl.Segmenter ? [...(cutter ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' })).segment(s)].map(x => x.segment) : s.match(/.[\u0300-\u036f]*/gu) ?? [];
     for (const piece of kinds) {
       const codes = spell(f, piece), last = runs.at(-1);
       if (codes.some(c => !f.glyph(c))) { if (last?.ink) { last.ink += piece; last.w = inkWidth(last.ink, bold); } else runs.push({ ink: piece, bold, w: inkWidth(piece, bold) }); continue; }
