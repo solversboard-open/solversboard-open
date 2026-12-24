@@ -1,5 +1,5 @@
 // Puts the words, pictures, signatures and seal of one certificate on a page of a Paper.
-import { fill } from './logic.js';
+import { fill } from './people.js';
 import { drawDecor, drawSeal } from './decor.js';
 import { makeQr } from './qr.js';
 

@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-certificate-maker-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'layout.js', 'decor.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'ink.js', 'sheets.js', 'xml.js', 'zip.js', 'keep.js', 'qr.js', 'vendor/noto-sans.js', 'vendor/certificate-fonts.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-certificate-maker-v0.1.1';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'people.js', 'layout.js', 'decor.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'ink.js', 'sheets.js', 'xml.js', 'zip.js', 'keep.js', 'qr.js', 'vendor/noto-sans.js', 'vendor/certificate-fonts.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

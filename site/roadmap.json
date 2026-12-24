@@ -1,5 +1,4 @@
 [
-  {"slug": "id-card-maker", "name": "ID and Business Card Maker", "tagline": "Design ID and business cards and print them on sheets", "category": "creative-design"},
   {"slug": "document-scanner", "name": "Document Scanner", "tagline": "Turn a phone photo of a page into a straight, clean PDF", "category": "pdf-documents"},
   {"slug": "bill-splitter", "name": "Bill Splitter", "tagline": "See who owes whom, in the fewest payments", "category": "personal-finance"},
   {"slug": "photo-privacy-cleaner", "name": "Photo Privacy Cleaner", "tagline": "Remove hidden location details and blur what you choose", "category": "privacy-security"}

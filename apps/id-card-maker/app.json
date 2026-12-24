@@ -1,0 +1,26 @@
+{
+  "slug": "id-card-maker",
+  "name": "ID and Business Card Maker",
+  "tagline": "Design ID and business cards and print them on sheets",
+  "description": "Make staff, student and visitor ID cards or business cards. Pick a design, add a logo, photo, QR code or barcode, then make one card or hundreds from an Excel list with photos. Print on normal A4 or Letter paper with cutting marks, fold and laminate, or send to a print shop.",
+  "category": "creative-design",
+  "tags": [
+    "id-card",
+    "business-card",
+    "school",
+    "staff",
+    "badge",
+    "photo",
+    "qr-code",
+    "barcode",
+    "print"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

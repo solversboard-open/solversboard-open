@@ -1,4 +1,5 @@
-import { KINDS, DESIGNS, MOST, newCertificate, rowsToText, readList, looksLikeHeading, readPeople, single, problems, fileNames, clean, readBackup } from './logic.js';
+import { KINDS, DESIGNS, MOST, newCertificate, single, problems, clean, readBackup } from './logic.js';
+import { rowsToText, readList, looksLikeHeading, readPeople, fileNames } from './people.js';
 import { layCertificate, pageSize } from './layout.js';
 import { openFonts, Paper } from './paper.js';
 import { liftInk } from './ink.js';
@@ -52,7 +53,7 @@ const COLORS = [['#1f2a5c', '#b8892f'], ['#5b21b6', '#c79a3b'], ['#14532d', '#c2
 
 /* ---------- people ---------- */
 chips($('modes'), ['one', 'many'], k => { mode = k; showMode(); changed(true); }); function showMode() { press($('modes'), mode); $('one-box').hidden = mode !== 'one'; $('many-box').hidden = mode !== 'many'; $('single').hidden = mode !== 'one'; $('all').hidden = mode !== 'many'; }
-const everyone = () => (people ??= mode === 'many' ? readPeople(doc) : null), current = () => (mode === 'many' ? everyone().people[at] ?? { name: '', row: {}, number: doc.serial } : single(doc));
+const everyone = () => (people ??= mode === 'many' ? readPeople(doc, MOST) : null), current = () => (mode === 'many' ? everyone().people[at] ?? { name: '', row: {}, number: doc.serial } : single(doc));
 function takeList(text) { $('list').value = doc.list = text; doc.nameCol = -1; $('head').checked = doc.head = looksLikeHeading(readList(text)); at = 0; changed(true); }
 $('list').oninput = () => { const was = doc.list; doc.list = $('list').value; if (!was.trim() || Math.abs(doc.list.length - was.length) > 30) { doc.nameCol = -1; $('head').checked = doc.head = looksLikeHeading(readList(doc.list)); } changed(true); };
 $('list-file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let rows = null; try { const b = new Uint8Array(await f.arrayBuffer()); if (b[0] === 0x50 && b[1] === 0x4b) rows = (await readXlsx(b))?.[0]?.rows ?? []; else if (b[0] === 0xd0 && b[1] === 0xcf) throw new Error('old xls'); else { let s; if (b[0] === 0xff && b[1] === 0xfe) s = new TextDecoder('utf-16le').decode(b); else try { s = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { s = new TextDecoder('windows-1252').decode(b); } rows = parseCsv(s); } } catch (x) { console.warn(x.message); say(t('badFile')); return; } const text = rowsToText(rows); if (text) takeList(text); else say(t('emptyFile')); };

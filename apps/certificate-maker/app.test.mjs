@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { KINDS, DESIGNS, newCertificate, rowsToText, readList, looksLikeHeading, readPeople, single, tidyName, nextNumber, fill, problems, fileNames, clean, readBackup } from './logic.js';
+import { KINDS, DESIGNS, newCertificate, single, problems, clean, readBackup } from './logic.js';
+import { rowsToText, readList, looksLikeHeading, readPeople, tidyName, nextNumber, fill, fileNames } from './people.js';
 import { layCertificate, pageSize } from './layout.js';
 import { openFonts, Paper, inflate } from './paper.js';
 import { t, starter } from './words.js';
