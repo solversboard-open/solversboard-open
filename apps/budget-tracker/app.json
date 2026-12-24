@@ -1,0 +1,26 @@
+{
+  "slug": "budget-tracker",
+  "name": "Budget and Expense Tracker",
+  "tagline": "See where your money goes and reach savings goals",
+  "description": "Write down what you earn and spend, set a limit for each category, and see what is safe to spend each day. Keep regular payments and subscriptions in view, save towards goals with a weekly challenge, and read bank statements from CSV or Excel.",
+  "category": "personal-finance",
+  "tags": [
+    "budget",
+    "expenses",
+    "money",
+    "savings",
+    "subscriptions",
+    "spending",
+    "transport",
+    "bank-statement",
+    "savings-challenge"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

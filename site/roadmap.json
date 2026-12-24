@@ -1,5 +1,4 @@
 [
-  {"slug": "budget-tracker", "name": "Budget and Expense Tracker", "tagline": "See where your money goes and reach savings goals", "category": "personal-finance"},
   {"slug": "timesheet-planner", "name": "Timesheet and Shift Planner", "tagline": "Hours worked and rotas for staff or volunteers", "category": "business"},
   {"slug": "event-ticket-maker", "name": "Event Ticket Maker", "tagline": "Numbered tickets with QR codes and a check-in list", "category": "business"},
   {"slug": "flashcards", "name": "Flashcards and Exam Practice", "tagline": "Learn faster by repeating the cards you forget", "category": "education"}
