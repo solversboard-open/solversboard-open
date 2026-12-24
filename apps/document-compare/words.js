@@ -1,0 +1,24 @@
+// Every word the app shows. For another language, add a list like `en` and choose it in t().
+const en = {
+  offline: 'Ready to work offline.', first: 'Older document', second: 'Newer document', open: 'Open a file', orPaste: 'or paste the text here', kinds: 'Word, PDF, Excel, LibreOffice Writer, text and more. You can also drop files here.', removeFile: 'Remove', swap: 'Swap the two', clear: 'Clear both', undo: 'Undo', cleared: 'Both are cleared.', sample: 'Try an example', reading: 'Reading {name}…', pagesRead: 'Reading {name}: page {n} of {all}…', wordCount: '{n} words', onePage: '1 page', pageCount: '{n} pages',
+  badFile: 'This file can’t be read. It may be damaged, or a kind this app doesn’t know.', oldFile: 'This is an old Word or Excel file (.doc, .xls), or one locked with a password. Open it in Word or LibreOffice and save it as .docx or .xlsx without a password.', tooBig: 'This file is too large. Up to {n} MB works.', noText: 'There is no text in this file.', scan: 'This PDF holds pictures of pages, not text. Words can’t be compared, but “Pages as pictures” works if both are PDFs.', password: 'This PDF has a password', wrongPassword: 'That password is not right. Try again.', passwordField: 'Password', openIt: 'Open', cancel: 'Cancel',
+  noteTracked: '{name} already has tracked changes inside. It is compared as if they were all accepted.', noteComments: 'Comments in {name} are not compared.', notePictures: 'Pictures and charts in {name} are not compared, only words.', noteCells: 'From {name} the values are compared row by row, not formulas or colours.', noteCut: 'Left out of {name}, as it comes back on most pages: {list}', noteSomeScan: '{n} pages of {name} hold no text, perhaps scans. Nothing on them is compared.', noteLists: 'List numbers are skipped, because the two files store them differently.',
+  options: 'What to ignore', letters: 'Capital or small letters', marks: 'Full stops, commas and other marks', lists: 'Bullets and list numbers', edges: 'Page numbers and lines repeated on every page (PDF)', always: 'Spaces, line breaks and curly or straight quotes never count as changes.',
+  result: 'What changed', same: 'No differences in the words.', sameHint: 'This compares words only, not fonts, colours or pictures.', changeCount: '{n} changes', oneChange: '1 change', alike: '{n}% of the words are the same', added: '{n} words added', addedOne: '1 word added', removed: '{n} words removed', removedOne: '1 word removed', movedCount: '{n} passages moved', movedCountOne: '1 passage moved', mixed: 'These two have almost nothing in common. Did you open the right files?', views: 'How to show it', together: 'In one text', beside: 'Side by side', pictures: 'Pages as pictures', filter: 'Show', all: 'All changes', numbers: 'Only changed numbers and dates', movedOnly: 'Only moved passages', whole: 'Show the whole text', before: 'Change before', after: 'Next change', where: '{n} of {all}', none: 'None', fold: '{n} paragraphs not shown', foldOne: '1 paragraph not shown', page: 'page {n}', extra: 'Footnotes, text boxes, top and bottom lines', movedTo: 'moved from here', movedFrom: 'moved to here', go: 'Go there', legendAdded: 'added', legendRemoved: 'removed', legendMoved: 'moved',
+  pictureHint: 'Purple boxes show where page {n} looks different. If text was added earlier, later pages shift and differ everywhere.', picturesSame: 'Page {n} looks the same.', pageMissing: 'There is no page {n} here.', pageBefore: 'Page before', pageAfter: 'Next page', pageOf: 'Page {n} of {all}', drawing: 'Drawing the pages…',
+  save: 'Save the result', word: 'Word with tracked changes', web: 'Web page', print: 'Print or save as PDF', wordHint: 'In Word you can accept or reject each change. The words are kept, not the design of your document.', saved: 'Saved as {name}.', failed: 'That did not work. Please try again.', reportTitle: '{a} compared with {b}', pasted: 'Pasted text',
+  foot: 'Everything happens on this device. Your documents are not sent anywhere and not kept: when you close this page, they are gone.',
+};
+const LISTS = { en };
+export const t = (key, more = {}) => (LISTS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, k) => more[k] ?? all);
+export const SAMPLES = [`Rent agreement
+1. The tenant rents the flat at 12 Marina Road from 1 March 2026.
+2. The rent is ₦500,000 a year, paid before the first day.
+3. The tenant may keep one small pet.
+4. The landlord repairs the roof, the walls and the water pipes within 14 days after being told.
+5. Either side may end this agreement with three months' notice.`, `Rent agreement
+1. The tenant rents the flat at 12 Marina Road from 1 April 2026.
+2. The rent is ₦650,000 a year, paid before the first day.
+3. The landlord repairs the roof and the walls within 30 days after being told.
+4. Either side may end this agreement with three months' written notice.
+5. The tenant pays for water and light.`];

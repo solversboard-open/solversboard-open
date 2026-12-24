@@ -1,0 +1,26 @@
+{
+  "slug": "document-compare",
+  "name": "Document Compare",
+  "tagline": "See what changed between two documents",
+  "description": "Compare two versions of a contract, letter or any other text. Open Word, PDF, Excel or text files and see every word that was added, removed or moved, in one text or side by side. Check only the changed numbers, look at PDF pages as pictures, and save a Word file with tracked changes.",
+  "category": "pdf-documents",
+  "tags": [
+    "compare",
+    "diff",
+    "contract",
+    "word",
+    "docx",
+    "pdf",
+    "tracked-changes",
+    "redline",
+    "versions"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
