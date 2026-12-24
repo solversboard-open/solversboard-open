@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Tools · SolversBoard Open</title>
+<meta name="description" content="Change case, clean up text, remove duplicate lines, sort, find and replace, count words and reading time. Private and works offline.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+h2{margin:0 0 12px;font-size:1.1rem}h3{margin:6px 0 0;font-size:1rem}.sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px)/2))}
+.chips,.tools{display:flex;flex-wrap:wrap;gap:8px}.chip,.mini{min-height:44px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.chip[aria-pressed=true],.mini[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.icon{width:44px;padding:0;font-size:1.15rem;flex:none}.mini:disabled{opacity:.4;cursor:default}.chip:hover,.mini:hover:enabled{border-color:var(--sb-purple)}
+button:focus-visible,textarea:focus-visible,.scroll:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}h2:focus{outline:0}
+main input:not([type=checkbox],[type=file]),main select,textarea,dialog input:not([type=checkbox]),dialog select{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}input[type=date],input[type=time],input[type=search],textarea{padding:0 10px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;color:var(--sb-text)}textarea{padding:9px 10px;resize:vertical}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--sb-purple);box-shadow:0 8px 30px rgba(76,29,149,.22)}#toast button{min-height:40px;border:0;background:none;color:var(--sb-link);font:inherit;font-weight:700;cursor:pointer}
+.hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+#work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}#work>*{margin:0;min-width:0}#left{position:sticky;top:12px;padding:14px}
+#text{display:block;width:100%;height:min(56vh,560px);min-height:200px;margin:10px 0;font-size:1rem;line-height:1.5;tab-size:4}
+#bar .mini{padding:0 11px}.pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+#quick{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:.95rem;color:var(--sb-muted)}#quick b{color:var(--sb-link)}#where{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 0;font-size:.9rem;color:var(--sb-muted);min-height:32px}#where.part{color:var(--sb-link);font-weight:600}#where button{border:0;background:none;padding:4px;min-height:32px;font:inherit;font-weight:700;color:var(--sb-link);text-decoration:underline;cursor:pointer}
+#tabs{margin-bottom:14px}.group{border-top:1px solid var(--sb-border);margin-top:16px;padding-top:14px}.check{display:flex;gap:10px;align-items:center;min-height:42px;font-size:.93rem;line-height:1.3}.check input{width:20px;height:20px;flex:none}.check small{display:block;color:var(--sb-muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.stack{display:grid;gap:10px}.gap{margin-top:12px!important}
+dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--sb-border)}dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}dd.over{color:#c81e3a}dt small{display:block;color:var(--sb-muted)}
+#used{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#used li{background:var(--sb-purple-soft);border-radius:9px;padding:4px 10px;font-size:.9rem;overflow-wrap:anywhere}#used b{color:var(--sb-link)}
+@media(max-width:820px){#work{grid-template-columns:minmax(0,1fr)}#left{position:static}#text{height:36vh}}@media(max-width:480px){#tabs{display:grid;grid-template-columns:repeat(3,1fr)}.chip{padding:0 4px}.chip,.mini{font-size:.88rem}#bar{gap:5px}#bar .mini{padding:0 8px}#text{height:30vh}#left .sb-btn{width:auto;flex:1;padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Text Tools</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <div id="work">
+    <section class="sb-card" id="left">
+      <div class="tools" id="bar"><button type="button" class="mini" id="paste" data-t="paste"></button><label class="mini pick"><span data-t="open"></span><input type="file" id="file" accept=".txt,.md,.csv,.tsv,.log,.srt,.html,.htm,.docx,text/*"></label><button type="button" class="mini" id="undo" data-t="undo"></button><button type="button" class="mini" id="redo" data-t="redo"></button><button type="button" class="mini" id="clear" data-t="clear"></button></div>
+      <label class="sb-sr" for="text" data-t="yourText"></label><textarea id="text" data-hint="sample" spellcheck="false" autocomplete="off"></textarea>
+      <p id="quick" aria-live="off"></p><p id="where"><span></span><button type="button" id="whole" data-t="useWhole" hidden></button></p>
+      <div class="sb-row gap"><button type="button" class="sb-btn" id="copy" data-t="copy"></button><button type="button" class="sb-btn sb-secondary" id="save" data-t="save"></button></div>
+    </section>
+    <section class="sb-card" id="right"><div class="chips" id="tabs" role="group" data-label="tools"></div>
+      <div data-tab="caps"><div class="chips" id="cases"></div><label class="check gap"><input type="checkbox" id="small"><span data-t="smallWords"></span></label><label class="sb-field"><span data-t="keepWords"></span><input type="text" id="keep" data-hint="keepSample" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="hint" data-t="keepHint"></p><div class="group"><h3 data-t="forCode"></h3><div class="chips gap" id="codes"></div></div></div>
+      <div data-tab="clean" hidden><button type="button" class="sb-btn" id="clean" data-t="cleanNow"></button><div id="steps" class="gap"></div><button type="button" class="mini gap" id="usual" data-t="usual"></button></div>
+      <div data-tab="lines" hidden><h3 data-t="duplicates"></h3><div class="stack gap"><div class="two"><label class="sb-field"><span data-t="unit"></span><select id="unit"><option value="lines" data-t="uLines"></option><option value="sentences" data-t="uSentences"></option><option value="items" data-t="uItems"></option></select></label><label class="sb-field"><span data-t="mode"></span><select id="mode"><option value="first" data-t="mFirst"></option><option value="last" data-t="mLast"></option><option value="once" data-t="mOnce"></option><option value="repeated" data-t="mRepeated"></option></select></label></div><label class="check"><input type="checkbox" id="fold" checked><span data-t="fold"></span></label></div><div class="chips"><button type="button" class="mini" id="dedupe" data-t="dedupe"></button><button type="button" class="mini" id="tally" data-t="tally"></button></div>
+        <div class="group"><h3 data-t="sort"></h3><div class="chips gap" id="sorts"></div><label class="check gap"><input type="checkbox" id="head"><span data-t="head"></span></label></div>
+        <div class="group"><h3 data-t="around"></h3><div class="two gap"><label class="sb-field"><span data-t="before"></span><input type="text" id="before" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="sb-field"><span data-t="after"></span><input type="text" id="after" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div><p class="hint" data-t="aroundHint"></p><div class="chips gap"><button type="button" class="mini" id="wrap" data-t="addThese"></button><button type="button" class="mini" id="number" data-t="number"></button></div></div>
+        <div class="group"><h3 data-t="split"></h3><label class="sb-field gap"><span data-t="between"></span><input type="text" id="glue" value=", " autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="chips gap"><button type="button" class="mini" id="join" data-t="joinAll"></button><button type="button" class="mini" id="cut" data-t="cutAll"></button></div></div>
+        <div class="group"><h3 data-t="filter"></h3><label class="sb-field gap"><span data-t="containing"></span><input type="text" id="with" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="chips gap"><button type="button" class="mini" id="keep-with" data-t="keepWith"></button><button type="button" class="mini" id="drop-with" data-t="dropWith"></button></div></div></div>
+      <div data-tab="find" hidden><div class="stack"><label class="sb-field"><span data-t="findWhat"></span><input type="text" id="what" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><label class="sb-field"><span data-t="replaceBy"></span><input type="text" id="by" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="two"><label class="check"><input type="checkbox" id="exact"><span data-t="exact"></span></label><label class="check"><input type="checkbox" id="word"><span data-t="wholeWord"></span></label></div></div><p id="found" role="status" style="margin:4px 0 10px;font-weight:600"></p><div class="chips"><button type="button" class="mini" id="find-next" data-t="findNext"></button><button type="button" class="mini" id="replace-one" data-t="replaceOne"></button><button type="button" class="mini" id="replace" data-t="replace"></button></div><p class="hint" data-t="findHint"></p></div>
+      <div data-tab="count" hidden><dl id="counts"></dl><div class="two gap"><label class="sb-field"><span data-t="readSpeed"></span><input type="number" id="read" min="50" max="1000" inputmode="numeric" autocomplete="off"></label><label class="sb-field"><span data-t="talkSpeed"></span><input type="number" id="talk" min="50" max="400" inputmode="numeric" autocomplete="off"></label></div><p class="hint" data-t="speedHint"></p>
+        <div class="group"><h3 data-t="limits"></h3><dl id="limits" class="gap"></dl><label class="sb-field gap"><span data-t="ownLimit"></span><input type="number" id="limit" min="1" max="1000000" inputmode="numeric" autocomplete="off"></label><p class="hint" id="sms-note"></p></div>
+        <div class="group"><h3 data-t="mostUsed"></h3><label class="check"><input type="checkbox" id="skip" checked><span data-t="skipCommon"></span></label><ul id="used"></ul></div></div>
+    </section>
+  </div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

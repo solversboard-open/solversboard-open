@@ -1,0 +1,26 @@
+{
+  "slug": "text-tools",
+  "name": "Text Tools",
+  "tagline": "Change case, clean up, remove duplicates and count words",
+  "description": "Paste any text to change its capital letters, clean up mess from PDFs and websites, remove duplicate lines, sort, find and replace, and count words, reading time and SMS parts. Works in many languages.",
+  "category": "productivity",
+  "tags": [
+    "text",
+    "word-count",
+    "case-converter",
+    "clean-text",
+    "remove-duplicates",
+    "sort-lines",
+    "find-replace",
+    "reading-time",
+    "sms"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
