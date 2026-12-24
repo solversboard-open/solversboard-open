@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Privacy Cleaner · SolversBoard Open</title>
+<meta name="description" content="Remove the hidden location, date and camera details from photos, and cover faces or numbers. Free, private, no account, works offline.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+ .check{display:flex;gap:10px;align-items:center;min-height:44px}
+ .check input{width:20px;height:20px;flex:none;margin:0}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .mini[aria-pressed=true]{background:var(--sb-purple);color:#fff}.mini:disabled{opacity:.45;cursor:default}
+ main input:not([type=checkbox],[type=file],[type=color],[type=range]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ main textarea{padding:10px;border:1px solid var(--sb-border);border-radius:10px;resize:vertical;color:var(--sb-text)}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 16px;align-items:end;margin-top:16px}.wide{grid-column:1/-1}.grid .check{align-self:end}
+ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;cursor:pointer}input[type=range]{width:100%;min-height:44px}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
+ .start{display:flex;flex-wrap:wrap;gap:10px}.start>*{flex:1 1 220px}.start .pick{justify-content:center;min-height:52px}
+ body.over .sb-wrap{outline:3px dashed var(--sb-purple);outline-offset:-6px;border-radius:16px}
+ #strip{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;margin:12px -4px 0;list-style:none}#strip button{position:relative;display:grid;place-items:center;width:84px;height:112px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#f4f2f8;cursor:pointer;flex:none}#strip button[aria-current=true]{border:3px solid var(--sb-purple);padding:2px}#strip button:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}#strip img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}#strip span{position:absolute;right:4px;bottom:4px;min-width:22px;padding:1px 6px;border-radius:99px;background:#fff;color:var(--sb-text);font-size:.78rem;font-weight:700;border:1px solid var(--sb-border)}
+ .work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 16px;align-items:start}.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.push{margin-left:auto}
+ #stage{position:relative;margin:12px auto 0;width:fit-content;max-width:100%;background:#f4f2f8;border:1px solid var(--sb-border);line-height:0}#stage>canvas{display:block;max-width:100%;max-height:min(68vh,760px)}
+ #strip button{height:96px}#strip span.flag{right:auto;left:4px;background:#fff1f2;color:var(--sb-bad);border-color:#fecdd3}#strip span.flag.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+ #draw{touch-action:none;cursor:crosshair}#sel{position:absolute;border:2px dashed #fff;outline:2px solid var(--sb-purple);cursor:move;touch-action:none;padding:0;background:none}#sel:focus-visible{outline-width:4px}#grip{position:absolute;right:-22px;bottom:-22px;width:44px;height:44px;cursor:nwse-resize;touch-action:none}#grip::after{content:"";position:absolute;inset:13px;border:3px solid #fff;border-radius:99px;background:var(--sb-purple);box-shadow:0 0 0 2px var(--sb-purple)}
+ #found{list-style:none;margin:0;padding:0}#found li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--sb-border)}#found li:first-child{border-top:0}#found b{font-size:.92rem}#found span{overflow-wrap:anywhere;font-size:.92rem}#found .hot b{color:var(--sb-bad)}#found img{max-width:110px;max-height:90px;display:block;border:1px solid var(--sb-border)}
+ #sum{margin:0 0 10px;padding:10px 14px;border-radius:12px;font-weight:600;background:#fff1f2;color:#9f1239}#sum.ok{background:#ecfdf5;color:#065f46}
+ .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .sb-btn{flex:1 1 100%}.acts .mini{flex:1 1 auto}#fx-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px;margin-top:10px}
+ .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
+ @media(max-width:860px){.work{display:flex;flex-direction:column;align-items:stretch}.work>div{display:contents}.work .sb-card{margin-block:8px}.work>.sb-card{order:1}#save-card{order:2}}@media(max-width:480px){#found li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Photo Privacy Cleaner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <section class="sb-card"><h2 data-t="add"></h2><div class="start"><label class="sb-btn pick"><span data-t="files"></span><input type="file" id="files" accept="image/*,.heic,.heif" multiple></label></div><p class="hint" data-t="addHint"></p><p id="busy" role="status" style="font-weight:600;margin:10px 0 0" hidden></p></section>
+  <div id="work" hidden>
+  <section class="sb-card"><div class="tools" style="margin:0"><h2 id="count" style="margin:0"></h2><button class="mini push" type="button" id="clear" data-t="clear"></button></div><ol id="strip" data-label="photos"></ol></section>
+  <div class="work">
+    <section class="sb-card"><div class="tools" style="margin:0"><h2 id="title" style="margin:0;overflow-wrap:anywhere;flex:1 1 160px"></h2><button class="mini" type="button" id="remove" data-t="remove"></button></div>
+      <div class="tools"><div class="chips" id="tools" role="group" data-label="tools"></div></div>
+      <div id="stage"><canvas id="draw" data-label="picture"></canvas><button id="sel" type="button" data-label="selected" hidden><span id="grip"></span></button></div>
+      <p class="hint" id="tip"></p>
+      <div class="tools"><button class="mini icon" type="button" id="undo-edit" data-label="undoEdit">↶</button><button class="mini icon" type="button" id="redo-edit" data-label="redoEdit">↷</button><button class="mini" type="button" id="middle" data-t="middle"></button><button class="mini" type="button" id="drop" data-t="drop" hidden></button></div>
+      <div class="tools"><strong data-t="cover"></strong><div class="chips" id="effects" role="group" data-label="cover"></div></div>
+      <div id="fx-box"><label class="sb-field" id="strength-box"><span data-t="strength"></span><input type="range" id="strength" min="0" max="1" step="0.05"></label><label class="sb-field" id="color-box"><span data-t="color"></span><input type="color" id="color"></label><label class="sb-field" id="size-box"><span data-t="size"></span><input type="range" id="size" min="0.008" max="0.08" step="0.002"></label></div><p class="hint" id="fx-hint"></p></section>
+    <div><section class="sb-card"><h2 data-t="hidden"></h2><p id="sum" role="status"></p><ul id="found"></ul><p class="hint" id="note" hidden></p></section>
+    <section class="sb-card" id="save-card"><h2 data-t="save"></h2><p class="hint" style="margin:0 0 6px" data-t="saveHint"></p><label class="check"><input type="checkbox" id="k-date"><span data-t="keepDate"></span></label><label class="check"><input type="checkbox" id="k-camera"><span data-t="keepCamera"></span></label><label class="check"><input type="checkbox" id="k-color"><span data-t="keepColor"></span></label><label class="check"><input type="checkbox" id="rename"><span data-t="rename"></span></label><p class="bad" id="name-bad" data-t="nameBad" hidden></p>
+      <div class="acts"><button class="sb-btn" type="button" id="all"></button><button class="mini" type="button" id="one" data-t="one"></button><button class="mini" type="button" id="share" data-t="share" hidden></button></div><div class="tools" id="progress" hidden><span id="progress-text" role="status"></span><button class="mini" type="button" id="stop" data-t="stop"></button></div><p class="hint" id="result" role="status"></p></section></div>
+  </div></div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

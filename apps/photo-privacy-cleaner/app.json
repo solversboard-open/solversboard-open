@@ -1,0 +1,25 @@
+{
+  "slug": "photo-privacy-cleaner",
+  "name": "Photo Privacy Cleaner",
+  "tagline": "Remove hidden location details and blur what you choose",
+  "description": "Photos can carry the place, date, phone and owner inside the file. See what yours reveal, remove it without losing quality, and cover faces, number plates or names before you share. Many photos at once.",
+  "category": "privacy-security",
+  "tags": [
+    "photo",
+    "privacy",
+    "exif",
+    "metadata",
+    "location",
+    "blur",
+    "face",
+    "screenshot"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
