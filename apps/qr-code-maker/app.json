@@ -1,0 +1,25 @@
+{
+  "slug": "qr-code-maker",
+  "name": "QR Code Maker and Scanner",
+  "tagline": "Make and read QR codes for links, Wi-Fi and contacts",
+  "description": "Make QR codes for links, Wi-Fi, contacts, WhatsApp, events and more, with your colours, your logo and words underneath. They never expire. Read any QR code with the camera or from a picture, and see where a link leads before you open it.",
+  "category": "everyday-utilities",
+  "tags": [
+    "qr",
+    "code",
+    "scanner",
+    "wifi",
+    "contact",
+    "link",
+    "logo",
+    "camera"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

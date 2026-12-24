@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Maker and Scanner · SolversBoard Open</title>
+<meta name="description" content="Make QR codes for links, Wi-Fi and contacts with your logo, and read any QR code. Free, private, never expires.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+ .check{display:flex;gap:10px;align-items:center;min-height:44px}
+ .check input{width:20px;height:20px;flex:none;margin:0}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .mini[aria-pressed=true]{background:var(--sb-purple);color:#fff}.mini:disabled{opacity:.45;cursor:default}
+ main input:not([type=checkbox],[type=file],[type=color],[type=range]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ main textarea{padding:10px;border:1px solid var(--sb-border);border-radius:10px;resize:vertical;color:var(--sb-text)}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 16px;align-items:start}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 16px;align-items:end;margin-top:16px}.wide{grid-column:1/-1}.grid .check{align-self:end}
+ .show{position:sticky;top:12px}
+ #code{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border:1px solid var(--sb-border);border-radius:12px;background:repeating-conic-gradient(#f1ecfb 0 25%,#fff 0 50%) 0 0/20px 20px}
+ #empty{display:grid;place-items:center;min-height:180px;margin:0;padding:16px;text-align:center;border:2px dashed var(--sb-border);border-radius:12px;color:var(--sb-muted)}
+ .bad,#empty.bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}.fine{color:var(--sb-ok);font-weight:600;font-size:.9rem;margin:8px 0 0}#test{min-height:1.5em}
+ .out-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.out-row>*{flex:1 1 auto}.out-row .sb-btn{white-space:nowrap}
+ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;cursor:pointer}input[type=range]{width:100%;min-height:44px}
+ #mine{list-style:none;margin:0;padding:0}#mine li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sb-border)}#mine span{flex:1;min-width:0;overflow-wrap:anywhere;display:grid}#mine small{color:var(--sb-muted)}
+ #video{display:block;width:100%;max-height:60vh;object-fit:contain;background:#1e1038;border-radius:12px}
+ .host{font-size:1.15rem;margin:0 0 4px;overflow-wrap:anywhere}.host strong{color:var(--sb-link)}.long{margin:0;overflow-wrap:anywhere;color:var(--sb-muted);font-size:.9rem}
+ #result .sb-row{margin-top:16px}#result h2:focus{outline:0}
+ pre{margin:0;padding:12px;border-radius:10px;background:#f7f4fd;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:300px;overflow:auto}
+ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0 8px}dt{color:var(--sb-muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+ summary{cursor:pointer;font-weight:600;min-height:40px;padding-top:8px;color:var(--sb-link)}
+ @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.show{position:static}}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>QR Code Maker and Scanner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <div class="chips" id="tabs" role="group" aria-label="QR" style="margin-top:16px"></div>
+  <div id="panel-make">
+    <div class="two"><div>
+      <section class="sb-card"><h2 id="h-what" data-t="what"></h2><div class="chips" id="kinds" role="group" aria-labelledby="h-what"></div><div class="grid" id="fields"></div><p class="hint" id="kind-hint" hidden></p></section>
+    </div>
+    <section class="sb-card show" aria-labelledby="h-preview" style="grid-row:span 2"><h2 id="h-preview" data-t="preview"></h2><p id="empty"></p><div id="out" hidden><canvas id="code"></canvas><p id="test" role="status"></p><p class="hint" id="facts"></p>
+      <label class="sb-field" style="margin-top:12px"><span data-t="size"></span><select id="px"><option value="512" data-t="px512"></option><option value="1024" data-t="px1024" selected></option><option value="2048" data-t="px2048"></option></select></label>
+      <div class="out-row"><button class="sb-btn" type="button" id="png" data-t="png"></button><button class="mini" type="button" id="svg" data-t="svg"></button><button class="mini" type="button" id="copy" data-t="copy"></button><button class="mini" type="button" id="share" data-t="share" hidden></button><button class="mini" type="button" id="save"></button></div></div></section>
+    <div>
+      <section class="sb-card" style="margin-top:0"><h2 data-t="design"></h2><strong id="h-dots" class="sb-sr" data-t="dots"></strong><div class="chips" id="dots" role="group" aria-labelledby="h-dots"></div>
+        <div class="grid"><label class="sb-field"><span data-t="ink"></span><input type="color" id="ink"></label><label class="sb-field"><span data-t="paper"></span><input type="color" id="paper"></label><label class="check wide"><input type="checkbox" id="clear"><span data-t="clear"></span></label>
+        <div class="sb-field wide"><strong style="font-size:.9rem" data-t="logo"></strong><div class="sb-row"><label class="mini pick"><span data-t="chooseLogo"></span><input type="file" id="logo" accept="image/*"></label><button class="mini" type="button" id="no-logo" data-t="removeLogo" hidden></button></div></div><label class="sb-field wide" id="logo-size-box" hidden><span data-t="logoSize"></span><input type="range" id="logo-size" min="12" max="26" step="2"></label>
+        <label class="sb-field wide"><span data-t="caption"></span><input type="text" id="caption" maxlength="60" autocomplete="off" aria-describedby="h-caption"><span class="hint" style="margin:0" id="h-caption" data-t="captionHint"></span></label><label class="sb-field wide"><span data-t="level"></span><select id="level"><option value="M" data-t="l_M"></option><option value="Q" data-t="l_Q"></option><option value="H" data-t="l_H"></option></select></label></div></section>
+    </div></div>
+    <p class="sb-muted" data-t="forever"></p>
+    <section class="sb-card"><div class="sb-row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0" data-t="mine"></h2><button class="mini" type="button" id="fresh" data-t="fresh"></button></div><p class="hint" id="none" data-t="none"></p><ul id="mine"></ul><div class="sb-row" style="margin-top:12px"><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label></div></section>
+  </div>
+  <div id="panel-scan" hidden><section class="sb-card"><div class="sb-row"><button class="sb-btn" type="button" id="start" data-t="camera"></button><label class="mini pick" style="min-height:44px"><span data-t="picture"></span><input type="file" id="picture" accept="image/*"></label></div>
+    <div id="view" style="margin-top:14px" hidden><video id="video" muted playsinline data-label="aim"></video><p class="hint" data-t="aim"></p><div class="sb-row"><button class="mini" type="button" id="stop" data-t="stop"></button><button class="mini" type="button" id="flip" data-t="flip" hidden></button><button class="mini" type="button" id="torch" data-t="torch" hidden></button></div></div>
+    <p class="hint" data-t="pasteHint"></p><p id="scan-note" role="status" style="margin:12px 0 0;font-weight:600"></p></section>
+    <section class="sb-card" id="result" aria-live="polite" hidden></section></div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
