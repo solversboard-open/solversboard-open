@@ -1,0 +1,24 @@
+{
+  "slug": "teleprompter",
+  "name": "Teleprompter",
+  "tagline": "Read your script while you record, at your own speed",
+  "description": "Scroll your script at your own speed while you record a video or give a talk. Film yourself in the same app, let the text follow your voice, mirror it for a glass teleprompter, and see how long the script takes.",
+  "category": "creative-design",
+  "tags": [
+    "teleprompter",
+    "script",
+    "video",
+    "speech",
+    "presentation",
+    "camera",
+    "recording"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

@@ -1,5 +1,4 @@
 [
-  {"slug": "teleprompter", "name": "Teleprompter", "tagline": "Read your script while you record, at your own speed", "category": "creative-design"},
   {"slug": "photo-collage-maker", "name": "Photo Print and Collage Maker", "tagline": "Collages, contact sheets and photos ready to print", "category": "image-processing"},
   {"slug": "attendance-register", "name": "Attendance Register", "tagline": "Mark who came to class, church, club or work", "category": "productivity"},
   {"slug": "study-planner", "name": "Study and Exam Planner", "tagline": "Exam timetable, revision plan and deadlines", "category": "education"},

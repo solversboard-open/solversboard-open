@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter · SolversBoard Open</title>
+<meta name="description" content="Read your script while you record. Adjustable speed, mirror mode, camera recording and scrolling that follows your voice. Free, private, no account, works offline.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+ .check{display:flex;gap:10px;align-items:center;min-height:44px}
+ .check input{width:20px;height:20px;flex:none;margin:0}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .mini[aria-pressed=true]{background:var(--sb-purple);color:#fff}.mini:disabled{opacity:.45;cursor:default}
+ main input:not([type=checkbox],[type=file],[type=color],[type=range]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ main textarea{padding:10px;border:1px solid var(--sb-border);border-radius:10px;resize:vertical;color:var(--sb-text)}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 16px;align-items:end;margin-top:16px}.wide{grid-column:1/-1}.grid .check{align-self:end}
+ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;cursor:pointer}input[type=range]{width:100%;min-height:44px}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
+ .work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:start}.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.push{margin-left:auto}
+ #text{min-height:340px;height:46vh;line-height:1.6;font-size:1.05rem;margin-top:0}.sb-field+.tools{margin-top:14px}#pickers{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+ .speed{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center}.ends{display:flex;justify-content:space-between;color:var(--sb-muted);font-size:.84rem;margin-right:96px;margin-top:-6px}#fit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}#fit input{width:92px}
+ #open{width:100%;min-height:56px;font-size:1.1rem}#count{font-weight:600;margin:10px 0 0}
+ #small{position:relative;overflow:hidden;height:190px;border:1px solid var(--sb-border);border-radius:12px;margin-top:4px}details>summary{cursor:pointer;font-weight:700;font-size:1.1rem;min-height:32px}
+ .face{--ink:#111;--paper:#fff;--soft:#6b6480;--mark:#6d28d9;background:var(--paper);color:var(--ink)}.face[data-colors=black]{--ink:#fff;--paper:#000;--soft:#a9a4b8;--mark:#c4a8ff}.face[data-colors=yellow]{--ink:#ffe14a;--paper:#000;--soft:#b5a95e;--mark:#c4a8ff}.face[data-colors=cream]{--ink:#1c1708;--paper:#fbf3dc;--soft:#746a4c;--mark:#6d28d9}
+ .roll{position:absolute;left:0;right:0;top:0;will-change:transform}.roll p,.roll h3{margin:0;overflow-wrap:break-word;font-weight:500}.roll h3{font-size:.62em;font-weight:700;color:var(--mark);line-height:1.5}.roll .gap{height:.65em}.roll strong{font-weight:800;color:var(--mark)}.roll i{font-style:normal;color:var(--soft);font-size:.72em}
+ .pointer{position:absolute;left:0;width:0;height:0;border:solid transparent;border-width:.32em 0 .32em .5em;border-left-color:var(--mark);transform:translateY(-50%);z-index:2}
+ #stage{position:fixed;inset:0;z-index:20;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}#flip-x{position:absolute;inset:0;cursor:pointer}#stage:focus{outline:0}
+ #me{position:absolute;object-fit:cover;background:#222}#me.front{transform:scaleX(-1)}#me.corner{right:14px;bottom:calc(var(--bar,0px) + 14px);transition:bottom .25s;width:min(24vw,220px);max-height:34vh;border-radius:14px;border:2px solid #fff;z-index:3;object-fit:contain}#me.behind{inset:0;width:100%;height:100%;z-index:0}#stage.over{--ink:#fff!important;--soft:#e3dff0!important;--mark:#ffe14a!important;background:#000}#stage.over #flip-x{z-index:1;background:rgba(0,0,0,.42);text-shadow:0 1px 6px #000}#me.hidden{width:2px;height:2px;opacity:0;right:0;bottom:0}
+ #bar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;color:var(--sb-text);border-top:1px solid var(--sb-border);transition:transform .25s,opacity .25s;cursor:default}#stage.calm #bar{transform:translateY(100%);opacity:0;visibility:hidden}#bar .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:900px;margin:0 auto}#bar .row+.row{margin-top:8px}#toggle{min-width:120px;width:auto}#rec{width:auto;background:#be123c}#bar .hint{margin:0}#speed-now{min-width:142px;text-align:center;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums}
+ #meter{position:absolute;left:0;right:0;top:0;height:4px;z-index:4;background:transparent}#meter i{display:block;height:100%;width:0;background:var(--sb-purple)}#status{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:4;display:flex;gap:8px}#status span{padding:3px 10px;border-radius:99px;background:#fff;color:#1e1038;border:1px solid var(--sb-border);font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums}#recording{color:#be123c!important}
+ #big{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;background:var(--paper);color:var(--ink);font-weight:800;font-size:min(34vw,220px);line-height:1;font-variant-numeric:tabular-nums}#big small{font-size:1.4rem;font-weight:600;margin-bottom:18px}
+ #take{position:absolute;inset:0;z-index:6;overflow:auto;background:#fff;color:var(--sb-text);padding:20px;cursor:default}#take>div{max-width:760px;margin:0 auto}#take video{display:block;width:100%;max-height:62vh;background:#000;border-radius:12px;margin:12px 0}#stage #oops{position:absolute;left:12px;right:12px;top:52px;z-index:5;max-width:640px;margin:0 auto;background:#fff1f2;color:#9f1239;padding:12px 16px;border-radius:12px;font-weight:600}
+ #toast{z-index:30}body.reading{overflow:hidden}
+ @media(max-width:860px){.work{display:flex;flex-direction:column;align-items:stretch}.work>div{display:contents}.work .sb-card{margin-block:8px}#start-card{order:1}#look-card{order:2}#film-card{order:3}#data-card{order:4}#text{min-height:240px;height:38vh}}#stage.calm #me.corner{bottom:calc(14px + env(safe-area-inset-bottom))}@media(max-width:480px){#toggle,#rec{flex:1 1 40%;min-width:0}#speed-now{min-width:112px}#bar .icon{width:40px}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Teleprompter</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap" id="page">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <div class="work">
+    <section class="sb-card"><h2 data-t="script"></h2>
+      <div id="pickers"><label class="sb-field"><span data-t="scripts"></span><select id="which"></select></label><button type="button" class="mini" id="fresh" data-t="fresh" style="min-height:44px"></button><label class="mini pick" style="min-height:44px"><span data-t="openFile"></span><input type="file" id="file" accept=".docx,.txt,.md,.markdown,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
+      <label class="sb-field" style="margin:14px 0"><span data-t="title"></span><input type="text" id="title" maxlength="120" autocomplete="off"></label>
+      <label class="sb-field"><span data-t="text"></span><textarea id="text" dir="auto" spellcheck="true"></textarea></label>
+      <div class="tools"><button type="button" class="mini" data-put="section" data-t="section"></button><button type="button" class="mini" data-put="note" data-t="note"></button><button type="button" class="mini" data-put="strong" data-t="strong"></button><button type="button" class="mini push" id="copy" data-t="copy"></button><button type="button" class="mini" id="save-text" data-t="saveText"></button><button type="button" class="mini" id="remove" data-t="remove"></button></div></section>
+    <div>
+    <section class="sb-card" id="start-card"><h2 data-t="time"></h2>
+      <label class="sb-field" for="speed" data-t="speed"></label><div class="speed"><input type="range" id="speed" min="60" max="260" step="5"><input type="number" id="speed-box" min="40" max="400" data-label="speed" inputmode="numeric"></div><div class="ends" aria-hidden="true"><span data-t="slow"></span><span data-t="normal"></span><span data-t="quick"></span></div>
+      <p id="count" role="status"></p><form id="fit"><label for="fit-in" data-t="fit"></label><input type="text" id="fit-in" autocomplete="off" inputmode="text"><span data-t="minutes"></span><button class="mini" data-t="apply"></button></form>
+      <button type="button" class="sb-btn" id="open" data-t="start" style="margin-top:18px"></button><p class="hint" data-t="keys"></p></section>
+    <section class="sb-card" id="film-card"><h2 data-t="film"></h2>
+      <label class="check"><input type="checkbox" id="camera"><span data-t="camera"></span></label><p class="hint" style="margin:0 0 6px 30px" data-t="cameraHint"></p><div id="see-box" style="margin:6px 0 10px 30px" hidden><label class="sb-field"><span data-t="see"></span><select id="see"><option value="corner" data-t="corner"></option><option value="behind" data-t="behind"></option><option value="hidden" data-t="hidden"></option></select></label></div>
+      <label class="check"><input type="checkbox" id="follow"><span data-t="follow"></span></label><p class="hint" style="margin:0 0 0 30px" data-t="followHint"></p></section>
+    <section class="sb-card" id="look-card"><h2 data-t="look"></h2><div id="small" class="face" role="img" data-label="preview"><div class="roll"></div><div class="pointer"></div></div>
+      <div class="grid"><label class="sb-field"><span data-t="size"></span><input type="range" id="size" min="18" max="140" step="2"></label><label class="sb-field"><span data-t="width"></span><input type="range" id="width" min="40" max="100" step="5"></label><label class="sb-field"><span data-t="space"></span><input type="range" id="space" min="1.1" max="2" step="0.1"></label><label class="sb-field"><span data-t="line"></span><input type="range" id="line" min="10" max="75" step="5"></label></div><p class="hint" style="margin-top:0" data-t="lineHint"></p>
+      <div class="grid"><label class="sb-field"><span data-t="colors"></span><select id="colors"><option value="white" data-t="white"></option><option value="black" data-t="black"></option><option value="yellow" data-t="yellow"></option><option value="cream" data-t="cream"></option></select></label><label class="sb-field"><span data-t="font"></span><select id="font"><option value="sans" data-t="sans"></option><option value="serif" data-t="serif"></option><option value="mono" data-t="mono"></option></select></label><label class="sb-field"><span data-t="align"></span><select id="align"><option value="start" data-t="side"></option><option value="center" data-t="center"></option></select></label><label class="sb-field"><span data-t="mirror"></span><select id="mirror"><option value="" data-t="mirrorOff"></option><option value="x" data-t="mirrorX"></option><option value="y" data-t="mirrorY"></option><option value="xy" data-t="mirrorXY"></option></select></label><label class="sb-field"><span data-t="wait"></span><select id="wait"></select></label></div><p class="hint" data-t="mirrorHint"></p></section>
+    <section class="sb-card" id="data-card"><h2 data-t="data"></h2><p class="hint" style="margin-top:0" data-t="dataHint"></p><div class="tools"><button type="button" class="mini" id="save-all" data-t="saveBackup"></button><label class="mini pick"><span data-t="openBackup"></span><input type="file" id="open-all" accept=".json,application/json"></label></div></section>
+    </div>
+  </div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="stage" class="face" role="dialog" aria-modal="true" data-label="prompter" tabindex="-1" hidden>
+  <video id="me" playsinline muted autoplay aria-hidden="true" hidden></video>
+  <div id="flip-x"><div class="roll"></div><div class="pointer"></div></div>
+  <div id="meter"><i></i></div><div id="status"><span id="recording" hidden></span><span id="voice" data-t="waiting" hidden></span><span id="remain"></span></div>
+  <p id="oops" role="alert" hidden></p><div id="big" role="status" hidden><small data-t="getReady"></small><b></b></div>
+  <div id="bar"><div class="row"><button type="button" class="sb-btn" id="toggle"></button><button type="button" class="sb-btn" id="rec" hidden></button><button type="button" class="mini icon" id="restart" data-label="restart">⏮</button><button type="button" class="mini icon" id="back" data-label="back">↑</button><button type="button" class="mini icon" id="next" data-label="next">↓</button><button type="button" class="mini icon" id="turn" data-label="flip" hidden>⟲</button><button type="button" class="mini" id="mirror-now" data-t="mirror" style="min-height:44px"></button><button type="button" class="mini" id="close" data-t="close" style="min-height:44px"></button></div>
+    <div class="row"><button type="button" class="mini icon" id="slower" data-label="slower">−</button><span id="speed-now" role="status"></span><button type="button" class="mini icon" id="faster" data-label="faster">+</button><button type="button" class="mini icon" id="smaller" data-label="smaller" style="font-size:.85rem">A</button><button type="button" class="mini icon" id="larger" data-label="larger" style="font-size:1.35rem">A</button></div><div class="row"><p class="hint" data-t="tapHint"></p></div></div>
+  <div id="take" hidden><div><h2 id="take-title" tabindex="-1" data-t="take" style="outline:0"></h2><p class="hint" style="margin:0" id="take-info"></p><p class="bad" id="take-bad" data-t="cutShort" hidden></p><video id="film" controls playsinline></video><div class="tools"><button type="button" class="sb-btn" id="download" data-t="download"></button><button type="button" class="mini" id="again" data-t="again" style="min-height:44px"></button><button type="button" class="mini" id="done" data-t="close" style="min-height:44px"></button></div></div></div>
+</div>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo" hidden></button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
