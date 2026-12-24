@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toPage, fitField, wrap, fieldsOf, mayFill, outName, liftInk } from './logic.js';
+import { toPage, fitField, wrap, fieldsOf, mayFill, outName } from './logic.js';
+import { liftInk } from './ink.js';
 import { drawPage } from './overlay.js';
 import { stamp, hasSignature } from './stamp.js';
 import { openFonts, Paper } from './paper.js';

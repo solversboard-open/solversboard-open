@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Maker · SolversBoard Open</title>
+<meta name="description" content="Make one certificate, or hundreds from an Excel list of names, as PDF. Free, private, no account, no watermark.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.1rem}
+ .chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .hint{font-weight:400;color:var(--sb-muted);font-size:.85rem;margin:8px 0 0}
+ .check{display:flex;gap:10px;align-items:center;min-height:44px}
+ .check input{width:20px;height:20px;flex:none;margin:0}
+ .chip:focus-visible,.mini:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ .mini[aria-pressed=true]{background:var(--sb-purple);color:#fff}.mini:disabled{opacity:.45;cursor:default}
+ main input:not([type=checkbox],[type=file],[type=color],[type=range]),main select,main textarea{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:400}
+ main textarea{padding:10px;border:1px solid var(--sb-border);border-radius:10px;resize:vertical;color:var(--sb-text)}
+ [aria-invalid=true]{border-color:var(--sb-bad)!important}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 16px;align-items:end;margin-top:16px}.wide{grid-column:1/-1}.grid .check{align-self:end}
+ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;cursor:pointer}input[type=range]{width:100%;min-height:44px}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 16px;align-items:start}.sb-wrap{max-width:1180px}
+ .show{position:sticky;top:8px;z-index:2}.show.sb-card{padding:14px}
+ #stage{position:relative;width:100%;border:1px solid var(--sb-border);background:#fff;overflow:hidden}.tallpage #stage{max-width:420px;margin:0 auto}
+ #page{position:absolute;inset:0;width:100%;height:100%}
+ #handles button{position:absolute;margin:0;padding:0;border:1px dashed transparent;border-radius:4px;background:none;cursor:move}#handles button:hover{border-color:var(--sb-purple)}#handles button.on{border:2px solid var(--sb-purple);touch-action:none}#handles button:focus-visible{outline:3px solid var(--sb-purple);outline-offset:1px}
+ .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;min-height:40px}.tools strong::first-letter{text-transform:uppercase}.grow{flex:1;min-width:0;font-size:.9rem}
+ #notes{margin:8px 0 0;padding:8px 12px 8px 28px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:.88rem;font-weight:600}
+ .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts .sb-btn{flex:1 1 100%}.acts .mini{flex:1 1 auto}
+ fieldset{margin:12px 0 0;padding:12px;border:1px solid var(--sb-border);border-radius:12px;display:grid;gap:10px;min-width:0}legend{font-weight:700;padding:0 6px}fieldset .grid{margin-top:0}fieldset>.mini{justify-self:start}
+ #logos{display:grid;gap:8px}.swatch{width:40px;height:40px;border:2px solid #fff;outline:1px solid var(--sb-border);border-radius:99px;cursor:pointer}.swatch:focus-visible{outline:3px solid var(--sb-purple)}
+ #list{white-space:pre;overflow:auto;min-height:170px}summary{cursor:pointer;font-weight:600}
+ .sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
+ @media(max-width:860px){.two{display:block}.show{display:contents}#stage{position:sticky;top:0;z-index:2;margin-top:14px;box-shadow:0 0 0 8px #fff,0 14px 14px 0 #fff}.tallpage #stage{max-width:52vw}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Certificate Maker</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="full" role="alert" data-t="full" hidden></p>
+  <div class="two">
+  <section class="sb-card show" aria-label="" data-label="preview"><div id="stage"><canvas id="page"></canvas><div id="handles"></div></div>
+    <div class="tools" id="steps" hidden><button class="mini icon" type="button" id="before" data-label="before">‹</button><span id="where" role="status"></span><button class="mini icon" type="button" id="after" data-label="after">›</button></div>
+    <div class="tools" id="move-tools" role="group" hidden><strong id="chosen"></strong><button class="mini icon" type="button" id="smaller" data-label="smaller">−</button><button class="mini icon" type="button" id="bigger" data-label="bigger">+</button><button class="mini" type="button" id="reset" data-t="reset"></button></div>
+    <p class="hint"><span data-t="moveHint"></span> <button class="mini" type="button" id="reset-all" data-t="resetAll" hidden></button></p><ul id="notes" hidden></ul>
+    <div class="acts" id="single"><button class="sb-btn" type="button" id="pdf-one" data-t="pdfOne"></button><button class="mini" type="button" id="png-one" data-t="pngOne"></button><button class="mini" type="button" id="share-one" data-t="share" hidden></button></div>
+    <div class="acts" id="all" hidden><button class="sb-btn" type="button" id="pdf-all" data-t="pdfAll"></button><button class="mini" type="button" id="zip" data-t="zip"></button><button class="mini" type="button" id="pdf-this" data-t="pdfThis"></button><button class="mini" type="button" id="png-many" data-t="png"></button><button class="mini" type="button" id="share-many" data-t="share" hidden></button></div>
+    <div class="tools" id="progress" hidden><span id="progress-text" role="status"></span><button class="mini" type="button" id="stop" data-t="stop"></button></div></section>
+  <div>
+    <section class="sb-card"><h2 data-t="who"></h2><div class="chips" id="modes" role="group" data-label="who"></div><div id="one-box" style="margin-top:14px"><label class="sb-field "><span data-t="name"></span><input type="text" id="name" autocomplete="off" maxlength="300"></label></div>
+      <div id="many-box" style="margin-top:14px"><label class="mini pick" style="margin-bottom:10px"><span data-t="file"></span><input type="file" id="list-file" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain"></label><label class="sb-field"><span data-t="list"></span><textarea id="list" rows="7" spellcheck="false" autocomplete="off" aria-describedby="h-list"></textarea></label><p class="hint" id="h-list" data-t="listHint"></p>
+        <div id="list-info" hidden><p id="counts" role="status" style="font-weight:600;margin:10px 0 0"></p><label class="check"><input type="checkbox" id="head"><span data-t="head"></span></label><label class="check"><input type="checkbox" id="tidy"><span data-t="tidy"></span></label><label class="sb-field" id="name-col-box"><span data-t="nameCol"></span><select id="name-col"></select></label><div id="insert" hidden><p class="hint" data-t="insert"></p><div class="chips" id="columns" style="margin-top:6px"></div></div></div></div>
+      <div style="margin-top:14px"><label class="sb-field "><span data-t="serial"></span><input type="text" id="serial" autocomplete="off" maxlength="300"></label><p class="hint" data-t="serialHint"></p></div></section>
+    <section class="sb-card"><h2 data-t="words"></h2><label class="sb-field"><span data-t="kind"></span><select id="kind"></select></label><div class="grid"><label class="sb-field wide"><span data-t="org"></span><input type="text" id="org" autocomplete="off" maxlength="300"></label><label class="sb-field wide"><span data-t="title"></span><input type="text" id="title" autocomplete="off" maxlength="300"></label><label class="sb-field wide"><span data-t="lead"></span><input type="text" id="lead" autocomplete="off" maxlength="300"></label><label class="sb-field wide"><span data-t="body"></span><textarea id="body" rows="3" maxlength="2000"></textarea></label><label class="sb-field "><span data-t="date"></span><input type="text" id="date" autocomplete="off" maxlength="300"></label><label class="sb-field "><span data-t="dateLabel"></span><input type="text" id="date-label" autocomplete="off" maxlength="300"></label></div><p class="hint" data-t="braces"></p></section>
+    <section class="sb-card"><h2 data-t="look"></h2><div class="chips" id="designs" role="group" data-label="look"></div><div id="back-box" style="margin-top:12px" hidden><div class="sb-row"><label class="mini pick"><span data-t="chooseBack"></span><input type="file" id="back" accept="image/*"></label><button class="mini" type="button" id="no-back" data-t="takeOff" hidden></button></div><p class="hint" data-t="backHint"></p></div>
+      <div class="chips" id="swatches" role="group" data-label="colors" style="margin-top:14px"></div><div class="grid"><label class="sb-field"><span data-t="main"></span><input type="color" id="main"></label><label class="sb-field"><span data-t="accent"></span><input type="color" id="accent"></label><label class="sb-field"><span data-t="tint"></span><input type="color" id="tint"></label><label class="sb-field"><span data-t="nameFont"></span><select id="name-font"><option value="script" data-t="script"></option><option value="serif" data-t="serif"></option><option value="bold" data-t="bold"></option></select></label><label class="sb-field"><span data-t="paper"></span><select id="paper"><option value="a4" data-t="a4"></option><option value="letter" data-t="letter"></option></select></label><label class="sb-field"><span class="sb-sr" data-t="paper"></span><select id="turn"><option value="wide" data-t="wide"></option><option value="tall" data-t="tall"></option></select></label></div>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="show-seal"><span data-t="showSeal"></span></label><div id="seal-box"><label class="sb-field "><span data-t="seal"></span><input type="text" id="seal" autocomplete="off" maxlength="300"></label><p class="hint" data-t="sealHint"></p></div></section>
+    <section class="sb-card"><h2 data-t="extras"></h2><div id="logos"></div><div id="signs"></div><p class="hint" data-t="signHint"></p><p><button class="mini" type="button" id="add-sign" data-t="addSign"></button></p><label class="sb-field "><span data-t="qr"></span><input type="text" id="qr" autocomplete="off" maxlength="300"></label><p class="hint" data-t="qrHint"></p></section>
+    <section class="sb-card"><h2 data-t="mine"></h2><select id="saved" data-label="mine"></select><div class="sb-row" style="margin-top:10px"><button class="mini" type="button" id="fresh" data-t="fresh"></button><button class="mini" type="button" id="copy" data-t="copy"></button><button class="mini" type="button" id="delete" data-t="remove"></button></div><p class="hint" data-t="saved"></p><div class="sb-row" style="margin-top:10px"><button class="mini" type="button" id="backup" data-t="backup"></button><label class="mini pick"><span data-t="restore"></span><input type="file" id="restore" accept=".json,application/json"></label></div></section>
+  </div></div>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/noto-sans.js"></script>
+<script src="vendor/certificate-fonts.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { APPS_DIR, listApps } from '../scripts/lib.mjs';
 import { bundleClassic, localizeIcons } from '../scripts/bundle-classic.mjs';
 
 const f = (name, s) => ({ name, data: Buffer.from(s) });
@@ -23,6 +26,14 @@ test('bundles a module graph into one classic script that runs', () => {
 
 test('rejects unsupported syntax', () => {
   assert.throws(() => bundleClassic([f('index.html', '<script type="module" src="app.js"></script>'), f('app.js', 'export default 1;')]), /unsupported/);
+});
+
+test('rejects names that would silently go missing', () => {
+  assert.throws(() => bundleClassic([f('index.html', '<script type="module" src="app.js"></script>'), f('a.js', 'export const A = 1, B = 2;'), f('app.js', "import { A, B } from './a.js';")]), /"B" is not exported/);
+});
+
+test('every app in the repository can be bundled', () => {
+  for (const slug of listApps()) { const dir = join(APPS_DIR, slug); assert.ok(bundleClassic(readdirSync(dir).filter(n => /\.(js|html)$/.test(n)).map(n => ({ name: n, data: readFileSync(join(dir, n)) }))).length, slug); }
 });
 
 test('leaves apps without module scripts alone', () => {

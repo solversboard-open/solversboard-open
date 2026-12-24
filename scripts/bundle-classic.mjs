@@ -17,6 +17,9 @@ function transformModule(src, name) {
   return { out, exportsList };
 }
 
+/** Names a module asks for: [[file, name]]. */
+const wants = src => [...src.matchAll(IMPORT_RE)].flatMap(m => m[1].split(',').map(s => s.trim().split(/\s+as\s+/)[0]).filter(Boolean).map(n => [m[2].replace(/^\.\//, ''), n]));
+
 function deps(src) { return [...src.matchAll(IMPORT_RE)].map(m => m[2].replace(/^\.\//, '')); }
 
 /** files: [{name, data: Buffer}] -> same list with a classic-script build of the app. */
@@ -28,8 +31,10 @@ export function bundleClassic(files) {
   const entry = m[1], order = [], seen = new Set();
   const visit = n => { if (seen.has(n)) return; seen.add(n); const s = text(n); if (s == null) throw new Error(`missing module ${n}`); deps(s).forEach(visit); order.push(n); };
   visit(entry);
-  const body = order.map(n => {
-    const { out, exportsList } = transformModule(text(n), n);
+  const has = new Map(), body = order.map(n => {
+    const { out, exportsList } = transformModule(text(n), n); has.set(n, exportsList.map(s => s.split(/\s+as\s+/).at(-1)));
+    // `export const A = 1, B = 2` only exports A here, so say so instead of shipping a broken app.
+    for (const [file, name] of wants(text(n))) if (!has.get(file)?.includes(name)) throw new Error(`${n}: "${name}" is not exported on its own line in ${file} (write one export per name)`);
     return `__m[${JSON.stringify(n)}] = (function () {\n${out}\nreturn { ${exportsList.join(', ')} };\n})();`;
   }).join('\n');
   const bundle = `(function () {\n'use strict';\nconst __m = {};\n${body}\n})();\n`;

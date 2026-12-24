@@ -1,5 +1,5 @@
 // The signature window: draw, type or lift from a photo. Gives back a canvas with only the ink on it.
-import { liftInk } from './logic.js';
+import { liftInk } from './ink.js';
 import { t } from './words.js';
 
 const $ = id => document.getElementById(id), KEY = 'sb-open-pdf-form-filler-signature', INKS = { black: [17, 17, 17], blue: [20, 50, 160] };

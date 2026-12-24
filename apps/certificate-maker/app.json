@@ -1,0 +1,25 @@
+{
+  "slug": "certificate-maker",
+  "name": "Certificate Maker",
+  "tagline": "Make one certificate, or hundreds from a list of names",
+  "description": "Make certificates of completion, achievement, attendance and more. Pick a design, add logos, signatures, a seal and a QR code, then type one name or open an Excel or CSV list and get hundreds at once, as one PDF or one file for each person.",
+  "category": "creative-design",
+  "tags": [
+    "certificate",
+    "award",
+    "school",
+    "training",
+    "names",
+    "excel",
+    "pdf",
+    "print"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

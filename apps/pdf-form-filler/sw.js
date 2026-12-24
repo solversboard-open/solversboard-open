@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-pdf-form-filler-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'overlay.js', 'stamp.js', 'sign.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'vendor/noto-sans.js', 'vendor/pdf-lib.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-pdf-form-filler-v0.1.1';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'overlay.js', 'stamp.js', 'sign.js', 'ink.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'vendor/noto-sans.js', 'vendor/pdf-lib.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

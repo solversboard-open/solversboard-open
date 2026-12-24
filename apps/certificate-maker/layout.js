@@ -1,0 +1,33 @@
+// Puts the words, pictures, signatures and seal of one certificate on a page of a Paper.
+import { fill } from './logic.js';
+import { drawDecor, drawSeal } from './decor.js';
+import { makeQr } from './qr.js';
+
+const INK = '#22222e';
+export const pageSize = doc => { const s = doc.paper === 'letter' ? [792, 612] : [841.89, 595.28]; return doc.tall ? s.reverse() : s; };
+/** pictures: data address -> canvas. Adds a page and returns its parts: [{ id, x, y, w, h }], in points, so they can be picked and moved. */
+export function layCertificate(paper, doc, person, pictures) {
+  const [W, H] = pageSize(doc), T = k => fill(doc.texts[k] ?? '', person, doc).trim(), pic = s => (s ? pictures.get(s) ?? null : null), parts = [], face = doc.nameFont, title = ['modern', 'simple'].includes(doc.design) && doc.nameFont === 'bold' ? 'bold' : 'serif'; paper.page([W, H]); const area = drawDecor(paper, doc, W, H, pic(doc.back)), mid = area.x + area.w / 2;
+  // Each part draws itself at x, y and k times its size.
+  const put = (id, x, y, w, h, draw) => { const m = doc.moves[id] ?? { x: 0, y: 0, s: 1 }, nw = w * m.s, nh = h * m.s, nx = x + (w - nw) / 2 + m.x, ny = y + (h - nh) / 2 + m.y; draw(nx, ny, m.s); parts.push({ id, x: nx, y: ny, w: nw, h: nh }); };
+  const words = (id, text, size, { bold = false, color = INK, room = area.w, line = 1.4, one = false } = {}) => { if (!text) return null; let at = size, lines; if (one) { const w = paper.width(text, at, bold); if (w > room) at *= room / w; lines = [text]; if (at < size * 0.5) { at = size * 0.5; lines = paper.wrap(text, room, at, bold); } } else lines = paper.wrap(text, room, at, bold); const w = Math.max(...lines.map(l => paper.width(l, at, bold)), 1), h = lines.length * at * line; return { id, w, h, draw: (x, y, k) => lines.forEach((l, i) => paper.text(l, x + w * k / 2, y + (i * line + line / 2 + 0.36) * at * k, { size: at * k, bold, color, align: 'center' })) }; };
+
+  /* ---------- the bottom row: date, signatures, seal, code ---------- */
+  const slots = [], date = T('date'); if (date) slots.push({ id: 'date', top: date, name: T('dateLabel') }); doc.signs.forEach((s, i) => { const name = fill(s.name, person, doc).trim(), role = fill(s.role, person, doc).trim(); slots.push({ id: 'sign' + i, picture: pic(s.picture), name, role }); }); if (doc.showSeal) slots.splice(Math.ceil(slots.length / 2), 0, { id: 'seal' });
+  const code = doc.qr.trim() ? makeQr(fill(doc.qr, person, doc).trim(), 'M') : null; if (code) slots.push({ id: 'qr' }); const number = person.number ? words('number', person.number, 8.5, { color: '#5b5b6b', one: true }) : null, foot = area.y + area.h - (number ? 14 : 0), rowH = slots.length ? 84 : 0, top = foot - rowH; if (number) put('number', mid - number.w / 2, area.y + area.h - number.h + 2, number.w, number.h, number.draw);
+  const cell = area.w / Math.max(1, slots.length), span = Math.min(cell, 230), from = mid - span * (slots.length - 1) / 2; slots.forEach((s, i) => {
+    const cx = from + span * i; if (s.id === 'seal') { const size = Math.min(72, cell * 0.8); put('seal', cx - size / 2, foot - size * 1.25, size, size * 1.25, (x, y, k) => drawSeal(paper, x, y, size * k, doc.texts.seal, doc)); return; }
+    if (s.id === 'qr') { const size = Math.min(70, cell * 0.8); put('qr', cx - size / 2, foot - size, size, size, (x, y, k) => { const u = size * k / (code.size + 4), d = []; paper.box(x, y, size * k, size * k, '#ffffff'); for (let q = 0; q < code.size; q++) for (let p = 0; p < code.size; p++) if (code.dark(p, q)) { let n = 1; while (code.dark(p + n, q)) n++; const a = (x + (p + 2) * u).toFixed(3), b = (y + (q + 2) * u).toFixed(3), c = (x + (p + 2 + n) * u).toFixed(3), e = (y + (q + 3) * u).toFixed(3); d.push(`M${a} ${b}L${c} ${b}L${c} ${e}L${a} ${e}Z`); p += n; } paper.path(d.join(''), '#111111'); }); return; }
+    const w = Math.min(160, cell - 14), h = 78; put(s.id, cx - w / 2, foot - h, w, h, (x, y, k) => { const c = x + w * k / 2, base = y + 48 * k, small = (text, size, bold, dy) => { if (!text) return; const n = paper.width(text, size, bold), at = Math.min(size, size * w / n); paper.text(text, c, base + dy * k, { size: at * k, bold, color: INK, align: 'center' }); }; if (s.picture) { const q = Math.min(w * 0.9 / s.picture.width, 46 / s.picture.height) * k; paper.picture(s.picture, c - s.picture.width * q / 2, base - s.picture.height * q + 3 * k, s.picture.width * q, s.picture.height * q); } small(s.top, 12, false, -6); paper.box(x, base, w * k, 0.8 * k, INK); small(s.name, 10.5, true, 13); small(s.role, 9.5, false, s.name ? 25 : 13); });
+  });
+
+  /* ---------- the middle: logo, words and name ---------- */
+  const build = k => {
+    const out = [], logos = doc.logos.map(pic), add = (e, gap) => { if (e) out.push({ ...e, gap: gap * k }); }, fit = (c, h, most) => { const q = Math.min(h / c.height, most / c.width); return [c.width * q, c.height * q]; };
+    if (logos.some(Boolean)) { const h = 62 * k, sizes = logos.map(c => c && fit(c, h, area.w * 0.3)); out.push({ id: 'logos', w: area.w, h, gap: 0, place: y => logos.forEach((c, i) => { if (!c) return; const [w, g] = sizes[i], x = logos.every(Boolean) ? (i ? area.x + area.w - w : area.x) : mid - w / 2; put('logo' + i, x, y + (h - g) / 2, w, g, (a, b, m) => paper.picture(c, a, b, w * m, g * m)); }) }); }
+    const both = logos.every(Boolean); add(words('org', T('org'), 15 * k, { bold: true, color: doc.main, room: both ? area.w * 0.9 : area.w, line: 1.25 }), 10); add(words('title', T('title'), (doc.tall ? 34 : 39) * k, { bold: title, color: doc.main, room: area.w, line: 1.15 }), 12); add(words('lead', T('lead'), 13.5 * k, { room: area.w * 0.85 }), 12);
+    add(words('name', person.name || ' ', (face === 'script' ? 48 : 36) * k, { bold: face, color: face === 'script' ? doc.main : INK, room: area.w * 0.88, line: 1.2, one: true }), 6); const rule = area.w * 0.6; if (doc.design !== 'own') out.push({ id: '', w: rule, h: 1, gap: 2 * k, place: y => paper.box(mid - rule / 2, y, rule, 1, doc.accent) }); add(words('body', T('body'), 13.5 * k, { room: area.w * 0.8, line: 1.5 }), 12); return out;
+  };
+  const roomy = top - 10 - area.y, tall = list => list.reduce((n, e) => n + e.h + e.gap, 0); let k = 1.25, list = build(k); while (tall(list) > roomy && k > 0.35) { k -= 0.05; list = build(k); } const gaps = list.length + 1, extra = Math.max(0, Math.min((roomy - tall(list)) / gaps, 14)); let y = area.y + Math.max(0, (roomy - tall(list) - extra * (list.length - 1)) / 2);
+  list.forEach((e, i) => { y += e.gap + (i ? extra : 0); if (e.place) e.place(y); else put(e.id, mid - e.w / 2, y, e.w, e.h, e.draw); y += e.h; }); return { parts, tight: tall(list) > roomy + 1 };
+}
