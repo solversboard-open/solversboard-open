@@ -1,5 +1,4 @@
 [
-  {"slug": "sales-register", "name": "Sales Register", "tagline": "Daily sales and summaries for a small shop", "category": "business"},
   {"slug": "practice-sheets", "name": "Practice Sheet and Graph Paper Maker", "tagline": "Handwriting sheets, graph paper and maths worksheets", "category": "education"},
   {"slug": "loan-calculator", "name": "Loan, Rent and Salary Calculator", "tagline": "Repayments, affordable rent and pay, worked out", "category": "personal-finance"},
   {"slug": "label-maker", "name": "Label and Envelope Maker", "tagline": "Product labels and addressed envelopes, one or many", "category": "business"},

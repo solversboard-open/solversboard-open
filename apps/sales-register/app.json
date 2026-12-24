@@ -1,0 +1,27 @@
+{
+  "slug": "sales-register",
+  "name": "Sales Register",
+  "tagline": "Daily sales and summaries for a small shop",
+  "description": "Write down every sale in a few taps: products or any amount, cash with change, transfers, cards and customers who pay later. Count the cash drawer, follow stock and debts, print or send receipts, and see what you earned each day, month or year.",
+  "category": "business",
+  "tags": [
+    "sales",
+    "shop",
+    "till",
+    "cash-book",
+    "receipts",
+    "stock",
+    "debts",
+    "profit",
+    "daily-sales",
+    "point-of-sale"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
