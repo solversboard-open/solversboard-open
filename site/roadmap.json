@@ -1,5 +1,4 @@
 [
-  {"slug": "attendance-register", "name": "Attendance Register", "tagline": "Mark who came to class, church, club or work", "category": "productivity"},
   {"slug": "study-planner", "name": "Study and Exam Planner", "tagline": "Exam timetable, revision plan and deadlines", "category": "education"},
   {"slug": "text-tools", "name": "Text Tools", "tagline": "Change case, clean up, remove duplicates and count words", "category": "productivity"},
   {"slug": "budget-tracker", "name": "Budget and Expense Tracker", "tagline": "See where your money goes and reach savings goals", "category": "personal-finance"},

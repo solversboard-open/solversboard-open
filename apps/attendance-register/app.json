@@ -1,0 +1,25 @@
+{
+  "slug": "attendance-register",
+  "name": "Attendance Register",
+  "tagline": "Mark who came to class, church, club or work",
+  "description": "Take attendance with one tap per person or by scanning ID cards. See percentages, who is under the minimum and who keeps missing. Save the register as Excel, CSV or PDF, or print an empty sheet.",
+  "category": "productivity",
+  "tags": [
+    "attendance",
+    "register",
+    "class",
+    "school",
+    "church",
+    "staff",
+    "qr-scan",
+    "excel"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
