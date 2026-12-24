@@ -1,0 +1,25 @@
+{
+  "slug": "document-scanner",
+  "name": "Document Scanner",
+  "tagline": "Turn a phone photo of a page into a straight, clean PDF",
+  "description": "Scan paper with your phone or laptop camera, or from photos you already have. The page is found, straightened and cleaned: shadows go, paper turns white, writing gets dark. Put many pages in one PDF and keep it under a size limit for upload forms.",
+  "category": "pdf-documents",
+  "tags": [
+    "scan",
+    "scanner",
+    "pdf",
+    "camera",
+    "photo",
+    "receipt",
+    "paper",
+    "document"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
