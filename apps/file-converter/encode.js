@@ -12,13 +12,13 @@ export async function pickCodec(wanted, channels) {
 }
 
 async function pack(ch, codec, progress = () => {}, bitrate) {
-  const channels = ch.length, total = ch[0].length, packets = []; let config = null, failed = null;
+  const live = !Array.isArray(ch), channels = live ? ch.channels : ch.length, total = live ? ch.total : ch[0].length, packets = []; let config = null, failed = null;
   const enc = new AudioEncoder({ error: e => { failed = e; }, output: (chunk, meta) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); packets.push(b); const d = meta?.decoderConfig?.description; if (d && !config) config = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0)); } });
   enc.configure(settings(codec, channels, bitrate));
   const step = FRAME[codec] * 40, end = total + 5 * FRAME[codec];                      // silence at the end pushes out the last bit of sound
   for (let at = 0; at < end && !failed; at += step) {
     const n = Math.min(step, end - at), data = new Float32Array(n * channels);
-    if (at < total) ch.forEach((c, k) => data.set(c.subarray(at, Math.min(total, at + n)), k * n));
+    if (at < total) (live ? await ch.read(at, Math.min(n, total - at)) : ch.map(c => c.subarray(at, Math.min(total, at + n)))).forEach((c, k) => data.set(c, k * n));
     const a = new AudioData({ format: 'f32-planar', sampleRate: RATE, numberOfFrames: n, numberOfChannels: channels, timestamp: Math.round(at / RATE * 1e6), data }); enc.encode(a); a.close();
     while (enc.encodeQueueSize > 8 && !failed) await new Promise(r => setTimeout(r, 2));
     progress(at / end);
@@ -37,9 +37,9 @@ async function measureDelay(channels) {
   return best > 5 ? where : 1024;
 }
 
-/** bitrate: bits per second, or nothing for good quality. */
+/** ch: sound as one or two lists of samples, or { channels, total, read(at, n) } for sound made while it is needed. bitrate: bits per second, or nothing for good quality. */
 export async function encode(ch, codec, progress, bitrate) {
   const s = await pack(ch, codec, progress, bitrate);
-  s.skip = codec === 'aac' ? await measureDelay(ch.length).catch(() => 1024) : s.config?.length >= 12 ? s.config[10] | s.config[11] << 8 : 312;
+  s.skip = codec === 'aac' ? await measureDelay(s.channels).catch(() => 1024) : s.config?.length >= 12 ? s.config[10] | s.config[11] << 8 : 312;
   return s;
 }

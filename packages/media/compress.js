@@ -27,16 +27,16 @@ export async function examine(m, fileSize) {
 export const soundRate = (src, opts) => (!src.sound || opts.mute ? 0 : Math.min(128000, Math.max(24000, src.sound.rate)));
 
 /** Waits for the decoder or encoder without timers, because browsers slow timers down in hidden tabs. */
-function bell() { let ring = null; return { ring() { ring?.(); ring = null; }, wait: () => new Promise(r => { ring = r; }) }; }
+export function bell() { let ring = null; return { ring() { ring?.(); ring = null; }, wait: () => new Promise(r => { ring = r; }) }; }
 
-async function chooseEncoder(p, format) {
+export async function chooseEncoder(p, format) {
   const base = { width: p.w, height: p.h, bitrate: p.rate, framerate: Math.max(1, Math.round(p.fps)), bitrateMode: 'variable', latencyMode: 'quality' };
   const names = format === 'webm' ? ['vp09.00.51.08', 'vp8'] : h264Names(p.w, p.h, p.fps);
   const out = []; for (const hardwareAcceleration of ['no-preference', 'prefer-software']) for (const codec of names) { const c = { ...base, codec, hardwareAcceleration, ...(codec.startsWith('avc1') && { avc: { format: 'avc' } }) }; try { if ((await VideoEncoder.isConfigSupported(c)).supported) out.push(c); } catch { /* try the next */ } }
   return out;
 }
 
-const VIDEO_COLOR = { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: false };
+export const VIDEO_COLOR = { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: false };
 /** One run through the whole film. Returns { packets, times, keys, setup, color }. */
 async function recode(m, src, p, config, turns, { progress, stopped }) {
   const out = { packets: [], times: [], keys: [], setup: null, color: null, last: 0 }, note = bell(), keep = makePicker(p.fps < src.fps * 0.98 ? p.fps : 0, src.fps), shown = new Map(); let failed = null, lastKey = -Infinity, canvas = null, pen = null;
@@ -102,7 +102,7 @@ async function prepareSound(m, src, opts, rate, stopped) {
 
 /* ---------- writing ---------- */
 const PRIMARIES = { bt709: 1, bt470bg: 5, smpte170m: 6, bt2020: 9, smpte432: 12 }, TRANSFER = { bt709: 1, smpte170m: 6, 'iec61966-2-1': 13, linear: 8, pq: 16, hlg: 18 }, MATRIX = { rgb: 0, bt709: 1, bt470bg: 5, smpte170m: 6, 'bt2020-ncl': 9 };
-function pictureEntry(p, setup, color) {
+export function pictureEntry(p, setup, color) {
   const parts = [int(0, 6), int(1, 2), int(0, 16), int(p.w, 2), int(p.h, 2), int(0x480000, 4), int(0x480000, 4), int(0, 4), int(1, 2), int(0, 32), int(24, 2), int(0xffff, 2), box('avcC', setup)];
   if (color?.primaries) parts.push(box('colr', text('nclx'), int(PRIMARIES[color.primaries] ?? 2, 2), int(TRANSFER[color.transfer] ?? 2, 2), int(MATRIX[color.matrix] ?? 2, 2), int(color.fullRange ? 128 : 0, 1)));
   return join([int(0, 4), int(1, 4), box('avc1', ...parts)]);

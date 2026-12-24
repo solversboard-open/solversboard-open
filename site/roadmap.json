@@ -1,2 +1,11 @@
 [
+  {"slug": "teleprompter", "name": "Teleprompter", "tagline": "Read your script while you record, at your own speed", "category": "creative-design"},
+  {"slug": "photo-collage-maker", "name": "Photo Print and Collage Maker", "tagline": "Collages, contact sheets and photos ready to print", "category": "image-processing"},
+  {"slug": "attendance-register", "name": "Attendance Register", "tagline": "Mark who came to class, church, club or work", "category": "productivity"},
+  {"slug": "study-planner", "name": "Study and Exam Planner", "tagline": "Exam timetable, revision plan and deadlines", "category": "education"},
+  {"slug": "text-tools", "name": "Text Tools", "tagline": "Change case, clean up, remove duplicates and count words", "category": "productivity"},
+  {"slug": "budget-tracker", "name": "Budget and Expense Tracker", "tagline": "See where your money goes and reach savings goals", "category": "personal-finance"},
+  {"slug": "timesheet-planner", "name": "Timesheet and Shift Planner", "tagline": "Hours worked and rotas for staff or volunteers", "category": "business"},
+  {"slug": "event-ticket-maker", "name": "Event Ticket Maker", "tagline": "Numbered tickets with QR codes and a check-in list", "category": "business"},
+  {"slug": "flashcards", "name": "Flashcards and Exam Practice", "tagline": "Learn faster by repeating the cards you forget", "category": "education"}
 ]

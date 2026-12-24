@@ -1,0 +1,25 @@
+{
+  "slug": "video-trimmer",
+  "name": "Video Trimmer and Joiner",
+  "tagline": "Cut, join and crop videos without uploading them",
+  "description": "Trim the start and end, cut out the middle, join several videos, crop to tall, square or wide, and turn sideways videos. No watermark, no upload. Simple cuts can copy the pictures, so no quality is lost.",
+  "category": "video-processing",
+  "tags": [
+    "video",
+    "trim",
+    "cut",
+    "join",
+    "merge",
+    "crop",
+    "rotate",
+    "mp4"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
