@@ -1,0 +1,27 @@
+{
+  "slug": "timesheet-planner",
+  "name": "Timesheet and Shift Planner",
+  "tagline": "Hours worked and rotas for staff or volunteers",
+  "description": "Plan who works when, for staff or volunteers. Say how many people each shift needs and let the app share the shifts fairly, around days off and rest times. Clock in and out, count overtime and pay, and print rotas and timesheets to sign.",
+  "category": "business",
+  "tags": [
+    "timesheet",
+    "rota",
+    "shifts",
+    "schedule",
+    "roster",
+    "staff",
+    "volunteers",
+    "overtime",
+    "clock-in",
+    "hours"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
