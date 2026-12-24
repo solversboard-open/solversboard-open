@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeVideo, shape, showTimes, plan, fit, h264Names, makePicker, timing, toVideoColor, formatBytes, formatTime, outputName } from './logic.js';
+import { describeVideo, shape, showTimes, plan, fit, h264Names, makePicker, timing, toVideoColor } from './plan.js';
+import { formatBytes, formatTime, outputName } from './logic.js';
 import { box } from './mp4.js';
 import { el } from './webm.js';
 import { join, int, text } from './bytes.js';

@@ -89,8 +89,8 @@ export function build() {
   const hero = `<section class="hero home"><div class="in"><div class="pitch"><h1>Free apps for everyday problems, built in the open</h1>
 <p>They run on your own device, so your files never leave it. No sign-up, no ads, no tracking.</p>
 <div class="bar"><input id="q" type="search" placeholder="Search apps, e.g. pdf, resize, noise…" aria-label="Search apps"><select id="cat" aria-label="Category"></select></div></div>
-<div class="wall"><ul aria-label="Apps built and planned">${blocks}</ul>
-<p><b>${built} built</b>, ${planned} planned, room for 1,000+</p></div></div></section>`;
+<div class="wall"><ul aria-label="Apps built${planned ? ' and planned' : ''}">${blocks}</ul>
+<p><b>${built} built</b>,${planned ? ` ${planned} planned,` : ''} room for 1,000+</p></div></div></section>`;
   const home = `<p class="sb-sr" id="count" aria-live="polite"></p><div id="results"></div>
 <noscript><p>Please enable JavaScript to search. Apps are on <a href="${REPO}/tree/main/apps">GitHub</a>.</p></noscript><script src="site.js"></script>`;
   writeFileSync(join(DIST, 'index.html'), shell({ title: 'SolversBoard Open · Free, private, open-source apps', desc: 'Search practical open-source apps that run in your browser or on your desktop. No sign-up, no ads, no tracking.', root: '', body: home, hero }));

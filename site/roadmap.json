@@ -1,6 +1,5 @@
 [
   {"slug":"pdf-toolkit","name":"PDF Toolkit","tagline":"Merge, split, compress and watermark PDFs on your device","category":"pdf-documents"},
   {"slug":"passport-photo-generator","name":"Passport Photo Generator","tagline":"Make correctly sized passport and ID photos at home","category":"image-processing"},
-  {"slug":"file-converter","name":"Universal File Converter","tagline":"Convert images, documents, audio and video between formats","category":"file-management"},
   {"slug":"bulk-image-resizer","name":"Bulk Image Resizer and Compressor","tagline":"Resize and compress hundreds of images in one go","category":"image-processing"}
 ]

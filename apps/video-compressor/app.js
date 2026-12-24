@@ -1,6 +1,7 @@
 import { inspect } from './media.js';
 import { compress, examine, soundRate, canCompress, Friendly, Stopped } from './compress.js';
-import { formatBytes, formatTime, outputName, plan } from './logic.js';
+import { formatBytes, formatTime, outputName } from './logic.js';
+import { plan } from './plan.js';
 
 const $ = id => document.getElementById(id);
 let st = null, job = 0, quality = 'balanced', running = false;         // st: { file, media, src, result }

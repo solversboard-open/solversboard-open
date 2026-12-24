@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal File Converter · SolversBoard Open</title>
+<meta name="description" content="Convert pictures, videos, sound and documents on your device">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ #list{list-style:none;margin:0 0 18px;padding:0}
+ #list li{display:grid;grid-template-columns:minmax(0,1fr) 190px 124px 40px;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sb-border)}
+ .name{min-width:0;display:grid;gap:2px}.name strong{overflow-wrap:anywhere}.info{font-size:.9rem}.info.bad{color:#b42318}
+ .to{display:flex;gap:8px;align-items:center;min-width:0}.to select{flex:1;min-width:0;width:100%}
+ #list select,.opts select,.opts input{min-height:42px;border:1px solid var(--sb-border);border-radius:10px;background:#fff;color:var(--sb-text);font:inherit;padding:0 10px}
+ #list .sb-btn{padding-inline:12px;grid-column:3}
+ .x{grid-column:4;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--sb-muted);font:inherit;cursor:pointer}.x:hover{background:var(--sb-purple-soft)}.x:disabled{opacity:.3}
+ #list .sb-progress{grid-column:1/-1}
+ .opts{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:18px}.opts .sb-field{min-width:0}.opts input{width:110px}
+ details li{margin:6px 0}
+ :is(.x,select,input,summary):focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ @media (max-width:640px){#list li{grid-template-columns:minmax(0,1fr) 40px}.name{grid-row:1}.x{grid-column:2;grid-row:1}.to{grid-column:1/-1}#list .sb-btn{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Universal File Converter</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <p id="msg" class="sb-banner" role="status" hidden></p>
+
+  <section class="sb-card">
+    <h2 style="margin-top:0">Add files</h2>
+    <label class="sb-drop" id="drop">
+      <input type="file" id="file" multiple>
+      <strong>Drop files here</strong>, or tap to choose<br>
+      <span class="sb-muted">Pictures, videos, sound, PDF, Word, Excel and more. Nothing is uploaded.</span>
+    </label>
+  </section>
+
+  <section class="sb-card" id="work" hidden>
+    <h2 style="margin-top:0">Convert to</h2>
+    <ul id="list"></ul>
+    <div class="opts">
+      <label class="sb-field">Quality <select id="quality"><option value="high">High</option><option value="balanced">Medium, smaller files</option><option value="small">Low, smallest files</option></select></label>
+      <div class="opts" id="gif" style="margin:0" hidden>
+        <label class="sb-field">GIF starts at (seconds) <input type="number" id="gifStart" min="0" step="any" value="0" inputmode="decimal"></label>
+        <label class="sb-field">GIF length (up to 30) <input type="number" id="gifLength" min="0.2" max="30" step="any" value="6" inputmode="decimal"></label>
+        <label class="sb-field">GIF width <select id="gifWidth"><option value="320">320 pixels</option><option value="480" selected>480 pixels</option><option value="640">640 pixels</option></select></label>
+      </div>
+    </div>
+    <div class="sb-row"><button class="sb-btn" id="go">Convert</button><button class="sb-btn sb-secondary" id="stop" hidden>Stop</button><button class="sb-btn" id="all" hidden>Download all (.zip)</button><button class="sb-btn sb-secondary" id="clear">Clear list</button></div>
+  </section>
+
+  <section class="sb-card">
+    <details><summary><strong>What can it convert?</strong></summary>
+      <ul>
+        <li><strong>Pictures</strong> (JPG, PNG, WebP, GIF, SVG, AVIF, BMP, ICO) to JPG, PNG, WebP, PDF, GIF, ICO or BMP</li>
+        <li><strong>Videos</strong> (MP4, MOV, WebM, MKV) to MP4, WebM or GIF, or just the sound as MP3, M4A or WAV</li>
+        <li><strong>Sound</strong> (MP3, WAV, M4A, OGG, FLAC and others) to MP3, M4A or WAV</li>
+        <li><strong>PDF</strong> to JPG or PNG pictures, or plain text</li>
+        <li><strong>Word</strong> (DOCX) to web page, Markdown or plain text, and those back to Word</li>
+        <li><strong>Tables</strong>: Excel (XLSX), CSV and JSON, in every direction</li>
+      </ul>
+    </details>
+  </section>
+
+  <p class="sb-muted">Your files never leave this device. Check the results before you delete the originals.</p>
+</main>
+<script src="vendor/lame.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

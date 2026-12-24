@@ -1,0 +1,27 @@
+{
+  "slug": "file-converter",
+  "name": "Universal File Converter",
+  "tagline": "Convert pictures, videos, sound and documents on your device",
+  "description": "Convert pictures, videos, sound, PDF, Word, Excel, web pages and Markdown to the format you need, many files at once. Turn a video into MP3 or GIF, a PDF into pictures, or a spreadsheet into CSV. Everything runs on your own device, so private files are never uploaded.",
+  "category": "file-management",
+  "tags": [
+    "convert",
+    "mp3",
+    "mp4",
+    "gif",
+    "pdf",
+    "docx",
+    "xlsx",
+    "csv",
+    "jpg",
+    "png"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

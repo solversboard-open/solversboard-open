@@ -1,11 +1,10 @@
 // The work itself: read a picture, make it smaller, write it again, using the video hardware or software of the browser (WebCodecs).
 import { join, int, text } from './bytes.js';
-import { box, writeMp4 } from './mp4.js';
-import { writeWebm, el, opusEntry } from './webm.js';
-import { soundOnly, layout, arrange } from './media.js';
-import { soundEntry } from './mp4.js';
+import { box, writeMp4, soundEntry } from './mp4.js';
+import { writeWebm, el, opusEntry, children } from './webm.js';
+import { soundOnly, layout, arrange, withSound } from './media.js';
 import { pickCodec, encode } from './encode.js';
-import { describeVideo, shape, showTimes, plan, h264Names, makePicker, timing, toVideoColor } from './logic.js';
+import { describeVideo, shape, showTimes, plan, h264Names, makePicker, timing, toVideoColor } from './plan.js';
 
 export class Friendly extends Error {}
 export class Stopped extends Error {}
@@ -77,15 +76,22 @@ async function recode(m, src, p, config, turns, { progress, stopped }) {
 }
 
 /* ---------- sound ---------- */
+/** Any decoded sound as one or two channels. */
+export async function toStereo(d) {
+  if (d.numberOfChannels <= 2) return Array.from({ length: d.numberOfChannels }, (_, i) => d.getChannelData(i));
+  const mix = new OfflineAudioContext(2, d.length, RATE), s = mix.createBufferSource(); s.buffer = d; s.connect(mix.destination); s.start(); const r = await mix.startRendering(); return [r.getChannelData(0), r.getChannelData(1)];
+}
+/** The sound of an opened file at 48 kHz, lined up with its pictures. */
+export async function decodeSound(m) {
+  const d = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await (await soundOnly(m)).arrayBuffer()), pieces = layout(m, d.length, RATE);
+  return (await toStereo(d)).map(c => arrange(c, pieces));
+}
 async function prepareSound(m, src, opts, rate, stopped) {
   if (!src.sound || opts.mute) return null;
   const t = m.sound, same = opts.format === 'webm' ? m.kind === 'webm' && t.codec === 'A_OPUS' : m.kind === 'mp4' && t.codec === 'mp4a', light = src.sound.rate <= rate * 1.15, copy = same && { copy: t, bits: src.sound.rate };
   if (copy && light) return copy;
   if (m.soundSeconds <= MAX_SOUND) try {
-    const d = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await (await soundOnly(m)).arrayBuffer()); if (stopped()) throw new Stopped();
-    const n = Math.min(2, d.numberOfChannels), pieces = layout(m, d.length, RATE); let ch = [];
-    if (d.numberOfChannels > 2) { const mix = new OfflineAudioContext(2, d.length, RATE), s = mix.createBufferSource(); s.buffer = d; s.connect(mix.destination); s.start(); const r = await mix.startRendering(); ch = [r.getChannelData(0), r.getChannelData(1)]; } else for (let i = 0; i < n; i++) ch.push(d.getChannelData(i));
-    ch = ch.map(c => arrange(c, pieces)); const max = Math.ceil(src.seconds * RATE); if (ch[0].length > max) ch = ch.map(c => c.subarray(0, max));
+    let ch = await decodeSound(m); if (stopped()) throw new Stopped(); const max = Math.ceil(src.seconds * RATE); if (ch[0].length > max) ch = ch.map(c => c.subarray(0, max));
     if (rate <= 40000 && ch.length === 2) { const [a, b] = ch, o = new Float32Array(a.length); for (let i = 0; i < o.length; i++) o[i] = (a[i] + b[i]) / 2; ch = [o]; }
     const codec = await pickCodec(opts.format === 'webm' ? ['opus'] : ['aac', 'opus'], ch.length);
     if (codec) return { made: await encode(ch, codec, undefined, Math.round(rate)), bits: rate };
@@ -104,7 +110,7 @@ function pictureEntry(p, setup, color) {
 const IDENTITY = join([65536, 0, 0, 0, 65536, 0, 0, 0, 2 ** 30].map(v => int(v, 4)));
 
 async function write(m, src, p, v, sound, opts) {
-  const raw = t => i => m.reader.bytes(t.off[i], t.size[i]), size = v.packets.map(b => b.length), bytes = i => v.packets[i], a = sound?.made;
+  const raw = t => i => m.reader.bytes(t.off[i], t.size[i]), size = v.size ?? v.packets.map(b => b.length), bytes = v.bytes ?? (i => v.packets[i]), a = sound?.made;
   if (opts.format === 'webm') {
     const entry = join([el(0x83, int(1, 1)), el(0x86, text(v.config.codec === 'vp8' ? 'V_VP8' : 'V_VP9')), el(0xe0, el(0xb0, int(p.w, 2)), el(0xba, int(p.h, 2)))]), tracks = [{ entry, size, time: v.times.map(t => t / 1000), key: v.keys, bytes }];
     if (a) tracks.push({ entry: opusEntry(a.channels, a.skip), size: a.packets.map(b => b.length), key: a.packets.map(() => true), time: a.packets.map((_, i) => i * a.frame / a.rate * 1000), bytes: i => a.packets[i] }); else if (sound) tracks.push({ ...sound.copy, bytes: raw(sound.copy) });
@@ -139,4 +145,47 @@ export async function compress(m, src, opts, hooks) {
     const next = Math.round(Math.max(20000, Math.min(src.videoRate, p.rate * Math.max(0.3, Math.min(2.5, room / got))))); if (Math.abs(next / p.rate - 1) < 0.02) break; p = { ...p, rate: next };
   }
   if (best) return best; throw new Friendly('This video could not be made that small. Choose a larger size or a lower resolution.');
+}
+
+const AAC_RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000];
+/** AAC sound from an MKV, untouched, ready for an MP4. Null when it is an unusual kind or has gaps. */
+function copyAac(m) {
+  const t = m.sound; if (t.codec !== 'A_AAC' || t.lace.some(Boolean)) return null; const config = children(t.entry).find(x => x.id === 0x63a2)?.data.slice(); if (!config || config.length < 2 || config[0] >> 3 !== 2) return null;
+  const rate = AAC_RATES[(config[0] & 7) << 1 | config[1] >> 7], channels = config[1] >> 3 & 15; if (!rate || !channels || channels > 2 || t.time.some((v, i) => Math.abs(v - t.time[0] - i * 1024000 / rate) > 40)) return null;
+  const start = Math.round((t.time[0] - t.delay) / 1000 * rate), dur = t.size.map(() => 1024); return { copy: { ...t, scale: rate, dur, stsd: soundEntry('aac', channels, rate, config, 0), base: Math.max(0, start), edits: start < 0 ? [{ dur: Math.round((dur.length * 1024 + start) / rate * 1000), media: -start, rate: 65536 }] : [] } };
+}
+
+/** Moves the untouched pictures into the other kind of file: instant, and nothing is lost. Returns { blob, opus }, or null when that is not possible. */
+export async function repack(m, format, hooks) {
+  const t = m.video[0]; if (!t) return null; const what = describeVideo(m.kind, t), opts = { format, mute: false };
+  if (format === 'webm') {
+    if (m.kind !== 'webm' || !/^V_(VP8|VP9|AV1)$/.test(t.codec) || (m.sound && !/^A_(OPUS|VORBIS)$/.test(m.sound.codec))) return null;
+    const list = [t, m.sound].filter(Boolean); return { blob: await writeWebm({ doc: 'webm', duration: Math.max(...list.map(x => x.time.at(-1))) + 33, tracks: list.map(x => ({ ...x, bytes: i => m.reader.bytes(x.off[i], x.size[i]) })) }, 'video/webm'), opus: false };
+  }
+  if (!['H.264', 'HEVC'].includes(what.label)) return null;
+  if (m.kind === 'mp4') {
+    const plain = { ...m, ftyp: null, video: [t] };
+    if (!m.sound || m.sound.codec === 'mp4a') return { blob: await writeMp4({ ftyp: null, mvhd: m.mvhd, scale: m.scale, tracks: [t, m.sound].filter(Boolean).map(x => ({ ...x, bytes: i => m.reader.bytes(x.off[i], x.size[i]) })) }, 'video/mp4'), opus: false };
+    const seconds = t.dur.reduce((a, b) => a + b, 0) / t.scale, s = await prepareSound(m, { sound: { rate: 1e9 }, seconds }, opts, 160000, hooks.stopped); return s.made ? { blob: await withSound(plain, s.made), opus: s.made.codec === 'opus' } : null;
+  }
+  if (what.label !== 'H.264' || !t.key[0]) return null;
+  const s = shape(m.kind, t), times = showTimes(m.kind, t), end = times.reduce((a, b) => Math.max(a, b)), fps = Math.min(240, Math.max(1, (times.length - 1) / Math.max(0.001, end - times.reduce((a, b) => Math.min(a, b))))), src = { sound: m.sound && { rate: 1e9 }, seconds: end + 1 / fps };
+  const sound = m.sound ? copyAac(m) ?? await prepareSound(m, src, opts, 160000, hooks.stopped) : null;
+  return { blob: await write(m, { ...src, matrix: null }, { w: s.w, h: s.h, fps }, { size: t.size, bytes: i => m.reader.bytes(t.off[i], t.size[i]), times: times.map(v => Math.round(v * 1e6)), keys: t.key, setup: what.description, color: null }, sound, opts), opus: sound?.made?.codec === 'opus' };
+}
+
+/** Shows every picture between two moments (seconds) to look(frame, time), in order. Frames are closed afterwards. */
+export async function eachFrame(m, src, from, to, look, stopped) {
+  const note = bell(), wanted = new Map(); let failed = null, start = 0; const t = src.t;
+  const dec = new VideoDecoder({ error: e => { failed ??= e; note.ring(); }, output: f => { try { const at = wanted.get(f.timestamp); if (at !== undefined && !failed && !stopped()) look(f, at); } catch (e) { failed ??= e; } finally { f.close(); note.ring(); } } }); dec.ondequeue = () => note.ring();
+  for (let i = 0; i < t.size.length; i++) if (t.key[i] && src.times[i] >= 0 && src.times[i] <= from) start = i;                    // decoding has to begin at a complete picture
+  while (start < t.key.length && !t.key[start]) start++;
+  try {
+    dec.configure(src.config);
+    for (let i = start; i < t.size.length; i++) {
+      if (t.key[i] && src.times[i] > to) break; while (!failed && !stopped() && dec.decodeQueueSize > 6) await note.wait(); if (stopped()) throw new Stopped(); if (failed) throw failed;
+      const s = src.times[i], us = s < 0 ? -1e6 - i : Math.round(s * 1e6); if (s >= from - 1e-6 && s < to) wanted.set(us, s); dec.decode(new EncodedVideoChunk({ type: t.key[i] ? 'key' : 'delta', timestamp: us, data: await m.reader.bytes(t.off[i], t.size[i]) }));
+    }
+    await dec.flush(); if (stopped()) throw new Stopped(); if (failed) throw failed;
+  } finally { if (dec.state !== 'closed') dec.close(); }
 }

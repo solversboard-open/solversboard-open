@@ -22,7 +22,7 @@ Make big videos small enough to email, message or store. Everything happens on y
 - Works offline after the first visit. Portable `.zip`: unzip and open `index.html`.
 
 ## How it works
-`compress.js` reads the video piece by piece, decodes each picture with the browser's own decoder, makes it smaller if needed, and encodes it again with the browser's own encoder (WebCodecs), which uses your graphics hardware where it can. `logic.js` decides the size and data rate. `mp4.js`, `webm.js`, `media.js`, `encode.js` and `bytes.js` read and write the files; they are shared with other apps and live in `packages/media`.
+`compress.js` reads the video piece by piece, decodes each picture with the browser's own decoder, makes it smaller if needed, and encodes it again with the browser's own encoder (WebCodecs), which uses your graphics hardware where it can. `plan.js` decides the size and data rate. `mp4.js`, `webm.js`, `media.js`, `encode.js` and `bytes.js` read and write the files; together with the first two they are shared with other apps and live in `packages/media`.
 
 No libraries are used.
 
