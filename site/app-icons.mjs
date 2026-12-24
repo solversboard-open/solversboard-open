@@ -29,6 +29,7 @@ const byApp = {
   'qr-code-maker': '<rect x="3.500" y="3.500" width="6.500" height="6.500" rx="1.200"/><rect x="14" y="3.500" width="6.500" height="6.500" rx="1.200"/><rect x="3.500" y="14" width="6.500" height="6.500" rx="1.200"/><path d="M14 14h2.500v2.500M20.500 14v2.500M14 20.500h2.500M20.500 20.500h-.010"/>',
   'document-scanner': '<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><path d="M8.500 7.500h7v9h-7zM2.500 12h19"/>',
   'bill-splitter': '<path d="M5 3v18l2.300-1.500L9.700 21l2.300-1.500L14.300 21l2.400-1.500L19 21V3l-2.300 1.500L14.300 3 12 4.500 9.700 3 7.300 4.500z"/><path d="M12 8v8M8.500 9.500h.010M8.500 14.500h.010M15.500 9.500h.010M15.500 14.500h.010"/>',
+  'photo-collage-maker': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M12 9h9M3 14h9"/>',
   'teleprompter': '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8.500h10M7 12.500h6"/>',
   'video-trimmer': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8.500 3v18M15.500 3v18"/>',
   'photo-privacy-cleaner': '<path d="M12 21.500s7-6.300 7-11.700A7 7 0 0 0 5 9.800c0 5.400 7 11.700 7 11.700z"/><path d="M4 3l16 17"/>',

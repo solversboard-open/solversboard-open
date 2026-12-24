@@ -1,0 +1,24 @@
+{
+  "slug": "photo-collage-maker",
+  "name": "Photo Print and Collage Maker",
+  "tagline": "Collages, contact sheets and photos ready to print",
+  "description": "Put photos together in a collage, print different photos at their real size on one sheet, make contact sheets with file names, and add borders without cropping. Saves PDFs and pictures at print quality.",
+  "category": "image-processing",
+  "tags": [
+    "collage",
+    "photo-print",
+    "contact-sheet",
+    "border",
+    "frame",
+    "print-layout",
+    "photos"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
