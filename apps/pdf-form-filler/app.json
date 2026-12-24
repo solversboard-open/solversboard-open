@@ -1,0 +1,25 @@
+{
+  "slug": "pdf-form-filler",
+  "name": "PDF Form Filler and Signer",
+  "tagline": "Type on any PDF, tick boxes and add your signature",
+  "description": "Fill in any PDF form on your own device: type in its boxes, or put text, ticks, dates and your signature anywhere on a page, also on scanned forms. Draw your signature, type it, or lift it from a photo of paper. No printing, no upload, no account and no watermark.",
+  "category": "pdf-documents",
+  "tags": [
+    "pdf",
+    "form",
+    "fill",
+    "sign",
+    "signature",
+    "document",
+    "scan",
+    "tick"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

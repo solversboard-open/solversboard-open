@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Form Filler and Signer · SolversBoard Open</title>
+<meta name="description" content="Type on any PDF, tick boxes and add your signature. Free, private, no upload, no watermark.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="open.css">
+<style>
+ h2{margin:0 0 12px;font-size:1.1rem}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}
+ .chip,.mini{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:600;cursor:pointer}
+ .mini{padding:0 12px;color:var(--sb-link);border-radius:10px;font-size:.9rem}
+ .mini.icon{width:44px;height:44px;padding:0;font-size:1.2rem}.mini:disabled{opacity:.45;cursor:default}
+ [aria-pressed=true]{background:var(--sb-purple)!important;border-color:var(--sb-purple)!important;color:#fff!important}
+ .chip:focus-visible,.mini:focus-visible,.grip:focus-visible,.box:focus-visible{outline:3px solid var(--sb-purple);outline-offset:1px}
+ .bad{color:var(--sb-bad);font-weight:600}.hint{font-size:.85rem;color:var(--sb-muted);margin:6px 0 0}
+ .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
+ #name{overflow-wrap:anywhere;margin:0 auto 0 0;font-size:1.05rem}
+ #sheets{overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0;padding:0 0 4px}
+ .sheet{position:relative;margin:0 auto 16px;background:#fff;box-shadow:0 0 0 1px var(--sb-border),0 6px 24px #1e103814;overflow:hidden}
+ .sheet>canvas{position:absolute;inset:0;width:100%;height:100%}
+ .placing .sheet{cursor:crosshair}
+ .placing .sheet .box:not(.sign),.placing .sheet .item{pointer-events:none}
+ .sheet .box{position:absolute;margin:0;padding:0;border:0;border-radius:2px;background:#7c3aed1f;font-family:"SB Print",system-ui,sans-serif;box-shadow:inset 0 0 0 1px #7c3aed55;min-width:0;min-height:0}
+ .sheet .box.write{padding:0 1px;line-height:1.25;overflow:hidden;resize:none;appearance:none}
+ textarea.box{white-space:pre-wrap;overflow:auto}
+ .sheet .box:disabled{background:#1e10380f;box-shadow:none;opacity:1}
+ .sheet .box.must{box-shadow:inset 0 0 0 1.5px var(--sb-bad)}.sheet .box.over{background:#e11d4826;box-shadow:inset 0 0 0 2px var(--sb-bad)}
+ .sheet .box.tick{appearance:none;cursor:pointer}.sheet .box.tick:checked{background:#7c3aed33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.500 6.500 12 13 4' fill='none' stroke='%231e1038' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/90% 90% no-repeat}
+ .sheet .box.sign{color:var(--sb-link);font:700 12px var(--sb-font);cursor:pointer;overflow:hidden}
+ .item{position:absolute;touch-action:none}
+ .item>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:move;touch-action:none}
+ .item>textarea{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;font-family:"SB Print",system-ui,sans-serif;resize:none;overflow:hidden;white-space:pre;outline:0;border-radius:0;font-kerning:none}
+ .item.on{outline:1.5px dashed var(--sb-purple);outline-offset:3px}
+ .grip{position:absolute;left:-38px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid var(--sb-border);border-radius:99px;background:#fff;color:var(--sb-link);font-size:16px;line-height:1;cursor:move;touch-action:none;opacity:0;pointer-events:none}
+ .item.on .grip,.grip:focus{opacity:1;pointer-events:auto}
+ .item.near .grip{left:auto;right:-38px}
+ .bar{position:sticky;bottom:0;z-index:3;display:grid;gap:8px;padding:10px 12px;margin-block:0 16px;background:#fff;border:1px solid var(--sb-border);border-radius:var(--sb-radius);box-shadow:0 -4px 20px #1e103812}
+ .bar .line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar .end{margin-left:auto}
+ .bar label{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.9rem}
+ .bar .sb-btn{width:auto}#tools{display:flex;flex-wrap:wrap;gap:6px}
+ @media(max-width:600px){#tools{flex:1 1 100%}#tools .mini{flex:1;padding:0 6px}.bar{padding:8px;gap:6px}#download{flex:1;padding-inline:8px;white-space:nowrap}.bar .end{margin-left:0}}
+ dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid var(--sb-border);border-radius:var(--sb-radius);color:var(--sb-text)}dialog::backdrop{background:#1e103880}
+ dialog input[type=text],dialog input[type=password],dialog select{width:100%;min-height:44px;font:inherit;padding:0 10px;border:1px solid var(--sb-border);border-radius:10px}
+ .stack{display:grid;gap:14px}
+ #pad{display:block;width:100%;height:190px;border:2px dashed var(--sb-purple);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+ #sign-box .last{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px;background:#fff;border-top:1px solid var(--sb-border)}@media(max-width:480px){#pad{height:150px}#sign-box .sb-btn{width:auto}}
+ #sign-look{display:block;max-width:100%;max-height:150px;margin:0 auto;border:1px solid var(--sb-border);border-radius:10px;padding:8px}
+ .check{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600}.check input{width:20px;height:20px;flex:none}
+ #toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff;overflow-wrap:anywhere}
+ #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Form Filler and Signer</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
+  <label class="sb-drop" id="drop"><input type="file" id="file" accept="application/pdf,.pdf"><strong data-t="drop"></strong> <span data-t="dropOr"></span><br><span class="sb-muted" data-t="dropNote"></span></label>
+  <p id="busy" role="status" data-t="opening" hidden></p><p class="bad" id="problem" role="alert" hidden></p>
+  <div id="editor" hidden>
+    <section class="sb-card"><div class="sb-row"><h2 id="name"></h2><label class="mini pick"><span data-t="another"></span><input type="file" id="file2" accept="application/pdf,.pdf"></label></div><p id="about" style="margin:10px 0 0"></p><p class="hint" id="about-locked" data-t="pictures" hidden></p><p class="bad" id="about-signed" data-t="signed" hidden></p></section>
+    <div id="sheets"></div>
+    <div class="bar"><p class="hint" id="hint" role="status" style="margin:0" hidden></p>
+      <div class="line" id="item-tools" role="group" data-label="chosen" hidden><button class="mini icon" type="button" id="smaller" data-label="smaller">−</button><button class="mini icon" type="button" id="bigger" data-label="bigger">+</button><label><span class="sb-sr" data-t="color"></span><select id="color"><option value="black" data-t="black"></option><option value="blue" data-t="blue"></option></select></label><label id="gap-box"><span data-t="gap"></span><input type="range" id="gap" min="0" max="30" step="0.25" style="width:110px" data-label="gapHint"></label><button class="mini" type="button" id="new-sign" data-t="change"></button><button class="mini" type="button" id="remove" data-t="remove"></button></div>
+      <div class="line"><div id="tools" role="group" data-label="tools"></div><button class="mini icon end" type="button" id="zoom-out" data-label="zoomOut">⊖</button><button class="mini icon" type="button" id="zoom-in" data-label="zoomIn">⊕</button><button class="mini" type="button" id="share" data-t="share" hidden></button><button class="sb-btn" type="button" id="download" data-t="download"></button></div></div>
+  </div>
+  <p class="sb-row" id="saved-sign" hidden><span data-t="saved"></span><button class="mini" type="button" id="forget" data-t="forget"></button></p>
+  <p class="sb-muted" data-t="foot"></p>
+</main>
+<dialog id="pass-box" aria-labelledby="pass-title"><form id="pass-form" class="stack"><h2 id="pass-title" style="margin:0" data-t="locked"></h2><label class="sb-field"><span data-t="password"></span><input type="password" id="pass" autocomplete="off"></label><p class="bad" id="pass-wrong" role="alert" style="margin:0" data-t="wrong" hidden></p><div class="sb-row"><button class="sb-btn" data-t="unlock"></button><button class="mini" type="button" id="pass-cancel" data-t="cancel"></button></div></form></dialog>
+<dialog id="sign-box" aria-labelledby="sign-title"><div class="stack"><h2 id="sign-title" style="margin:0" data-t="signTitle"></h2><div class="chips" id="ways" role="group" aria-labelledby="sign-title"></div>
+  <div id="way-draw"><canvas id="pad" role="img" data-label="drawHint"></canvas><div class="sb-row" style="margin-top:8px"><button class="mini" type="button" id="pad-undo" data-t="undo"></button><button class="mini" type="button" id="pad-clear" data-t="clear"></button><span class="hint" style="margin:0" data-t="drawHint"></span></div></div>
+  <label class="sb-field" id="way-type" hidden><span data-t="yourName"></span><input type="text" id="sign-name" maxlength="80" autocomplete="name"></label>
+  <div id="way-photo" hidden><p class="hint" style="margin:0 0 10px" data-t="photoHint"></p><label class="mini pick"><span data-t="choosePhoto"></span><input type="file" id="sign-photo" accept="image/*"></label><label class="sb-field" id="strength-box" style="margin-top:12px" hidden><span data-t="strength"></span><input type="range" id="strength" min="0" max="100" value="50"></label><p class="bad" id="no-ink" role="alert" data-t="noInk" hidden></p></div>
+  <canvas id="sign-look" hidden></canvas>
+  <label class="sb-field"><span data-t="ink"></span><select id="ink"><option value="black" data-t="black"></option><option value="blue" data-t="blue"></option><option value="own" id="ink-own" data-t="own" hidden></option></select></label>
+  <div><label class="check"><input type="checkbox" id="sign-keep" aria-describedby="keep-hint"><span data-t="keep"></span></label><p class="hint" id="keep-hint" style="margin:0" data-t="keepHint"></p></div><p class="hint" style="margin:0" data-t="signNote"></p>
+  <div class="sb-row last"><button class="sb-btn" type="button" id="sign-use" data-t="use" disabled></button><button class="mini" type="button" id="sign-cancel" data-t="cancel"></button></div></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
+<script src="vendor/noto-sans.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

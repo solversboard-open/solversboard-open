@@ -1,5 +1,4 @@
 [
-  {"slug": "pdf-form-filler", "name": "PDF Form Filler and Signer", "tagline": "Type on any PDF, tick boxes and add your signature", "category": "pdf-documents"},
   {"slug": "qr-code-maker", "name": "QR Code Maker and Scanner", "tagline": "Make and read QR codes for links, Wi-Fi and contacts", "category": "everyday-utilities"},
   {"slug": "certificate-maker", "name": "Certificate Maker", "tagline": "Make one certificate, or hundreds from a list of names", "category": "creative-design"},
   {"slug": "id-card-maker", "name": "ID and Business Card Maker", "tagline": "Design ID and business cards and print them on sheets", "category": "creative-design"},

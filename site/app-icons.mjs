@@ -24,6 +24,7 @@ const byApp = {
   'bulk-image-resizer': '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
   'passport-photo-generator': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.8-2.5 2.5-3.5 4.5-3.500s3.7 1 4.5 3.5"/>',
   'background-remover': '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
+  'pdf-form-filler': '<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M7.500 8h4M7.500 12h3"/><path d="M11.500 15.500l.8-3.300L19.500 5a1.700 1.700 0 0 1 2.400 2.400l-7.200 7.200z"/>',
   'gpa-calculator': '<path d="M2.500 9 12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c3 2.500 8 2.500 11 0v-5M21.500 9v5"/>',
   'cv-builder': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8.500" r="1.800"/><path d="M13 7.500h4M13 10h4M7.500 14h9M7.500 17h6"/>',
   'invoice-maker': '<path d="M5 3h14v18l-2.300-1.500L14.300 21 12 19.500 9.700 21l-2.400-1.500L5 21z"/><path d="M9 8h6M9 12h6"/>',
