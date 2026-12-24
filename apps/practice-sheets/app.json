@@ -1,0 +1,27 @@
+{
+  "slug": "practice-sheets",
+  "name": "Practice Sheet and Graph Paper Maker",
+  "tagline": "Handwriting sheets, graph paper and maths worksheets",
+  "description": "Print handwriting sheets with your own words or names to trace, in printed or joined letters. Make graph paper, dot paper, ruled lines, music paper and more in exact sizes, and maths worksheets with an answer page.",
+  "category": "education",
+  "tags": [
+    "handwriting",
+    "tracing",
+    "worksheet",
+    "graph-paper",
+    "dot-paper",
+    "lined-paper",
+    "maths",
+    "times-tables",
+    "printable",
+    "teacher"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
