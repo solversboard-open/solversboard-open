@@ -1,0 +1,28 @@
+{
+  "files": {
+    "noto-sans.js": {
+      "name": "Noto Sans (selected letters)",
+      "version": "@expo-google-fonts/noto-sans 0.4.2",
+      "license": "OFL-1.1",
+      "source": "https://www.npmjs.com/package/@expo-google-fonts/noto-sans",
+      "sha256": "02b98885e5606eeef9a5f2c6b421c0032e13c080ebbb0a44ae240e6db3c07b15",
+      "why": "PDFs must carry their own font; the fonts built into PDF readers have no naira sign and no Yoruba, Igbo, Polish or Vietnamese letters"
+    },
+    "pdf.min.js": {
+      "name": "pdf.js",
+      "version": "3.11.174",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/pdfjs-dist",
+      "sha256": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
+      "why": "Read PDF files: scans of filled-in answer sheets, and question papers"
+    },
+    "pdf.worker.min.js": {
+      "name": "pdf.js worker",
+      "version": "3.11.174",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/pdfjs-dist",
+      "sha256": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
+      "why": "Read PDF files: scans of filled-in answer sheets, and question papers"
+    }
+  }
+}

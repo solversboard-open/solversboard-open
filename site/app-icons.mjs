@@ -38,6 +38,7 @@ const byApp = {
   'sales-register': '<path d="M7 9.500V4.500A1.500 1.500 0 0 1 8.500 3h7A1.500 1.500 0 0 1 17 4.500v5"/><path d="M10 6.300h4"/><path d="M5.500 9.500h13l2 7.500h-17z"/><path d="M3.500 17v2.500A1.500 1.500 0 0 0 5 21h14a1.500 1.500 0 0 0 1.500-1.500V17"/><path d="M8.500 13.200h.01M12 13.200h.01M15.500 13.200h.01"/>',
   'practice-sheets': '<path d="M3 5h18M3 19h18"/><path d="M3 12h2.500M8 12h1M20 12h1" /><path d="M10 19l4-14 4 14M11.500 14h5"/>',
   'customer-order-book': '<path d="M9 4.5H6.5a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2H15"/><rect x="9" y="3" width="6" height="3.6" rx="1.2"/><path d="M8 11.5l1.3 1.3 2.2-2.4M14 12h2.5M8 16.7l1.3 1.3 2.2-2.4M14 17.2h2.5"/>',
+  'exam-maker': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="8.6" cy="8" r="1.4"/><path d="M12.6 8h3.8M12.6 12.4h3.8"/><circle cx="8.6" cy="12.4" r="1.4" fill="currentColor"/><path d="M9.6 17l1.4 1.3 3-2.8"/>',
   'audio-cutter': '<path d="M3.5 10v4M6.4 6.5v11M9.2 9v6M14.8 9v6M17.6 6.5v11M20.5 10v4"/><path d="M12 3v2.2M12 8.4v2.2M12 13.6v2.2M12 18.8V21"/>',
   'school-timetable-maker': '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M8.5 9v11"/><path d="M11.8 14.6l2 2 3.6-4"/>',
   'fees-dues-register': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h3M9.5 15l1.5 1.5 3.5-3.5"/>',

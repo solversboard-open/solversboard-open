@@ -1,5 +1,4 @@
 [
-  {"slug": "exam-maker", "name": "Exam Maker and Marker", "tagline": "Question papers and answer sheets marked from photos", "category": "education"},
   {"slug": "photo-editor", "name": "Photo Editor", "tagline": "Crop, adjust, write on and compare pictures", "category": "image-processing"},
   {"slug": "building-materials-calculator", "name": "Building Materials Calculator", "tagline": "Blocks, cement, rods, tiles and roofing with costs", "category": "engineering"},
   {"slug": "health-record-book", "name": "Health Record Book", "tagline": "Blood pressure, sugar, medicines and vaccinations", "category": "everyday-utilities"},

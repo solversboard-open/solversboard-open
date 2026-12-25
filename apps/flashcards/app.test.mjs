@@ -6,7 +6,7 @@ import { parseCsv } from './sheets.js';
 import { STARTERS } from './starters.js';
 import { printCards, printTest } from './sheet.js';
 import { openFonts, A4, LETTER } from './paper.js';
-const DAY = 86400000, NOW = Date.UTC(2026, 0, 5, 9), read = s => L.readCards(s, parseCsv), deck = (n = 0, more = {}) => { const d = Object.assign(L.newDeck('d', 'x', 1), more); for (let i = 0; i < n; i++) L.newCard(d, { q: 'q' + i, a: 'a' + i }, 1); return d; };
+const DAY = 86400000, NOW = Date.UTC(2026, 0, 5, 9), read = s => L.readCards(s, parseCsv), deck = (n = 0, more = {}) => { const d = Object.assign(L.newDeck('d', 'x', 1), more); for (let i = 0; i < n; i++) L.newCard(d, { q: 'q' + i, a: 'a' + i }, 1, 't' + i); return d; };
 let seed = 1; const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
 test('a day begins at four in the morning', () => { const at = h => L.dayOf(Date.UTC(2026, 0, 5, h), 0); assert.equal(at(3), at(4) - 1); assert.equal(at(4), L.dayOfDate('2026-01-05')); assert.equal(L.dayOf(Date.UTC(2026, 0, 6, 3), 0), at(23)); });

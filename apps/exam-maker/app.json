@@ -1,0 +1,27 @@
+{
+  "slug": "exam-maker",
+  "name": "Exam Maker and Marker",
+  "tagline": "Question papers and answer sheets marked from photos",
+  "description": "Write or paste questions, or open them from Word, Excel or PDF. Print the paper in up to six mixed versions, so neighbours can't copy, with an answer sheet for every student. After the exam, hold the filled-in sheets under a phone camera, or open photos or a scan: the app reads the circles and gives marks, grades, a list for Excel and a slip for each student. It shows which questions were too hard or have a wrong key. Everything happens on your device. Only multiple choice is marked from photos.",
+  "category": "education",
+  "tags": [
+    "exam",
+    "test",
+    "quiz",
+    "multiple-choice",
+    "omr",
+    "marking",
+    "teacher",
+    "school",
+    "answer-sheet",
+    "printable"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
