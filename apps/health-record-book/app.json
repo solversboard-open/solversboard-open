@@ -1,0 +1,27 @@
+{
+  "slug": "health-record-book",
+  "name": "Health Record Book",
+  "tagline": "Blood pressure, sugar, medicines and vaccinations",
+  "description": "One book for the health of the whole family. Write down blood pressure, sugar, weight, temperature and other readings and see averages and charts. Tick medicines each day and see when a pack runs out. Keep vaccinations, visits and questions together, and print a clear page for the doctor, a weekly list to tick or emergency cards. It keeps records only and gives no medical advice. Nothing leaves your device.",
+  "category": "everyday-utilities",
+  "tags": [
+    "health",
+    "blood-pressure",
+    "blood-sugar",
+    "diabetes",
+    "medicines",
+    "pills",
+    "vaccination",
+    "weight",
+    "doctor",
+    "family"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

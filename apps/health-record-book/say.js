@@ -1,0 +1,12 @@
+// Turns records into words, for the page and the printed sheets.
+import { KINDS, digits, convert, age } from './logic.js';
+import { t } from './words.js';
+/** num(n, digits) and dayWord(day) write numbers and days as people here do. */
+export function speaker(num, dayWord, clock, weekdays) {
+  const value = (k, v, u) => (v === null || v === undefined || Number.isNaN(v) ? '–' : num(v, k === 'other' ? 3 : digits(k, u))), pair = (k, v, u) => (k === 'bp' ? `${value(k, v[0], u)}/${value(k, v[1], u)}` : value(k, v[0], u)), unit = (k, u) => (u && k !== 'feel' ? (u === '%' || u[0] === '°' || u[0] === '/' ? '' : ' ') + u : '');
+  /** A reading in the wanted unit: "128/82 mmHg, pulse 70". */
+  const read = (r, u, bare) => { const to = KINDS[r.k].units[u] ? u : r.u; if (r.k === 'feel') return r.n + (r.v.length ? ` (${num(r.v[0], 1)}/10)` : ''); const v = r.v.map(x => (x === null ? null : convert(r.k, x, r.u, to))); return pair(r.k, v, to) + (bare ? '' : unit(r.k, to)) + (r.k === 'bp' && r.v[2] ? `, ${t('f_pulse').toLowerCase()} ${num(r.v[2], 0)}` : ''); };
+  const amount = m => (m.how === 'need' || m.each ? `${num(m.each, 3)}${m.form.trim() ? ' ' + m.form.trim() : ''}` : ''), title = m => [m.name.trim(), m.strength.trim()].filter(Boolean).join(' '), often = m => (m.how === 'need' ? t('needed') + (m.max ? `, ${t('atMost', { n: num(m.max, 1) })}` : '') : [m.how === 'n' ? t('everyN', { n: m.n }) : m.how === 'week' ? m.days.slice().sort((a, b) => (a || 7) - (b || 7)).map(d => weekdays[d]).join(', ') : '', m.times.map(clock).join(', ')].filter(Boolean).join(', '));
+  const old = (born, on) => { const a = age(born, on); return !a ? '' : a.y >= 2 ? t('yearsOld', { n: a.y }) : a.m >= 3 ? t('monthsOld', { n: a.m }) : t('weeksOld', { n: a.w }); }, range = (goal, k, u) => { if (!goal) return ''; const g = goal.r.map(x => (x === null ? null : convert(k, x, goal.u, u))), one = (a, b) => (a !== null && b !== null ? `${value(k, a, u)}–${value(k, b, u)}` : b !== null ? t('upTo', { v: value(k, b, u) }) : a !== null ? t('atLeast', { v: value(k, a, u) }) : ''), a = one(g[0], g[1]), b = one(g[2], g[3]); return (k === 'bp' ? [a && `${t('upper')} ${a}`, b && `${t('lower')} ${b}`] : [a, k === 'sugar' && b && `${t('w_after')} ${b}`]).filter(Boolean).join(', ') + unit(k, u); };
+  return { num, dayWord, clock, value, pair, unit, read, amount, title, often, old, range, weekdays, kind: (k, name) => (k === 'other' && name ? name : t('k_' + k)) };
+}
