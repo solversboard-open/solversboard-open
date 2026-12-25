@@ -1,0 +1,27 @@
+{
+  "slug": "typing-trainer",
+  "name": "Typing Trainer",
+  "tagline": "Learn to type faster with fewer mistakes",
+  "description": "Learn to type with all ten fingers. Lessons that add two keys at a time, speed tests from half a minute to ten minutes, practice for the keys you miss most, the number pad, and your own texts. Ten keyboard layouts, word lists in seven languages, several learners on one computer, and progress you can follow.",
+  "category": "education",
+  "tags": [
+    "typing",
+    "touch-typing",
+    "keyboard",
+    "wpm",
+    "speed-test",
+    "lessons",
+    "qwerty",
+    "azerty",
+    "qwertz",
+    "dvorak"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
