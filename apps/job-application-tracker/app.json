@@ -1,0 +1,16 @@
+{
+  "slug": "job-application-tracker",
+  "name": "Job Application Tracker",
+  "tagline": "Applications, interviews and work experience",
+  "description": "Keep every job you apply for in one place. Paste an advert and the job, company, pay, last day and contact are filled in, with a warning when an advert asks for money. See what to do today: interviews, reminders, when to ask again. Ready-made messages, a calendar file, numbers on what works, a printed list of what you did, interview questions to prepare, and your total work experience with overlapping jobs counted once.",
+  "category": "productivity",
+  "tags": ["jobs", "applications", "interview", "career", "work-experience", "reminders", "job-search", "cover-letter", "follow-up", "cv"],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
