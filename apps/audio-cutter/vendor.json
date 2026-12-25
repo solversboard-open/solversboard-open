@@ -1,0 +1,12 @@
+{
+  "files": {
+    "lame.min.js": {
+      "name": "lamejs",
+      "version": "1.2.7",
+      "license": "LGPL-3.0",
+      "source": "https://www.npmjs.com/package/@breezystack/lamejs",
+      "sha256": "0be202ec162aa3042d5c5c4e6288ad326cff8cec7312c2894a0a91ad2f9aeda1",
+      "why": "Make MP3 files; no browser can do this itself"
+    }
+  }
+}
