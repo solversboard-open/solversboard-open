@@ -37,6 +37,7 @@ const byApp = {
   'file-locker': '<path d="M12.500 21H6a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 6 3h7l5 5v2"/><path d="M13 3v5h5"/><rect x="13" y="15.500" width="7.500" height="5.500" rx="1"/><path d="M14.800 15.500V14a2 2 0 0 1 4 0v1.500"/>',
   'sales-register': '<path d="M7 9.500V4.500A1.500 1.500 0 0 1 8.500 3h7A1.500 1.500 0 0 1 17 4.500v5"/><path d="M10 6.300h4"/><path d="M5.500 9.500h13l2 7.500h-17z"/><path d="M3.500 17v2.500A1.500 1.500 0 0 0 5 21h14a1.500 1.500 0 0 0 1.500-1.500V17"/><path d="M8.500 13.200h.01M12 13.200h.01M15.500 13.200h.01"/>',
   'practice-sheets': '<path d="M3 5h18M3 19h18"/><path d="M3 12h2.500M8 12h1M20 12h1" /><path d="M10 19l4-14 4 14M11.500 14h5"/>',
+  'school-timetable-maker': '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M8.5 9v11"/><path d="M11.8 14.6l2 2 3.6-4"/>',
   'fees-dues-register': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h3M9.5 15l1.5 1.5 3.5-3.5"/>',
   'travel-planner': '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V3.5h6V7M9 11v5M15 11v5M8 20v1.5M16 20v1.5"/>',
   'job-application-tracker': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 12h5M16 12h5M9 13.5l2.2 2.2L15.5 11"/>',

@@ -1,0 +1,27 @@
+{
+  "slug": "school-timetable-maker",
+  "name": "School Timetable Maker",
+  "tagline": "A timetable for every class without clashes",
+  "description": "Say which lessons every class has a week and who teaches them, by typing, pasting a list or opening an Excel file. The app places them all, so that no class, teacher or room is needed twice at the same time, and tells you when the numbers can't work. Set days, breaks, double lessons and times when a teacher can't. Move or fix lessons by hand, see who is free when a teacher is away, and print the week of every class and teacher.",
+  "category": "education",
+  "tags": [
+    "timetable",
+    "school",
+    "teacher",
+    "schedule",
+    "class",
+    "lessons",
+    "substitute",
+    "planner",
+    "printable",
+    "excel"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

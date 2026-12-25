@@ -1,0 +1,13 @@
+{
+  "name": "School Timetable Maker",
+  "short_name": "School Timetable Maker",
+  "description": "A timetable for every class without clashes",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
