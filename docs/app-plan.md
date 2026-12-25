@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built, and the next wave needs a new plan. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. **Wave 5 (41 to 50) is a proposal and waits for the owner's approval.** Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -74,29 +74,43 @@ Effort: S small, M medium, L large.
 | 39 | **Job Application Tracker** | 063 Job Application Tracker, 067 Work Experience Calculator | Applications, interviews, follow-up dates, and total work experience. | S | saved data, calendar file |
 | 40 | **Travel Planner** | 041 Travel Packing Assistant, 042 Travel Budget Planner, 045 Luggage Weight Planner, 047 Passport Expiry Reminder, 048 Travel Itinerary Builder | Packing, budget, luggage weight, day plan and document expiry dates. | M | saved data, money, calendar file |
 
+## Wave 5 (proposed, not approved yet)
+
+"Extra idea" means it was not on the owner's lists.
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 41 | **Fees, Dues and Rent Register** | extra idea | For schools, churches, associations and landlords: who should pay what, who has paid, part payments, receipts, reminders to copy, statements. Records only; it never moves money. | M | money, lists, saved data, PDF pages |
+| 42 | **School Timetable Maker** | extra idea | Places lessons for a whole school so that no teacher, class or room is booked twice. Prints a timetable for every class and teacher. | L | lists, saved data, PDF pages |
+| 43 | **Audio Cutter and Joiner** | extra idea | Record, cut, join, fade, change loudness and speed, save as MP3 or WAV. For voice notes, sermons, ringtones and podcasts. | M | sound reading and MP3 writing |
+| 44 | **Customer Order Book** | extra idea | For tailors, bakers, caterers, printers and repairers: customers with measurements and photos, orders, deposits, balance, collection dates. | M | money, saved data, calendar file |
+| 45 | **Exam Maker and Marker** | extra idea | Question papers in several mixed versions with answer sheets. Marks photos of the filled-in sheets with ordinary picture processing, no AI. Multiple choice only. | L | picture straightening, PDF pages, lists |
+| 46 | **Photo Editor** | 034 Photo Date Stamper, 037 Image Color Palette Extractor, 039 Image Difference Detector, 088 Color Vision Simulator | Crop, turn, light and colour, text, date stamp. Also picks colour codes, shows differences between two pictures, and the colour-blind view. | M | picture editor |
+| 47 | **Building Materials Calculator** | extra idea | Blocks, cement, sand, concrete, iron rods, tiles and roofing sheets for a building or room, with prices you type. Amounts only: strength is for an engineer. | M | money, saved data |
+| 48 | **Health Record Book** | extra idea | Blood pressure, sugar, weight, medicines, vaccinations and visits for a family, with charts and a page for the doctor. Keeps records; gives no medical advice. | M | saved data, PDF pages, calendar file |
+| 49 | **One-Page Website Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A page for a small business, person or event as one file to put on any host, and a matching email signature. We don't host it. | M | - |
+| 50 | **Subtitle Maker and Fixer** | 090 Subtitle Synchronizer | Type subtitles while the video plays, move or stretch the timing, change the file type. No automatic speech to text (needs AI). | M | video engine |
+
 ## Later
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
-| 41 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
-| 42 | **Subtitle Fixer** | 090 Subtitle Synchronizer | Moves and stretches subtitle timing. | S | - |
-| 43 | **Picture Colour and Compare Tools** | 037 Image Color Palette Extractor, 039 Image Difference Detector, 088 Color Vision Simulator | Colour codes, differences between pictures, colour-blind view. | S | - |
-| 44 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 45 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
-| 46 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
-| 47 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
-| 48 | **Email Signature and Portfolio Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A signature to paste, or a one-page website to download. | M | - |
-| 49 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
-| 50 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
-| 51 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
-| 52 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
-| 53 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
+| 51 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
+| 52 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 53 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
+| 54 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
+| 55 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
+| 56 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
+| 57 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 58 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 59 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 60 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
 
 ## Improve apps we already have
 
 | App | Idea | Change |
 |---|---|---|
-| Bulk Image Resizer | 031 Social Media Image Resizer, 034 Photo Date Stamper | Ready-made social media sizes; date stamp. |
+| Bulk Image Resizer | 031 Social Media Image Resizer | Ready-made social media sizes. |
 | PDF Toolkit | 010 Booklet Maker | Page order for booklets. |
 | Screen Recorder | 064 Interview Practice Recorder | Camera-only recording for interview practice. |
 
