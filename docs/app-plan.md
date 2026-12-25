@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. **Wave 5 (41 to 50) is a proposal and waits for the owner's approval.** Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 5 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is being built in this order: app 41 is done. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -74,7 +74,7 @@ Effort: S small, M medium, L large.
 | 39 | **Job Application Tracker** | 063 Job Application Tracker, 067 Work Experience Calculator | Applications, interviews, follow-up dates, and total work experience. | S | saved data, calendar file |
 | 40 | **Travel Planner** | 041 Travel Packing Assistant, 042 Travel Budget Planner, 045 Luggage Weight Planner, 047 Passport Expiry Reminder, 048 Travel Itinerary Builder | Packing, budget, luggage weight, day plan and document expiry dates. | M | saved data, money, calendar file |
 
-## Wave 5 (proposed, not approved yet)
+## Wave 5
 
 "Extra idea" means it was not on the owner's lists.
 

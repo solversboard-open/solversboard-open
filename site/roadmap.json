@@ -1,1 +1,11 @@
-[]
+[
+  {"slug": "school-timetable-maker", "name": "School Timetable Maker", "tagline": "A timetable for every class without clashes", "category": "education"},
+  {"slug": "audio-cutter", "name": "Audio Cutter and Joiner", "tagline": "Record, cut, join and save sound as MP3", "category": "audio-processing"},
+  {"slug": "customer-order-book", "name": "Customer Order Book", "tagline": "Orders, measurements, deposits and collection dates", "category": "business"},
+  {"slug": "exam-maker", "name": "Exam Maker and Marker", "tagline": "Question papers and answer sheets marked from photos", "category": "education"},
+  {"slug": "photo-editor", "name": "Photo Editor", "tagline": "Crop, adjust, write on and compare pictures", "category": "image-processing"},
+  {"slug": "building-materials-calculator", "name": "Building Materials Calculator", "tagline": "Blocks, cement, rods, tiles and roofing with costs", "category": "engineering"},
+  {"slug": "health-record-book", "name": "Health Record Book", "tagline": "Blood pressure, sugar, medicines and vaccinations", "category": "everyday-utilities"},
+  {"slug": "one-page-website-maker", "name": "One-Page Website Maker", "tagline": "A simple website in one file, and an email signature", "category": "creative-design"},
+  {"slug": "subtitle-maker", "name": "Subtitle Maker and Fixer", "tagline": "Type subtitles and correct their timing", "category": "video-processing"}
+]
