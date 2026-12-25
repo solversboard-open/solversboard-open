@@ -1,5 +1,4 @@
 [
-  {"slug": "photo-editor", "name": "Photo Editor", "tagline": "Crop, adjust, write on and compare pictures", "category": "image-processing"},
   {"slug": "building-materials-calculator", "name": "Building Materials Calculator", "tagline": "Blocks, cement, rods, tiles and roofing with costs", "category": "engineering"},
   {"slug": "health-record-book", "name": "Health Record Book", "tagline": "Blood pressure, sugar, medicines and vaccinations", "category": "everyday-utilities"},
   {"slug": "one-page-website-maker", "name": "One-Page Website Maker", "tagline": "A simple website in one file, and an email signature", "category": "creative-design"},

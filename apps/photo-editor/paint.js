@@ -1,0 +1,65 @@
+// Draws a recipe: the photo turned, cropped and coloured, then the things on it. The same code makes the small preview and the finished file.
+import { frameOf, toFrame, FONTS, stampText } from './logic.js';
+import { mixed, plain, lightMap, applyTone, sharpen, soften } from './tone.js';
+export function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+export const pen = (c, read = false) => c.getContext('2d', { willReadFrequently: read });
+/** Smaller copies of a large photo, so that previews are quick and smooth. */
+export function levels(big) { const out = [{ c: big, k: 1 }]; for (let l = out[0]; Math.max(l.c.width, l.c.height) > 900; l = out.at(-1)) { const c = canvas(l.c.width / 2, l.c.height / 2), x = pen(c); x.imageSmoothingQuality = 'high'; x.drawImage(l.c, 0, 0, c.width, c.height); out.push({ c, k: l.k / 2 }); } return out; }
+export const WHOLE = { x: 0, y: 0, w: 1, h: 1 };
+/** Draws the photo alone, without colour changes. The whole picture would be W x H; win is the part of it that ctx shows. */
+function bare(ctx, src, r, crop, W, H, win) { const w = src[0].c.width, h = src[0].c.height, f = frameOf(r, w, h), sx = W / (crop.w * f.W), sy = H / (crop.h * f.H), need = Math.max(sx, sy) * f.z; let l = src[0]; for (const x of src) if (x.k >= need * 0.95) l = x; const m = toFrame(r, w, h), q = w / l.c.width, v = h / l.c.height; ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.setTransform(m[0] * q * sx, m[1] * q * sy, m[2] * v * sx, m[3] * v * sy, (m[4] - crop.x * f.W) * sx - win.x, (m[5] - crop.y * f.H) * sy - win.y); ctx.drawImage(l.c, 0, 0); ctx.restore(); }
+let kept = { key: '', px: null };
+/** The soft map of light for this photo and crop. The small picture behind it is kept, because sliders ask for it again and again. */
+function mapFor(src, r, crop, W, H, p) { const k = Math.min(1, 200 / Math.max(W, H)), w = Math.max(2, Math.round(W * k)), h = Math.max(2, Math.round(H * k)), key = [src.id, src.version, r.turn, r.flip, r.tilt, crop.x, crop.y, crop.w, crop.h, w, h].join(); if (kept.key !== key) { const c = canvas(w, h), x = pen(c, true); bare(x, src, r, crop, w, h, { x: 0, y: 0 }); kept = { key, px: x.getImageData(0, 0, w, h).data }; } return lightMap(kept.px, w, h, p); }
+/** The photo with light and colour. ctx has the size of win. */
+export function photo(ctx, src, r, { crop = r.crop, W, H, win = { x: 0, y: 0, w: W, h: H }, crisp = 1 }) {
+  bare(ctx, src, r, crop, W, H, win); const p = mixed(r.tone, r.look, r.much); if (plain(p)) return; const map = p.high || p.shadow || p.clear ? mapFor(src, r, crop, W, H, p) : null, d = ctx.getImageData(0, 0, win.w, win.h);
+  applyTone(d.data, win.w, win.h, p, { x: win.x, y: win.y, W, H }, map); if (p.sharp > 0) sharpen(d.data, win.w, win.h, p.sharp * crisp); ctx.putImageData(d, 0, 0);
+}
+
+/* ---------- things on the photo ---------- */
+const lightness = c => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }, against = c => (lightness(c) > 0.55 ? '#111111' : '#ffffff'), fontOf = (i, px) => `${i.bold ? 700 : 400} ${px}px ${FONTS[i.font]}`;
+/** Long side of the frame in dots of the drawing: sizes of texts and lines are parts of it. */
+export const longOf = (crop, W, H) => Math.max(W / crop.w, H / crop.h);
+export function sizeOf(ctx, i, L) { if (i.k === 'pic') return { w: i.s * L, h: i.s * L / i.ar }; const px = i.s * L, lines = (i.txt || ' ').split('\n'); ctx.save(); ctx.font = fontOf(i, 100); const w = Math.max(...lines.map(l => ctx.measureText(l).width)) * px / 100; ctx.restore(); const pad = i.back === 'box' ? px * 0.5 : px * 0.16; return { w: Math.max(px * 0.5, w) + pad * 2, h: lines.length * px * 1.22 + pad * (i.back === 'box' ? 1.2 : 1), lines, px }; }
+function words(ctx, i, b) {
+  const { lines, px } = b, anti = against(i.color); ctx.font = fontOf(i, px); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (i.back === 'box') { ctx.fillStyle = anti; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, px * 0.25); else ctx.rect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.fill(); }
+  lines.forEach((l, n) => { const y = (n - (lines.length - 1) / 2) * px * 1.22; if (i.back === 'outline') { ctx.strokeStyle = anti; ctx.lineWidth = px * 0.13; ctx.lineJoin = 'round'; ctx.strokeText(l, 0, y); } if (i.back === 'shadow') { ctx.shadowColor = anti === '#ffffff' ? 'rgba(255,255,255,.9)' : 'rgba(0,0,0,.75)'; ctx.shadowBlur = px * 0.22; ctx.shadowOffsetY = px * 0.05; } ctx.fillStyle = i.color; ctx.fillText(l, 0, y); if (i.back === 'shadow') ctx.fillText(l, 0, y); ctx.shadowColor = 'transparent'; });
+}
+function path(ctx, i, P, L) {
+  ctx.strokeStyle = ctx.fillStyle = i.color; ctx.lineWidth = Math.max(0.6, i.t * L); ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
+  if (i.pts) { const p = i.pts.map(q => P(...q)); ctx.moveTo(...p[0]); if (p.length === 1) ctx.lineTo(p[0][0] + 0.01, p[0][1]); else { for (let n = 1; n < p.length - 1; n++) ctx.quadraticCurveTo(...p[n], (p[n][0] + p[n + 1][0]) / 2, (p[n][1] + p[n + 1][1]) / 2); ctx.lineTo(...p.at(-1)); } ctx.stroke(); return; }
+  const a = P(i.x1, i.y1), b = P(i.x2, i.y2); if (i.k === 'box') { ctx.lineJoin = 'miter'; ctx.strokeRect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])); return; } if (i.k === 'oval') { ctx.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(a[0] - b[0]) / 2, Math.abs(a[1] - b[1]) / 2, 0, 0, 7); ctx.stroke(); return; }
+  if (i.k === 'arrow') { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], s = Math.min(d, ctx.lineWidth * 4.2), e = [b[0] - u[0] * s * 0.8, b[1] - u[1] * s * 0.8]; ctx.moveTo(...a); ctx.lineTo(...e); ctx.stroke(); ctx.beginPath(); ctx.lineWidth *= 0.4; ctx.moveTo(...b); ctx.lineTo(b[0] - u[0] * s - u[1] * s * 0.55, b[1] - u[1] * s + u[0] * s * 0.55); ctx.lineTo(b[0] - u[0] * s + u[1] * s * 0.55, b[1] - u[1] * s - u[0] * s * 0.55); ctx.closePath(); ctx.fill(); ctx.stroke(); return; }
+  ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+}
+/** Averages the photo over large squares, so that nothing can be read back, and draws them as squares or softly. */
+function cover(ctx, i, src, r, o, P) {
+  const a = P(i.x1, i.y1), b = P(i.x2, i.y2), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.max(1, Math.abs(a[0] - b[0])), h = Math.max(1, Math.abs(a[1] - b[1])), L = longOf(o.crop, o.W, o.H); ctx.save(); ctx.beginPath(); if (i.round) ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7); else ctx.rect(x, y, w, h); ctx.clip();
+  if (i.fx === 'solid') { ctx.fillStyle = i.color; ctx.fillRect(x, y, w, h); ctx.restore(); return; }
+  const soft = i.fx === 'blur', cell = Math.max(Math.min(w, h) / 6, L * 0.014) / (soft ? 2 : 1), n = Math.max(1, Math.min(160, Math.round(w / cell))), m = Math.max(1, Math.min(160, Math.round(h / cell))), k = 6, c = canvas(n * k, m * k), q = pen(c, true), W = o.W * n * k / w, H = o.H * m * k / h, win = { x: Math.round((x + o.win.x) * n * k / w), y: Math.round((y + o.win.y) * m * k / h), w: n * k, h: m * k };
+  photo(q, src, { ...r, tone: { ...r.tone, sharp: 0 } }, { crop: o.crop, W, H, win }); const d = q.getImageData(0, 0, n * k, m * k).data, ch = [0, 1, 2, 3].map(() => new Float32Array(n * m)); for (let Y = 0; Y < m * k; Y++) for (let X = 0; X < n * k; X++) { const s = ((Y / k) | 0) * n + ((X / k) | 0), p = (Y * n * k + X) * 4, f = d[p + 3] / 255; ch[3][s] += f; for (let z = 0; z < 3; z++) ch[z][s] += d[p + z] * f; }
+  const f = ch.map(v => (soft ? soften(soften(v, n, m, 1), n, m, 1) : v)), t = canvas(n, m), g = pen(t), e = g.createImageData(n, m); for (let s = 0; s < n * m; s++) { const v = f[3][s] || 1; for (let z = 0; z < 3; z++) e.data[s * 4 + z] = f[z][s] / v; e.data[s * 4 + 3] = f[3][s] > 0.01 ? 255 : 0; } g.putImageData(e, 0, 0); ctx.imageSmoothingEnabled = soft; ctx.imageSmoothingQuality = 'high'; if (soft) { ctx.drawImage(t, 0, 0, 1, m, x - w / n, y, w * 2 / n, h); ctx.drawImage(t, 0, 0, n, m, x, y, w, h); } else ctx.drawImage(t, x, y, w, h); ctx.restore();
+}
+/** Everything on the photo. pics: Map of id -> picture. */
+export function things(ctx, src, r, { crop = r.crop, W, H, win = { x: 0, y: 0, w: W, h: H }, pics, taken = '', stamp = true }) {
+  const P = (x, y) => [(x - crop.x) / crop.w * W - win.x, (y - crop.y) / crop.h * H - win.y], L = longOf(crop, W, H);
+  for (const i of r.items) {
+    if (i.k === 'cover') { cover(ctx, i, src, r, { crop, W, H, win }, P); continue; } ctx.save(); if (i.k !== 'text' && i.k !== 'pic') { if (i.k === 'mark') { ctx.globalCompositeOperation = 'multiply'; } path(ctx, i, P, L); ctx.restore(); continue; }
+    const img = i.k === 'pic' ? pics?.get(i.pic) : null, b = sizeOf(ctx, i, L), at = P(i.x, i.y), draw = x => { if (i.k === 'pic') { if (img) { x.imageSmoothingQuality = 'high'; x.drawImage(img, -b.w / 2, -b.h / 2, b.w, b.h); } } else words(x, i, b); };
+    if (i.op < 100 || i.tile) { const k = Math.min(1, 2400 / Math.max(b.w, b.h)), c = canvas(b.w * k + 2, b.h * k + 2), x = pen(c); x.translate(c.width / 2, c.height / 2); x.scale(k, k); draw(x); ctx.globalAlpha = i.op / 100; const put = () => ctx.drawImage(c, -c.width / 2 / k, -c.height / 2 / k, c.width / k, c.height / k); ctx.translate(...at); ctx.rotate(i.a * Math.PI / 180); if (!i.tile) put(); else { const X = b.w * 1.35 + L * 0.02, Y = b.h * 2.1 + L * 0.02, far = Math.hypot(W, H), nx = Math.min(60, Math.ceil(far / X)), ny = Math.min(60, Math.ceil(far / Y)); for (let v = -ny; v <= ny; v++) for (let u = -nx; u <= nx; u++) { ctx.save(); ctx.translate((u + (v % 2 ? 0.5 : 0)) * X, v * Y); put(); ctx.restore(); } } } else { ctx.translate(...at); ctx.rotate(i.a * Math.PI / 180); draw(ctx); } ctx.restore();
+  }
+  if (stamp && r.stamp.on) date(ctx, r.stamp, stampText(r.stamp, taken), W, H, win);
+}
+// the seven bars of a camera's date digits
+const BARS = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' }, LINE = { a: [0, 0, 1, 0], b: [1, 0, 1, 1], c: [1, 1, 1, 2], d: [0, 2, 1, 2], e: [0, 1, 0, 2], f: [0, 0, 0, 1], g: [0, 1, 1, 1] };
+function date(ctx, s, text, W, H, win) {
+  if (!text) return; let px = s.size / 100 * Math.min(W, H) * 1.15; ctx.save(); const film = s.style === 'film', face = `700 100px ${film ? FONTS.mono : FONTS.sans}`, wide = c => (film && BARS[c] ? 0.62 : film && ".:'".includes(c) ? 0.28 : film && c === ' ' ? 0.34 : ctx.measureText(c).width / 100); ctx.font = face; let w = film ? [...text].reduce((n, c) => n + wide(c), 0) : ctx.measureText(text).width / 100; const m = Math.min(W, H) * 0.035 + px * 0.2, room = W - m * 2; if (w * px > room) px = room / w; w *= px;
+  const right = /r/.test(s.pos), x0 = (s.pos === 'b' ? (W - w) / 2 : right ? W - m - w : m) - win.x, y = (/^t/.test(s.pos) ? m + px * 0.4 : H - m - px * 0.4) - win.y;
+  if (s.style === 'box') { const b = px * 0.35; ctx.fillStyle = against(s.color); ctx.globalAlpha = 0.72; ctx.fillRect(x0 - b, y - px * 0.62, w + b * 2, px * 1.24); ctx.globalAlpha = 1; } ctx.fillStyle = ctx.strokeStyle = s.color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `700 ${px}px ${film ? FONTS.mono : FONTS.sans}`; ctx.shadowColor = film ? s.color : s.style === 'plain' ? (against(s.color) === '#ffffff' ? 'rgba(255,255,255,.9)' : 'rgba(0,0,0,.8)') : 'transparent'; ctx.shadowBlur = px * (film ? 0.25 : 0.18);
+  if (!film) { ctx.fillText(text, x0, y); ctx.restore(); return; } let x = x0; const sx = px * 0.36, sy = px * 0.36; ctx.lineWidth = px * 0.1; ctx.lineCap = 'round'; const g = px * 0.045;
+  for (const c of text) { const a = x + px * 0.13, t = y - sy; if (BARS[c]) { ctx.beginPath(); for (const n of BARS[c]) { const [p, q, u, v] = LINE[n], h = q === v; ctx.moveTo(a + p * sx + (h ? g : 0), t + q * sy + (h ? 0 : g)); ctx.lineTo(a + u * sx - (h ? g : 0), t + v * sy - (h ? 0 : g)); } ctx.stroke(); } else if (c === "'") { ctx.beginPath(); ctx.moveTo(x + px * 0.14, t); ctx.lineTo(x + px * 0.14, t + sy * 0.55); ctx.stroke(); } else if (c === '.' || c === ':') { for (const v of c === '.' ? [2] : [0.6, 1.5]) { ctx.beginPath(); ctx.arc(x + px * 0.14, t + v * sy, px * 0.065, 0, 7); ctx.fill(); } } else if (c !== ' ') ctx.fillText(c, x, y); x += wide(c) * px; } ctx.restore();
+}
+/** The finished picture, W x H dots, made in strips so that large photos fit in memory. after: runs between the strips. */
+export async function whole(src, r, W, H, more, after = async () => {}) { const out = canvas(W, H), x = pen(out), strip = Math.max(64, Math.min(H, Math.floor(1.5e6 / W))); if (more.fill) { x.fillStyle = more.fill; x.fillRect(0, 0, W, H); } for (let y = 0; y < H; y += strip) { const top = Math.max(0, y - 2), end = Math.min(H, y + strip + 2), c = canvas(W, end - top), q = pen(c, true); photo(q, src, r, { W, H, win: { x: 0, y: top, w: W, h: end - top } }); const h = Math.min(strip, H - y); x.drawImage(c, 0, y - top, W, h, 0, y, W, h); c.width = 0; await after((y + h) / H); } things(x, src, r, { W, H, ...more }); return out; }
+

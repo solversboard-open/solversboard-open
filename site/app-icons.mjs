@@ -64,6 +64,7 @@ const byApp = {
   'photo-collage-maker': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M12 9h9M3 14h9"/>',
   'teleprompter': '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8.500h10M7 12.500h6"/>',
   'video-trimmer': '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8.500 3v18M15.500 3v18"/>',
+  'photo-editor': '<path d="M20 11.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7.500"/><path d="M3.500 17.500l5-5.500 4 4"/><path d="M12.500 12.500l.7-3.200L19 3.500a1.750 1.750 0 0 1 2.500 2.500l-5.800 5.800z"/>',
   'photo-privacy-cleaner': '<path d="M12 21.500s7-6.300 7-11.700A7 7 0 0 0 5 9.800c0 5.400 7 11.700 7 11.700z"/><path d="M4 3l16 17"/>',
   'pdf-form-filler': '<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M7.500 8h4M7.500 12h3"/><path d="M11.500 15.500l.8-3.300L19.500 5a1.700 1.700 0 0 1 2.400 2.400l-7.200 7.200z"/>',
   'gpa-calculator': '<path d="M2.500 9 12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c3 2.500 8 2.500 11 0v-5M21.500 9v5"/>',

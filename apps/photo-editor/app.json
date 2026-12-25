@@ -1,0 +1,14 @@
+{
+  "slug": "photo-editor",
+  "name": "Photo Editor",
+  "tagline": "Crop, improve, write on, repair and compare photos",
+  "description": "Crop, turn and straighten photos, set light and colour, add text, a logo or the date, draw arrows, hide a face or number plate, and repair small spots. Do the same for up to 60 photos at once. Also reads colour codes, finds the differences between two pictures and shows how colour-blind people see them.",
+  "category": "image-processing",
+  "tags": ["photo-editor", "crop", "date-stamp", "watermark", "color-picker", "palette", "compare", "color-blind", "retouch", "filters"],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": ["browser"],
+  "offline": true,
+  "network": "none"
+}
