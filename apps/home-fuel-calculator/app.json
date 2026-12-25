@@ -1,0 +1,27 @@
+{
+  "slug": "home-fuel-calculator",
+  "name": "Home and Fuel Calculator",
+  "tagline": "Electricity, generator, paint and journey costs",
+  "description": "Work out what your appliances cost to run and what uses the most, how long prepaid units last, which generator, inverter, batteries and solar panels you need for power cuts, how much paint to buy and in which cans, and what a journey costs for each person.",
+  "category": "everyday-utilities",
+  "tags": [
+    "electricity",
+    "appliances",
+    "generator",
+    "inverter",
+    "battery",
+    "solar",
+    "paint",
+    "fuel",
+    "travel-cost",
+    "calculator"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
