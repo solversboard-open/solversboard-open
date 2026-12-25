@@ -42,6 +42,7 @@ const byApp = {
   'audio-cutter': '<path d="M3.5 10v4M6.4 6.5v11M9.2 9v6M14.8 9v6M17.6 6.5v11M20.5 10v4"/><path d="M12 3v2.2M12 8.4v2.2M12 13.6v2.2M12 18.8V21"/>',
   'school-timetable-maker': '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M8.5 9v11"/><path d="M11.8 14.6l2 2 3.6-4"/>',
   'building-materials-calculator': '<path d="M3 20V9h12v11zM3 14.500h12M9 9v5.500M6.500 14.500V20M11.500 14.500V20"/><path d="M10 5.500V3h11v17M18 3v2.500"/>',
+  'one-page-website-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h4M7 16.500h4"/><rect x="14" y="12.500" width="4" height="4"/>',
   'health-record-book': '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 12.500h2.500l1.500-4 2.500 7 1.500-3h1.500"/>',
   'fees-dues-register': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h3M9.5 15l1.5 1.5 3.5-3.5"/>',
   'travel-planner': '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V3.5h6V7M9 11v5M15 11v5M8 20v1.5M16 20v1.5"/>',

@@ -1,0 +1,27 @@
+{
+  "slug": "one-page-website-maker",
+  "name": "One-Page Website Maker",
+  "tagline": "A simple website in one file, and an email signature",
+  "description": "Make a one-page website for a small business, a person, an event or a club. Start from a finished page, change the words, photos and colours, and see it on a phone and a computer as you go. Save it as files that you can put on any host, with working buttons for WhatsApp, calls and maps. A matching e-mail signature is included. We don't host the page, and nothing you type leaves your device.",
+  "category": "creative-design",
+  "tags": [
+    "website",
+    "web-page",
+    "landing-page",
+    "portfolio",
+    "small-business",
+    "event",
+    "email-signature",
+    "links",
+    "whatsapp",
+    "html"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
