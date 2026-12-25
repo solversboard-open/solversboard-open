@@ -1,5 +1,4 @@
 [
-  {"slug": "meeting-minutes-maker", "name": "Meeting Minutes Maker", "tagline": "Notes, decisions and actions as PDF or Word", "category": "business"},
   {"slug": "job-application-tracker", "name": "Job Application Tracker", "tagline": "Applications, interviews and work experience", "category": "productivity"},
   {"slug": "travel-planner", "name": "Travel Planner", "tagline": "Packing, budget, day plan and documents", "category": "everyday-utilities"}
 ]

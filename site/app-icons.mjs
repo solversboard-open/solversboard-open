@@ -37,6 +37,7 @@ const byApp = {
   'file-locker': '<path d="M12.500 21H6a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 6 3h7l5 5v2"/><path d="M13 3v5h5"/><rect x="13" y="15.500" width="7.500" height="5.500" rx="1"/><path d="M14.800 15.500V14a2 2 0 0 1 4 0v1.500"/>',
   'sales-register': '<path d="M7 9.500V4.500A1.500 1.500 0 0 1 8.500 3h7A1.500 1.500 0 0 1 17 4.500v5"/><path d="M10 6.300h4"/><path d="M5.500 9.500h13l2 7.500h-17z"/><path d="M3.500 17v2.500A1.500 1.500 0 0 0 5 21h14a1.500 1.500 0 0 0 1.500-1.500V17"/><path d="M8.500 13.200h.01M12 13.200h.01M15.500 13.200h.01"/>',
   'practice-sheets': '<path d="M3 5h18M3 19h18"/><path d="M3 12h2.500M8 12h1M20 12h1" /><path d="M10 19l4-14 4 14M11.500 14h5"/>',
+  'meeting-minutes-maker': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5h6v3H9zM8.5 11l1.2 1.2L12 10M14 11h2M8.5 16l1.2 1.2L12 15M14 16h2"/>',
   'typing-trainer': '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9.5 14h5"/>',
   'kitchen-planner': '<path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7z"/><path d="M2.500 12.500H5M19 12.500h2.500M4 10h16"/><path d="M9 3.500c-1 1.200 1 2 0 3.500M13 3.500c-1 1.200 1 2 0 3.500"/>',
   'tournament-maker': '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5.500H4V7a3 3 0 0 0 3.300 3M17 5.500h3V7a3 3 0 0 1-3.300 3"/><path d="M12 14v3.500M8 20.500h8M9.500 20.500c0-1.800 1-3 2.500-3s2.500 1.200 2.500 3"/>',
