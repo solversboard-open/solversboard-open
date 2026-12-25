@@ -1,0 +1,27 @@
+{
+  "slug": "customer-order-book",
+  "name": "Customer Order Book",
+  "tagline": "Orders, measurements, deposits and collection dates",
+  "description": "For tailors, bakers, caterers, printers, repairers and laundries. Write down each order with items, prices, photos, measurements and the day it must be ready. See what is due today, what is late, what is ready to collect and who still owes. Take deposits, send slips and ready-made messages, print job tickets, tags and work lists. Everything stays on your device.",
+  "category": "business",
+  "tags": [
+    "orders",
+    "tailor",
+    "measurements",
+    "baker",
+    "caterer",
+    "repair",
+    "deposit",
+    "customers",
+    "small-business",
+    "receipt"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
