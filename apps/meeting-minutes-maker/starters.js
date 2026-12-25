@@ -8,3 +8,9 @@ export const STARTERS = [
   { id: 'school', name: 'Parents and teachers', items: [['Welcome', 5], ['Minutes of the last meeting', 5], ['Report of the head teacher', 15], ['Money and fees', 15], ['School projects', 20], ['Questions from parents', 20], ['Any other business', 5]] },
   { id: 'two', name: 'Talk between two people', items: [['How things are going', 10], ['What went well', 5], ['What is in the way', 10], ['Goals until next time', 10]] },
 ];
+// Beginnings of lines that often come back in minutes.
+export const PHRASES = {
+  note: ['The chair opened the meeting and welcomed everyone.', 'The chair thanked everyone for coming.', 'The minutes of the last meeting were read.', 'The minutes were approved without changes.', 'The minutes were approved with these changes: ', 'The treasurer reported that ', 'The secretary reported that ', 'The members discussed ', 'Members asked about ', 'It was explained that ', 'There was no other business.', 'No questions were asked.', 'The report was accepted.', 'Work has started on ', 'Work has not started on '],
+  decision: ['The meeting agreed to ', 'The meeting decided not to ', 'The report was accepted.', 'The budget was approved.', 'The matter is put off until the next meeting.', 'The fee stays the same.', 'The fee changes to '],
+  action: ['Everyone to '], vote: ['Accept the report', 'Accept the accounts', 'Approve the budget'], private: [],
+};

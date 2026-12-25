@@ -1,17 +1,23 @@
 // What each paper says, as a list of blocks: the PDF, the Word file, the message and the copied page all come from this.
 // Blocks are those of docs.js, with extras for print: tone (a pale box), cols (widths of a table), tall (height of its rows), small.
 import { quorum, outcome, clockOf, came, entriesOf, byPerson, planned, length } from './logic.js';
-export const PAPERSOF = ['minutes', 'agenda', 'actions', 'sign'];
-export const canMake = (which, m) => (which === 'minutes' ? m.items.length > 0 || m.people.length > 0 : which === 'agenda' ? m.items.length > 0 : which === 'actions' ? entriesOf(m).some(e => e.kind === 'action') || m.before.some(b => !b.done) : true);
-/** o: { t, day, short, time, num, table, signatures, absent, bullets } */
+import { keyPoints } from './short.js';
+export const PAPERSOF = ['minutes', 'summary', 'agenda', 'actions', 'sign'];
+export const canMake = (which, m) => (which === 'summary' ? entriesOf(m).some(e => e.kind !== 'private') : which === 'minutes' ? m.items.length > 0 || m.people.length > 0 : which === 'agenda' ? m.items.length > 0 : which === 'actions' ? entriesOf(m).some(e => e.kind === 'action') || m.before.some(b => !b.done) : true);
+/** o: { t, day, short, time, num, table, signatures, absent, bullets, top: summary on top of the minutes, points: how many key points } */
 export function compose(which, m, o) {
   const { t, day, short, time, num } = o, out = [], b = s => ({ text: s, b: true }), p = (...c) => ({ t: 'p', c: c.map(x => (typeof x === 'string' ? { text: x } : x)) }), h = (level, s) => out.push({ t: 'h', level, c: [{ text: s }] }), lines = s => s.split('\n').flatMap((x, i) => [...(i ? [{ br: true }] : []), { text: x }]), cell = s => (s ? lines(s) : []), table = (head, rows, cols, more = {}) => out.push({ t: 'table', head: true, cols, rows: [head, ...rows].map(r => r.map(cell)), ...more }), title = m.title.trim() || t('noTitle');
   const facts = list => { const l = list.filter(x => x[1]); if (l.length) out.push({ t: 'p', c: l.flatMap(([k, v], i) => [...(i ? [{ br: true }] : []), b(t(k) + ': '), { text: v }]) }); }, span = m.from ? time(m.from) + (which === 'minutes' && m.to ? ' – ' + time(m.to) : '') : '';
-  h(1, which === 'minutes' ? title : `${t(which === 'agenda' ? 'agenda' : which === 'sign' ? 'signTitle' : 'actionsTitle')}: ${title}`); if (m.group.trim()) out.push(p(b(m.group.trim())));
+  h(1, which === 'minutes' ? title : `${t(which === 'agenda' ? 'agenda' : which === 'sign' ? 'signTitle' : which === 'summary' ? 'summaryTitle' : 'actionsTitle')}: ${title}`); if (m.group.trim()) out.push(p(b(m.group.trim())));
   if (which === 'minutes') out.push({ ...p({ text: m.state === 'approved' ? (m.approved ? t('approvedOn', { d: day(m.approved) }) : t('approvedWord')) : t('draftNote'), i: true }), small: true });
-  facts([['date', m.date && day(m.date)], ['timeWord', span], ['place', m.place], ...(which === 'sign' ? [] : [['chair', m.chair], ['secretary', which === 'minutes' ? m.secretary : '']])]);
+  facts([['date', m.date && day(m.date)], ['timeWord', span], ['place', m.place], ...(which === 'sign' ? [] : [['chair', which === 'summary' ? '' : m.chair], ['secretary', which === 'minutes' ? m.secretary : '']])]);
   const status = a => (a.done ? t('doneWord') : t('openWord')), task = a => [a.text, a.who, a.due ? short(a.due) : ''];
+  const vote = e => { const r = outcome(e, came(m).length); return [e.yes !== null && e.no !== null ? t('counts', { a: num(e.yes), b: num(e.no), c: num(e.away ?? 0) }) : '', r ? t(r) + '.' : ''].filter(Boolean).join(' '); }, li = (...c) => out.push({ t: 'li', level: 0, ordered: false, c });
+  /** The short version: counted facts, decisions, votes, and sentences picked from the notes (short.js). */
+  const inShort = level => { const l = entriesOf(m), of = k => l.filter(e => e.kind === k), here = came(m).length, n = [[here, 'n_people'], [of('decision').length, 'n_decisions'], [of('vote').length, 'n_votes'], [of('action').length, 'n_actions']].filter(x => x[0]); if (n.length) out.push(p(n.map(([v, k]) => t(k, { n: num(v) })).join('  ·  '))); if (of('decision').length) { h(level, t('decided')); for (const e of of('decision')) li(...lines(e.text)); } if (of('vote').length) { h(level, t('voted')); for (const e of of('vote')) li(...lines(e.text), ...(vote(e) ? [b(` (${vote(e)})`)] : [])); } const k = keyPoints(m, o.points); if (k.length) { h(level, t('keyPoints')); for (const x of k) li(b(x.item + ': '), ...lines(x.text)); } };
+  if (which === 'summary') { inShort(2); const acts = l2(m); if (acts.length) { h(2, t('actionsTitle')); table([t('task'), t('who'), t('due')], acts.map(task), [5, 2.6, 1.7]); } if (m.next.date) out.push(p(b(t('nextMeeting') + ': '), [day(m.next.date), m.next.time && time(m.next.time), m.next.place].filter(Boolean).join(', '))); }
   if (which === 'minutes') {
+    if (o.top && entriesOf(m).some(e => e.kind !== 'private')) { h(2, t('inShort')); inShort(3); }
     const who = p2 => p2.name + ([p2.role, p2.note].filter(Boolean).length ? ` (${[p2.role, p2.note].filter(Boolean).join(', ')})` : ''), q = quorum(m), group = (k, states) => { const l = m.people.filter(x => states.includes(x.state)); if (l.length) out.push(p(b(`${t(k)} (${num(l.length)}): `), l.map(who).join('; '))); };
     if (m.people.some(x => x.state)) { h(2, t('whoCame')); group('s_present', ['present']); group('s_late', ['late']); group('s_online', ['online']); group('s_guest', ['guest']); group('s_apologies', ['apologies']); if (o.absent) group('s_absent', ['absent']); if (m.quorum) out.push(p(t(q.ok ? 'quorumYes' : 'quorumNo', { n: num(q.here), all: num(q.all), need: num(q.need) }))); }
     if (m.before.length) { h(2, t('beforeTitle')); table([t('task'), t('who'), t('due'), t('status')], m.before.map(x => [...task(x), status(x)]), [5, 2.4, 1.6, 1.3]); }
@@ -34,6 +40,7 @@ export function compose(which, m, o) {
   if (which === 'sign') { const rows = m.people.map((x, n) => [num(n + 1), x.name, x.role, '', '']), blank = Math.max(3, 18 - rows.length); for (let k = 0; k < blank; k++) rows.push([num(rows.length + 1), '', '', '', '']); table([t('no'), t('name'), t('role'), t('arrived'), t('signature')], rows, [0.6, 3.4, 2.2, 1.2, 2.8], { tall: 25 }); }
   return out;
 }
+const l2 = m => entriesOf(m).filter(e => e.kind === 'action');
 /** Text for a message: bold words between stars, as WhatsApp shows them. */
 export function toMessage(blocks) { const flat = c => c.map(x => (x.br ? '\n' : x.text)).join(''), star = c => c.map(x => { if (x.br) return '\n'; const m = x.b && /^(\s*)(.*?)(\s*)$/s.exec(x.text); return m && m[2] ? `${m[1]}*${m[2]}*${m[3]}` : x.text; }).join(''); let last = ''; const out = []; for (const k of blocks) { if (k.sign) continue; const s = k.t === 'h' ? `*${flat(k.c)}*` : k.t === 'table' ? k.rows.slice(1).map(r => '- ' + r.map(flat).filter(Boolean).join(' · ')).join('\n') : (k.t === 'li' ? '- ' : '') + star(k.c); if (out.length) out.push(k.t === 'li' && last === 'li' ? '\n' : (last === 'h' ? '\n' : '\n\n')); out.push(s); last = k.t; } return out.join('') + '\n'; }
 /** For Word: signature lines and tables without the extras it does not know. */
