@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1, 2 and 3 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. **Wave 4 (31 to 40) is proposed and waits for the owner's approval**; it is not in `site/roadmap.json` yet. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is being built: app 31 is done. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -59,7 +59,7 @@ Effort: S small, M medium, L large.
 | 29 | **Calendar Maker** | 098 Printable Calendar Designer, 094 Birthday and Anniversary Reminder | Printable calendars with your own holidays and birthdays, and a file for your calendar app. | S | PDF pages, calendar file |
 | 30 | **Event Planner** | 092 Event Seating Planner, 099 Wedding and Event Budget Planner | Guests, seating, vendors and budget. | M | saved data |
 
-## Wave 4 (proposed)
+## Wave 4
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|

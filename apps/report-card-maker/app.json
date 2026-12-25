@@ -1,0 +1,27 @@
+{
+  "slug": "report-card-maker",
+  "name": "School Report Card Maker",
+  "tagline": "Report cards from class scores",
+  "description": "Turn test and exam scores into printed report cards: totals, grades, places, comments, attendance and behaviour for a whole class. Teachers can fill in Excel score sheets. Adds earlier terms for the year average, and prints a broadsheet, places and subject results.",
+  "category": "education",
+  "tags": [
+    "report-card",
+    "school",
+    "grades",
+    "results",
+    "broadsheet",
+    "teachers",
+    "scores",
+    "class-position",
+    "marksheet",
+    "exam"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
