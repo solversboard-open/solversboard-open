@@ -1,5 +1,4 @@
 [
-  {"slug": "kitchen-planner", "name": "Kitchen Planner", "tagline": "Recipes, meals and shopping lists", "category": "everyday-utilities"},
   {"slug": "typing-trainer", "name": "Typing Trainer", "tagline": "Learn to type faster with fewer mistakes", "category": "education"},
   {"slug": "meeting-minutes-maker", "name": "Meeting Minutes Maker", "tagline": "Notes, decisions and actions as PDF or Word", "category": "business"},
   {"slug": "job-application-tracker", "name": "Job Application Tracker", "tagline": "Applications, interviews and work experience", "category": "productivity"},

@@ -1,0 +1,27 @@
+{
+  "slug": "kitchen-planner",
+  "name": "Kitchen Planner",
+  "tagline": "Recipes, meals and shopping lists",
+  "description": "Keep your recipes and cook them for any number of people. Plan the week, and the shopping list writes itself: amounts added up, what you have at home taken off, sorted by aisle, with costs. Best-before dates show what to use first and which recipes use it. Prints recipes, week plans and lists.",
+  "category": "everyday-utilities",
+  "tags": [
+    "recipes",
+    "meal-plan",
+    "shopping-list",
+    "grocery",
+    "cooking",
+    "kitchen",
+    "expiry",
+    "portions",
+    "food",
+    "cookbook"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
