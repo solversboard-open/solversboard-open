@@ -1,0 +1,27 @@
+{
+  "slug": "poster-maker",
+  "name": "Letterhead and Poster Maker",
+  "tagline": "Letterheads, notices and posters",
+  "description": "Type the words and get a finished page: a letterhead with your letter (PDF or a Word file to type in), notices, posters, lost and found with strips to tear off, and signs. Ready-made words to start from, your logo and pictures, QR code, phone sizes, several on a sheet or one large poster from many sheets.",
+  "category": "creative-design",
+  "tags": [
+    "letterhead",
+    "poster",
+    "flyer",
+    "notice",
+    "sign",
+    "lost-pet",
+    "for-sale",
+    "letter",
+    "word",
+    "print"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

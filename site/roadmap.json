@@ -1,5 +1,4 @@
 [
-  {"slug": "poster-maker", "name": "Letterhead and Poster Maker", "tagline": "Letterheads, notices and posters", "category": "creative-design"},
   {"slug": "tournament-maker", "name": "Tournament Maker", "tagline": "Brackets, fixtures and league tables", "category": "everyday-utilities"},
   {"slug": "kitchen-planner", "name": "Kitchen Planner", "tagline": "Recipes, meals and shopping lists", "category": "everyday-utilities"},
   {"slug": "typing-trainer", "name": "Typing Trainer", "tagline": "Learn to type faster with fewer mistakes", "category": "education"},

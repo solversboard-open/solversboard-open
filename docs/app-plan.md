@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is being built: apps 31 to 33 are done. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 4 approved by the owner**, built in this order; unbuilt apps are in `site/roadmap.json`. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is being built: apps 31 to 34 are done. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
