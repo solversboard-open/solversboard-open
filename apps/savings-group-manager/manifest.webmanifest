@@ -1,0 +1,21 @@
+{
+  "name": "Savings Group Manager · SolversBoard Open",
+  "short_name": "Savings Group",
+  "description": "Keep the book of a savings group: ajo, esusu, susu, chama, tanda or a savings club. See who has paid and whose turn it is, draw lots, add fines and loans, share out savings and gains to the last coin, and print statements, a payment table and rules to sign.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

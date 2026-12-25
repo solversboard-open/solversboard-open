@@ -1,5 +1,4 @@
 [
-  {"slug": "savings-group-manager", "name": "Savings Group Manager", "tagline": "Who has paid and whose turn it is", "category": "personal-finance"},
   {"slug": "home-fuel-calculator", "name": "Home and Fuel Calculator", "tagline": "Electricity, generator, paint and journey costs", "category": "everyday-utilities"},
   {"slug": "poster-maker", "name": "Letterhead and Poster Maker", "tagline": "Letterheads, notices and posters", "category": "creative-design"},
   {"slug": "tournament-maker", "name": "Tournament Maker", "tagline": "Brackets, fixtures and league tables", "category": "everyday-utilities"},

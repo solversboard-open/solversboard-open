@@ -1,0 +1,27 @@
+{
+  "slug": "savings-group-manager",
+  "name": "Savings Group Manager",
+  "tagline": "Who has paid and whose turn it is",
+  "description": "Keep the book of a savings group: ajo, esusu, susu, chama, tanda or a savings club. See who has paid and whose turn it is, draw lots, add fines and loans, share out savings and gains to the last coin, and print statements, a payment table and rules to sign.",
+  "category": "personal-finance",
+  "tags": [
+    "savings",
+    "ajo",
+    "esusu",
+    "susu",
+    "chama",
+    "cooperative",
+    "rotating-savings",
+    "loans",
+    "contributions",
+    "ledger"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
