@@ -38,7 +38,7 @@ export async function chooseEncoder(p, format) {
 
 export const VIDEO_COLOR = { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: false };
 /** One run through the whole film. Returns { packets, times, keys, setup, color }. */
-async function recode(m, src, p, config, turns, { progress, stopped }) {
+async function recode(m, src, p, config, turns, { progress, stopped, paint }) {
   const out = { packets: [], times: [], keys: [], setup: null, color: null, last: 0 }, note = bell(), keep = makePicker(p.fps < src.fps * 0.98 ? p.fps : 0, src.fps), shown = new Map(); let failed = null, lastKey = -Infinity, canvas = null, pen = null;
   const enc = new VideoEncoder({ error: e => { failed ??= e; note.ring(); }, output: (chunk, meta) => {
     const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); out.packets.push(b); out.times.push(chunk.timestamp); out.keys.push(chunk.type === 'key'); const c = meta?.decoderConfig;
@@ -49,10 +49,12 @@ async function recode(m, src, p, config, turns, { progress, stopped }) {
       const at = f.timestamp / 1e6; if (failed || !shown.has(f.timestamp) || !keep(at)) return;
       const hdr = ['pq', 'hlg', 'smpte2084', 'arib-std-b67'].includes(f.colorSpace?.transfer) || /P1[02]/.test(f.format ?? '');
       let g = f;
-      if (hdr || turns || f.visibleRect.width !== p.w || f.visibleRect.height !== p.h) {
+      if (hdr || turns || paint || f.visibleRect.width !== p.w || f.visibleRect.height !== p.h) {
         if (!canvas) { canvas = new OffscreenCanvas(p.w, p.h); pen = canvas.getContext('2d', { alpha: false }); pen.imageSmoothingQuality = 'high'; }
         pen.setTransform(1, 0, 0, 1, 0, 0); if (turns) { pen.translate(p.w / 2, p.h / 2); pen.rotate(turns * Math.PI / 2); pen.translate(-(turns % 2 ? p.h : p.w) / 2, -(turns % 2 ? p.w : p.h) / 2); }
-        pen.drawImage(f, 0, 0, turns % 2 ? p.h : p.w, turns % 2 ? p.w : p.h); // Converted here, because browsers disagree about the colour range of a canvas.
+        pen.drawImage(f, 0, 0, turns % 2 ? p.h : p.w, turns % 2 ? p.w : p.h);
+        if (paint) { pen.setTransform(1, 0, 0, 1, 0, 0); paint(pen, at, p.w, p.h); }
+        // Converted here, because browsers disagree about the colour range of a canvas.
         g = new VideoFrame(toVideoColor(pen.getImageData(0, 0, p.w, p.h).data, p.w, p.h), { format: 'I420', codedWidth: p.w, codedHeight: p.h, timestamp: f.timestamp, colorSpace: VIDEO_COLOR });
       }
       const key = at - lastKey >= 5; if (key) lastKey = at;
@@ -125,7 +127,7 @@ async function write(m, src, p, v, sound, opts) {
   return writeMp4({ mvhd: m.kind === 'mp4' ? m.mvhd : null, scale, tracks }, 'video/mp4');
 }
 
-/** Compresses. hooks: { progress(0..1, step text), stopped() }. Returns { blob, w, h, opus, tries }. */
+/** Compresses. hooks: { progress(0..1, step text), stopped(), paint(pen, seconds, w, h) draws on every picture (optional) }. Returns { blob, w, h, opus, tries }. */
 export async function compress(m, src, opts, hooks) {
   const turns = opts.format === 'webm' ? src.turns : 0, seen = turns % 2 ? { ...src, w: src.h, h: src.w } : src;      // WebM has no place to store a turn, so the pictures are turned
   let p = plan(seen, opts, soundRate(src, opts)); if (!p) throw new Friendly('This video is too long to fit in that size. Choose a larger size.');
@@ -136,7 +138,7 @@ export async function compress(m, src, opts, hooks) {
   let best = null;
   for (let round = 0, pick = 0; round < 4;) {
     let v; const step = round ? `Adjusting to fit the size, round ${round + 1}` : 'Compressing';
-    try { v = await recode(m, src, p, { ...choices[pick], bitrate: p.rate }, turns, { stopped: hooks.stopped, progress: x => hooks.progress(x, step) }); }
+    try { v = await recode(m, src, p, { ...choices[pick], bitrate: p.rate }, turns, { stopped: hooks.stopped, paint: hooks.paint, progress: x => hooks.progress(x, step) }); }
     catch (e) { if (e instanceof Stopped || ++pick >= choices.length) throw e; console.warn(e); continue; }              // some hardware says yes and then fails: try the next way
     v.config = choices[pick]; const blob = await write(m, src, p, v, sound, opts), done = { blob, w: src.turns % 2 && !turns ? p.h : p.w, h: src.turns % 2 && !turns ? p.w : p.h, opus: sound?.made?.codec === 'opus' || sound?.copy?.codec === 'Opus', tries: round + 1 };
     if (opts.quality !== 'fit') return done;

@@ -1,0 +1,27 @@
+{
+  "slug": "subtitle-maker",
+  "name": "Subtitle Maker and Fixer",
+  "tagline": "Type subtitles and correct their timing",
+  "description": "Type subtitles while a video plays, or repair an existing file: move and stretch the times, find the right time from the sound, tap along, two languages. Saves SRT and VTT, or a video with the subtitles in it.",
+  "category": "video-processing",
+  "tags": [
+    "subtitles",
+    "captions",
+    "srt",
+    "vtt",
+    "video",
+    "sync",
+    "translate",
+    "burn-in",
+    "lyrics",
+    "accessibility"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
