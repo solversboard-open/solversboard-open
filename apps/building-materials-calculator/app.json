@@ -1,0 +1,27 @@
+{
+  "slug": "building-materials-calculator",
+  "name": "Building Materials Calculator",
+  "tagline": "Blocks, cement, rods, tiles and roofing with costs",
+  "description": "Work out what a building or a room needs: blocks or bricks, cement, sand and stone, concrete, iron rods with a cutting plan, plaster, tiles, paving, roofing sheets, ceiling boards and paint. Type a few measurements, or enter the size of a house and get all the usual parts. Everything is added up into one shopping list with your own prices, workmanship and what you have bought already. It gives amounts only: how thick and how strong is for an engineer.",
+  "category": "engineering",
+  "tags": [
+    "building",
+    "construction",
+    "cement",
+    "concrete",
+    "blocks",
+    "roofing",
+    "tiles",
+    "estimate",
+    "rebar",
+    "materials"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

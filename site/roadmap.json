@@ -1,5 +1,4 @@
 [
-  {"slug": "building-materials-calculator", "name": "Building Materials Calculator", "tagline": "Blocks, cement, rods, tiles and roofing with costs", "category": "engineering"},
   {"slug": "health-record-book", "name": "Health Record Book", "tagline": "Blood pressure, sugar, medicines and vaccinations", "category": "everyday-utilities"},
   {"slug": "one-page-website-maker", "name": "One-Page Website Maker", "tagline": "A simple website in one file, and an email signature", "category": "creative-design"},
   {"slug": "subtitle-maker", "name": "Subtitle Maker and Fixer", "tagline": "Type subtitles and correct their timing", "category": "video-processing"}
