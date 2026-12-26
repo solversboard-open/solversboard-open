@@ -1,0 +1,20 @@
+{
+  "files": {
+    "pdf.min.js": {
+      "name": "pdf.js",
+      "version": "3.11.174",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/pdfjs-dist",
+      "sha256": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
+      "why": "Turn the pages of a PDF, such as exported PowerPoint slides, into pictures to show"
+    },
+    "pdf.worker.min.js": {
+      "name": "pdf.js worker",
+      "version": "3.11.174",
+      "license": "Apache-2.0",
+      "source": "https://www.npmjs.com/package/pdfjs-dist",
+      "sha256": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
+      "why": "Background worker for pdf.js"
+    }
+  }
+}
