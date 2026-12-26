@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-file-converter-v0.1.0';
+const CACHE = 'sb-open-file-converter-v0.1.1';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'convert.js', 'formats.js', 'docs.js', 'sheets.js', 'xml.js', 'zip.js', 'compress.js', 'plan.js', 'bytes.js', 'mp4.js', 'webm.js', 'media.js', 'encode.js', 'open.css', 'manifest.webmanifest', 'vendor/lame.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

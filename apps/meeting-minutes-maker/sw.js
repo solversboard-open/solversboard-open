@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-meeting-minutes-maker-v0.2.0';
+const CACHE = 'sb-open-meeting-minutes-maker-v0.2.1';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'read.js', 'content.js', 'starters.js', 'sound.js', 'short.js', 'fill.js', 'spot.js', 'sheet.js', 'words.js', 'keep.js', 'docs.js', 'zip.js', 'xml.js', 'paper.js', 'type.js', 'font.js', 'bytes.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

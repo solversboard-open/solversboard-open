@@ -1,1 +1,11 @@
-[]
+[
+  {"slug": "payroll-maker", "name": "Payroll and Payslip Maker", "tagline": "Pay, deductions and payslips for a small team", "category": "business"},
+  {"slug": "song-presenter", "name": "Song and Slide Presenter", "tagline": "Song words and announcements on a big screen", "category": "creative-design"},
+  {"slug": "survey-kit", "name": "Survey and Statistics Kit", "tagline": "Questionnaires, tables, charts and tests in plain words", "category": "data-science"},
+  {"slug": "list-cleaner", "name": "List and Spreadsheet Cleaner", "tagline": "Join, compare and repair lists and Excel files", "category": "data-science"},
+  {"slug": "citation-maker", "name": "Reference and Citation Maker", "tagline": "Reference lists in APA, MLA, Chicago and Harvard", "category": "academic-research"},
+  {"slug": "farm-record-book", "name": "Farm Record Book", "tagline": "Crops, animals, costs, harvests and profit", "category": "business"},
+  {"slug": "equipment-register", "name": "Belongings and Equipment Register", "tagline": "What you own, where it is and who borrowed it", "category": "everyday-utilities"},
+  {"slug": "cycle-calendar", "name": "Cycle and Pregnancy Calendar", "tagline": "A private calendar that stays on your device", "category": "everyday-utilities"},
+  {"slug": "name-picker", "name": "Name Picker, Groups and Scoreboard", "tagline": "Fair picks, balanced groups, prize draws and scores", "category": "everyday-utilities"}
+]

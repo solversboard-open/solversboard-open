@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-exam-maker-v0.1.0';
+const CACHE = 'sb-open-exam-maker-v0.1.1';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'form.js', 'see.js', 'read.js', 'sheet.js', 'starters.js', 'store.js', 'words.js', 'keep.js', 'paper.js', 'font.js', 'bytes.js', 'docs.js', 'sheets.js', 'zip.js', 'xml.js', 'vendor/noto-sans.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

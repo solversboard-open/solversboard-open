@@ -1,0 +1,27 @@
+{
+  "slug": "document-filler",
+  "name": "Letter and Document Filler",
+  "tagline": "One letter and a list become a finished letter for everyone",
+  "description": "Write one letter with words such as {name}, or use your own Word file, and fill it in for everybody on a list. Open the list from Excel or CSV, or fill in a single form by hand. Sentences can be there for some people only. Save as Word, where your own design stays as it is, as PDF, or send as messages. Nothing leaves your device.",
+  "category": "productivity",
+  "tags": [
+    "mail-merge",
+    "letters",
+    "word",
+    "docx",
+    "template",
+    "pdf",
+    "excel",
+    "invitations",
+    "forms",
+    "reminders"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

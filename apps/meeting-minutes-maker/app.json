@@ -5,7 +5,7 @@
   "description": "Write minutes while the meeting runs. Agenda, who came and quorum, notes, decisions, votes and actions with names and dates, each typed on one line. Get clean minutes as PDF, Word or text for a message, an agenda, an attendance sheet to sign and a list of who does what. Record the meeting and hear the moment behind each note. A short summary is picked from your notes, and names, places and usual words fill themselves in. The next meeting starts with the actions still open.",
   "category": "business",
   "tags": ["meeting", "minutes", "agenda", "actions", "decisions", "votes", "quorum", "committee", "recording", "summary"],
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "status": "beta",
   "runsIn": [

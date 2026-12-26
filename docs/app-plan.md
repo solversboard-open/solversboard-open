@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 5 approved by the owner**, built in this order; all 50 are built, so `site/roadmap.json` is empty until the next wave. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. **Wave 6 (51 to 60) is a proposal and waits for the owner's approval; nothing of it is on the public roadmap.** Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 6 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. **Wave 6 (51 to 60) is approved;** app 51 is built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -91,7 +91,9 @@ Effort: S small, M medium, L large.
 | 49 | **One-Page Website Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A page for a small business, person or event as one file to put on any host, and a matching email signature. We don't host it. | M | - |
 | 50 | **Subtitle Maker and Fixer** | 090 Subtitle Synchronizer | Type subtitles while the video plays, move or stretch the timing, change the file type. No automatic speech to text (needs AI). | M | video engine |
 
-## Wave 6 (proposed, not approved yet)
+## Wave 6
+
+"Extra idea" means it was not on the owner's lists.
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
