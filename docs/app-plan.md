@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 5 approved by the owner**, built in this order; all 50 are built, so `site/roadmap.json` is empty until the next wave. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 5 approved by the owner**, built in this order; all 50 are built, so `site/roadmap.json` is empty until the next wave. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. **Wave 6 (51 to 60) is a proposal and waits for the owner's approval; nothing of it is on the public roadmap.** Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -91,20 +91,36 @@ Effort: S small, M medium, L large.
 | 49 | **One-Page Website Maker** | 066 Professional Email Signature Generator, 070 Portfolio Website Generator | A page for a small business, person or event as one file to put on any host, and a matching email signature. We don't host it. | M | - |
 | 50 | **Subtitle Maker and Fixer** | 090 Subtitle Synchronizer | Type subtitles while the video plays, move or stretch the timing, change the file type. No automatic speech to text (needs AI). | M | video engine |
 
+## Wave 6 (proposed, not approved yet)
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 51 | **Letter and Document Filler** | extra idea | One letter or form and a list of people become hundreds of finished letters, contracts, invitations or notices. Own Word file or one typed here, `{column}` words, Word or PDF out. No ready-made legal advice. | M | Word, lists, PDF pages |
+| 52 | **Payroll and Payslip Maker** | extra idea | Staff, basic pay, allowances, overtime, loans and deductions with rates you type; payslips, monthly summary and bank list. Never pays anybody. Rules differ by country: users check the official source. | M | money, lists, saved data, PDF pages |
+| 53 | **Song and Slide Presenter** | extra idea | Song words, readings and announcements on a projector or TV, with a second view for the operator. For churches, schools and events. People type or paste their own words; no songs or Bible texts under copyright are included. | M | saved data |
+| 54 | **Survey and Statistics Kit** | extra idea | Questionnaires filled in on one device or on paper, then tables, charts, averages and the usual tests (t-test, chi-square, correlation) explained in plain words. Also from an Excel file. Not an online survey: there is no server. | L | lists, PDF pages, saved data |
+| 55 | **List and Spreadsheet Cleaner** | extra idea | Joins several Excel or CSV files, removes doubles (also nearly the same names), compares two lists, splits and repairs columns, dates and phone numbers. | M | lists |
+| 56 | **Reference and Citation Maker** | extra idea | Reference lists and in-text citations in APA, MLA, Chicago and Harvard, from typed details, .bib or .ris files. Can't look anything up online. | M | Word, saved data |
+| 57 | **Farm Record Book** | extra idea | Fields, crops, animals, feed, costs, harvests, sales, treatments and profit for each crop or herd. Keeps records; gives no advice on chemicals or medicines. | M | money, saved data, PDF pages, calendar file |
+| 58 | **Belongings and Equipment Register** | 014 Household Inventory | What a home, school, church or workshop owns: place, photo, value, guarantee, who borrowed it, when it needs service, labels with a code, and a list for insurance. | M | QR codes, saved data, PDF pages |
+| 59 | **Cycle and Pregnancy Calendar** | extra idea | Private period and pregnancy calendar: past cycles, likely next dates, symptoms, weeks, visits. Stays on the device. Dates are estimates: not for preventing pregnancy and no medical advice. | M | saved data, calendar file |
+| 60 | **Name Picker, Groups and Scoreboard** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks, balanced groups, prize draws, timer and scoreboard for classes, games and meetings. | S | lists |
+
 ## Later
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
-| 51 | **Name Picker and Group Maker** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks and balanced groups. | S | lists |
-| 52 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 53 | **Home Inventory** | 014 Household Inventory | Belongings, receipts and warranties. | M | saved data |
-| 54 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
-| 55 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
-| 56 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
-| 57 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
-| 58 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
-| 59 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
-| 60 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
+| 61 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 62 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
+| 63 | **Checklist Planner** | 011 Household Chore Manager, 018 Moving House Planner | Chores, moving house and other repeat lists. | S | saved data |
+| 64 | **Reading and Speaking Aids** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big text messages and a calmer reading view. | S | - |
+| 65 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 66 | **Family Tree Maker** | extra idea | Families with photos and dates, printed as a chart. | L | PDF pages, saved data |
+| 67 | **File Renamer and Double Finder** | extra idea | Renames many files by a pattern and finds the same file twice. | M | - |
+| 68 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
+| 69 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 70 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 71 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
 
 ## Improve apps we already have
 
