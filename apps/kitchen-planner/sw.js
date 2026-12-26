@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-kitchen-planner-v0.1.0';
+const CACHE = 'sb-open-kitchen-planner-v0.1.1';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'food.js', 'starters.js', 'sheet.js', 'words.js', 'keep.js', 'money.js', 'paper.js', 'type.js', 'font.js', 'bytes.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

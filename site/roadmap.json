@@ -1,5 +1,4 @@
 [
-  {"slug": "board-game-maker", "name": "Board Game Maker", "tagline": "Draw your own board game and print it", "category": "games"},
   {"slug": "card-game-maker", "name": "Card Game Maker", "tagline": "Your own playing cards, ready to print and cut", "category": "games"},
   {"slug": "story-game-maker", "name": "Story Game Maker", "tagline": "Stories where the reader decides what happens", "category": "games"},
   {"slug": "arcade-game-maker", "name": "Arcade Game Maker", "tagline": "Draw your own figures and levels, then play", "category": "games"},

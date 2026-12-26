@@ -96,6 +96,7 @@ const byApp = {
   'quiz-show-maker': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8.300a2 2 0 1 1 2.700 1.900c-.500.200-.700.500-.700 1M12 13.300h.01"/>',
   'class-game-maker': '<rect x="3" y="3.500" width="8" height="10" rx="1.500"/><rect x="13" y="10.500" width="8" height="10" rx="1.500"/><path d="M5.500 10.500L7 6.500l1.500 4M6 9.500h2"/><path d="M15 15.500l1.500 1.500 2.500-3"/><path d="M14.500 4.500h3a2 2 0 0 1 2 2v1M9.500 19.500h-3a2 2 0 0 1-2-2v-1"/>',
   'treasure-hunt-maker': '<path d="M3.500 6.500l5-2.500 7 2.500 5-2.500v13.500l-5 2.500-7-2.500-5 2.500z"/><path d="M7 14.500c1-3 3-1 4.500-3" stroke-dasharray="1.800 1.800"/><path d="M14 9.500l3 3M17 9.500l-3 3"/>',
+  'board-game-maker': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17h4v-4h4V8.500h2.500"/><circle cx="7" cy="17" r="1.200"/><circle cx="11" cy="13" r="1.200"/><circle cx="17" cy="8.500" r="1.200"/><path d="M6.500 7.500h3.500v3.500h-3.500z"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',

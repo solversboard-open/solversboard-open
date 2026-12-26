@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-speaking-board-v0.1.0';
+const CACHE = 'sb-open-speaking-board-v0.1.1';
 const FILES = ['./', 'index.html', 'app.js', 'bytes.js', 'desk.js', 'docs.js', 'font.js', 'logic.js', 'paper.js', 'photos.js', 'records.js', 'sheet.js', 'starters.js', 'type.js', 'voice.js', 'words.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

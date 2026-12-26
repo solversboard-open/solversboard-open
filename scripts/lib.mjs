@@ -65,6 +65,7 @@ export function validateApp(dir, slug) {
         for (const k of ['name', 'version', 'license', 'source', 'why', 'sha256']) if (!e[k]) errs.push(`vendor.json: ${f} is missing "${k}"`);
         const sum = createHash('sha256').update(readFileSync(join(vdir, f))).digest('hex');
         if (sum !== e.sha256) errs.push(`vendor/${f} does not match its sha256 in vendor.json`);
+        for (const [, name] of readFileSync(join(vdir, f), 'latin1').slice(0, 600).matchAll(/see (LICENSE-[\w.-]+\.(?:txt|md))/g)) if (!existsSync(join(vdir, name))) errs.push(`vendor/${name} is missing: the licence text must travel with ${f}`);
       }
       for (const f of Object.keys(vj.files ?? {})) if (!existsSync(join(vdir, f))) errs.push(`vendor.json lists ${f} but the file is missing`);
     }
