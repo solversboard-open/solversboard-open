@@ -1,2 +1,11 @@
 [
+  {"slug": "class-game-maker", "name": "Class Game Maker", "tagline": "One word list becomes many learning games", "category": "games"},
+  {"slug": "treasure-hunt-maker", "name": "Treasure Hunt and Escape Room Maker", "tagline": "Clues, codes and locks for a hunt or a room", "category": "games"},
+  {"slug": "board-game-maker", "name": "Board Game Maker", "tagline": "Draw your own board game and print it", "category": "games"},
+  {"slug": "card-game-maker", "name": "Card Game Maker", "tagline": "Your own playing cards, ready to print and cut", "category": "games"},
+  {"slug": "story-game-maker", "name": "Story Game Maker", "tagline": "Stories where the reader decides what happens", "category": "games"},
+  {"slug": "arcade-game-maker", "name": "Arcade Game Maker", "tagline": "Draw your own figures and levels, then play", "category": "games"},
+  {"slug": "board-games-table", "name": "Board Games Table", "tagline": "Ludo, draughts, chess, ayo and more", "category": "games"},
+  {"slug": "party-games", "name": "Party Games", "tagline": "Charades, forbidden words, who am I, find the spy", "category": "games"},
+  {"slug": "brain-games", "name": "Brain Games", "tagline": "Word, number and logic puzzles for every day", "category": "games"}
 ]

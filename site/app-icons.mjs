@@ -18,6 +18,7 @@ const byCategory = {
   'system-utilities': '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   communication: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   'creative-design': '<path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/>',
+  'games': '<path d="M7 7h10a5 5 0 0 1 5 5v2.500a3 3 0 0 1-5.500 1.700L15.500 15h-7l-1 1.200A3 3 0 0 1 2 14.500V12a5 5 0 0 1 5-5z"/><path d="M7.500 9.500v3M6 11h3M15 11h.01M17.500 11h.01"/>',
   'everyday-utilities': '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.5 13v7M13 16.500h7"/>',
 };
 const byApp = {
@@ -92,6 +93,7 @@ const byApp = {
   'puzzle-maker': '<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M9.200 3.500v17M14.800 3.500v17M3.500 9.200h17M3.500 14.800h17"/><path d="M6.350 6.350h.01M12 12h.01M17.650 17.650h.01"/>',
   'speaking-board': '<path d="M20.500 11.500a7.500 7.500 0 0 1-7.500 7.500H8l-4.500 2.500V11.500A7.500 7.500 0 0 1 11 4h2a7.500 7.500 0 0 1 7.500 7.500z"/><path d="M8.500 9.500h7M8.500 13.500h4.500"/>',
   'checklist-maker': '<path d="M9 4.500H6.500A1.500 1.500 0 0 0 5 6v13.500A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V6a1.500 1.500 0 0 0-1.500-1.500H15"/><path d="M9 3h6v3.500H9z"/><path d="M8 11l1.200 1.200L11.500 10M14 11.200h2.500M8 16.200l1.200 1.200 2.300-2.200M14 16.400h2.500"/>',
+  'quiz-show-maker': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8.300a2 2 0 1 1 2.700 1.900c-.500.200-.700.500-.700 1M12 13.300h.01"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',

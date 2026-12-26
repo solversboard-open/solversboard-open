@@ -12,7 +12,7 @@ test('site builds with roadmap entries and valid index', () => {
   const r = build();
   assert.ok(r.planned >= 0);
   const idx = JSON.parse(readFileSync(join(ROOT, 'dist/index.json'), 'utf8'));
-  assert.ok(Object.keys(idx.categories).length === 19);
+  assert.deepEqual(Object.keys(idx.categories).sort(), JSON.parse(readFileSync(join(ROOT, 'schema/app.schema.json'), 'utf8')).properties.category.enum.toSorted());
   assert.ok(idx.apps.every(a => a.slug && a.name && idx.categories[a.category]));
   assert.match(readFileSync(join(ROOT, 'dist/index.html'), 'utf8'), /SolversBoard Open/);
 });

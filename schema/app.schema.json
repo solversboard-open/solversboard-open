@@ -9,7 +9,7 @@
     "name": { "type": "string", "minLength": 2, "maxLength": 60 },
     "tagline": { "type": "string", "minLength": 10, "maxLength": 90 },
     "description": { "type": "string", "minLength": 40, "maxLength": 600 },
-    "category": { "enum": ["image-processing","video-processing","audio-processing","pdf-documents","education","academic-research","productivity","file-management","developer-tools","data-science","engineering","business","personal-finance","privacy-security","accessibility","system-utilities","communication","creative-design","everyday-utilities"] },
+    "category": { "enum": ["image-processing","video-processing","audio-processing","pdf-documents","education","academic-research","productivity","file-management","developer-tools","data-science","engineering","business","personal-finance","privacy-security","accessibility","system-utilities","communication","creative-design","games","everyday-utilities"] },
     "tags": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "license": { "type": "string", "enum": ["MIT"] },

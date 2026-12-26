@@ -1,0 +1,25 @@
+{
+  "slug": "quiz-show-maker",
+  "name": "Quiz Show Maker",
+  "tagline": "Your questions as a show, with teams, buzzers and points",
+  "description": "Turn your own questions into a show for class, church, family or a party: a board with categories and points, quiz rounds or a ladder to climb. With teams, buzzers, timer, pictures and sounds, on one screen or with a second one for a projector.",
+  "category": "games",
+  "tags": [
+    "quiz",
+    "trivia",
+    "game-show",
+    "buzzer",
+    "teams",
+    "classroom",
+    "party",
+    "projector"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

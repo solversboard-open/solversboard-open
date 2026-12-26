@@ -3,7 +3,7 @@
   "name": "Puzzle and Bingo Maker",
   "tagline": "Crosswords, word searches, bingo and sudoku to print",
   "description": "Type your words once and print them as a crossword, word search, bingo cards, matching sheet, mixed letters or secret code, plus sudoku and mazes. Every sheet can be different, the answers are at the end, and a bingo caller with a card check is built in.",
-  "category": "education",
+  "category": "games",
   "tags": [
     "crossword",
     "word-search",

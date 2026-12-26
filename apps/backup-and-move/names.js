@@ -58,6 +58,7 @@ export const APPS = [
   ["price-calculator","Price and Profit Calculator"],
   ["puzzle-maker","Puzzle and Bingo Maker"],
   ["qr-code-maker","QR Code Maker and Scanner"],
+  ["quiz-show-maker","Quiz Show Maker"],
   ["report-card-maker","School Report Card Maker"],
   ["sales-register","Sales Register"],
   ["savings-group-manager","Savings Group Manager"],

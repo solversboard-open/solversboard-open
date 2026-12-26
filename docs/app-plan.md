@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 7 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 8 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. **Wave 8 (71 to 80, games) is approved;** app 71 is built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -125,20 +125,37 @@ Effort: S small, M medium, L large.
 | 69 | **Speaking Board and Reading Helper** | 087 Large Text Communication Board, 089 Reading Focus Assistant | Big words and own pictures to press for people who can't speak at the moment, and a calmer reading view with ruler, spacing and reading aloud by voices on the device. Not a medical device. | M | saved data |
 | 70 | **Checklist and Inspection Maker** | 011 Household Chore Manager, 018 Moving House Planner | Lists used again and again: cleaning, moving house, safety and handover checks, with photos, names, signatures and a report. | M | saved data, PDF pages |
 
+## Wave 8: games
+
+All are extra ideas, asked for by the owner. No online play (no server), no AI models, no money games, no names or designs of brands.
+
+| # | App | What it does | Effort | Shared parts |
+|---|---|---|---|---|
+| 71 | **Quiz Show Maker** | Own questions as a show on a big screen: a board with points, rounds or a ladder, teams, timer, buzzers on the keyboard, pictures and sound. | M | saved data, PDF pages |
+| 72 | **Class Game Maker** | One list of words or questions becomes many games: memory pairs, guess the word, sorting, a race against time. Also as one file for pupils. | M | lists, saved data |
+| 73 | **Treasure Hunt and Escape Room Maker** | Clues, codes, locks and hints that lead from one to the next, as printed cards with QR codes or on one phone. | M | QR codes, saved data, PDF pages |
+| 74 | **Board Game Maker** | Own boards with a path, special fields, event cards, pieces and dice, printed at real size over several sheets. | L | saved data, PDF pages |
+| 75 | **Card Game Maker** | Own playing cards from a list or one by one, with pictures and backs, ready to print and cut. | M | lists, saved data, PDF pages |
+| 76 | **Story Game Maker** | Stories with choices, pictures, things to collect and several endings; finds paths that lead nowhere. Saved as one file to play. | M | saved data |
+| 77 | **Arcade Game Maker** | Children draw figures and levels, choose rules and play: jump, collect, dodge, find the way out. No programming. | L | saved data |
+| 78 | **Board Games Table** | Ludo, draughts, chess, ayo (oware), four in a row, snakes and ladders, against people on one device or the computer (ordinary search, no AI model). | L | saved data |
+| 79 | **Party Games** | Games for one phone that is passed around, with own words. | S | saved data |
+| 80 | **Brain Games** | A daily word puzzle, sudoku, number and sliding puzzles, minesweeper and memory, with own records. | M | saved data |
+
 ## Later
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
-| 71 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 72 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
-| 73 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
-| 74 | **Family Tree Maker** | extra idea | Families with photos and dates, printed as a chart. | L | PDF pages, saved data |
-| 75 | **File Renamer and Double Finder** | extra idea | Renames many files by a pattern and finds the same file twice. | M | - |
-| 76 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
-| 77 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
-| 78 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
-| 79 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
-| 80 | **Flowchart and Organisation Chart Maker** | extra idea | Boxes and arrows, organisation charts. Close to the main SolversBoard whiteboard, so the owner decides whether to build it. | L | PDF pages |
+| 81 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 82 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
+| 83 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 84 | **Family Tree Maker** | extra idea | Families with photos and dates, printed as a chart. | L | PDF pages, saved data |
+| 85 | **File Renamer and Double Finder** | extra idea | Renames many files by a pattern and finds the same file twice. | M | - |
+| 86 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
+| 87 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 88 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 89 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
+| 90 | **Flowchart and Organisation Chart Maker** | extra idea | Boxes and arrows, organisation charts. Close to the main SolversBoard whiteboard, so the owner decides whether to build it. | L | PDF pages |
 
 ## Improve apps we already have
 

@@ -1,0 +1,21 @@
+// A second window for a projector or a television. The app stays with the person who leads; the window shows what everybody may see.
+// Windows of the same app talk by messages, so it also works from a folder on the disk. Shared: edit only packages/page/second.js.
+const target = () => (location.origin === 'null' || location.protocol === 'file:' ? '*' : location.origin), ours = (e, app) => e.data?.app === app && (target() === '*' || e.origin === location.origin);
+export const isSecond = () => location.hash === '#screen';
+/** Runs in the second window. draw(box, view, urls) shows a view; urls gives the address of each picture by its id. */
+export function runSecond(app, { hint, alone }, draw) {
+  document.documentElement.classList.add('out'); const box = document.createElement('div'), note = document.createElement('button'), urls = new Map(); let last = null; box.id = 'out'; note.type = 'button'; note.id = 'out-hint'; note.textContent = window.opener ? hint : alone; document.body.replaceChildren(box, note); const tell = m => { try { window.opener?.postMessage({ app, ...m }, target()); } catch { /* the app was closed */ } };
+  addEventListener('message', e => { if (e.source !== window.opener || !ours(e, app) || !e.data.view) return; for (const [id, b] of Object.entries(e.data.pics ?? {})) if (!urls.has(id)) urls.set(id, URL.createObjectURL(b)); last = e.data.view; document.title = e.data.title; draw(box, last, urls); document.body.dataset.shown = '1'; });
+  const full = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch { /* the window can be made large by hand */ } }, look = () => { note.hidden = !!document.fullscreenElement || !!(window.opener && innerHeight >= screen.height); if (last) draw(box, last, urls); }; document.addEventListener('fullscreenchange', look); addEventListener('resize', look); note.onclick = full; box.ondblclick = full; look();
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key === 'Escape' || e.key === 'Tab' || (e.target === note && (e.key === 'Enter' || e.key === ' '))) return; e.preventDefault(); tell({ key: e.key }); }); tell({ hello: true }); setInterval(() => tell({ alive: true }), 1500); addEventListener('pagehide', () => tell({ bye: true }));
+}
+/** Runs in the app. onChange: the window came or went, or needs the view again. onKey: a key was pressed in it. */
+export class Second {
+  constructor(app, onChange, onKey = () => {}) { this.app = app; this.win = null; this.sent = new Set(); this.on = false; addEventListener('message', e => { if (!ours(e, app) || e.source === window) return; if (e.data.key) { onKey(e.data.key); return; } if (e.data.bye) { setTimeout(() => this.look(onChange), 600); return; } if (this.win !== e.source || !this.on || e.data.hello) { this.win = e.source; this.on = true; this.sent = new Set(); onChange(); } }); setInterval(() => this.look(onChange), 1500); }
+  look(onChange) { if (this.on && this.win.closed) { this.on = false; this.win = null; onChange(); } }
+  /** Opens the window, on the second screen when the browser can tell where it is. Returns 'open', 'blocked' or 'place' (drag it over yourself). */
+  async open() { if (this.on) { this.win.focus(); return 'open'; } let at = null; try { if (window.getScreenDetails && screen.isExtended) { const s = await window.getScreenDetails(); at = s.screens.find(x => x !== s.currentScreen) ?? null; } } catch { /* the person said no */ } const size = at ? `left=${at.availLeft},top=${at.availTop},width=${at.availWidth},height=${at.availHeight}` : `width=${Math.round(Math.min(960, screen.availWidth * 0.7))},height=${Math.round(Math.min(560, screen.availHeight * 0.7))}`, w = window.open(location.href.split('#')[0] + '#screen', this.app, 'popup,' + size); return w ? (at ? 'open' : 'place') : 'blocked'; }
+  /** blobs: { id: Blob } of all pictures the view needs; each one is sent once. */
+  send(view, blobs, title) { if (!this.on) return; const pics = {}; for (const [id, b] of Object.entries(blobs)) if (b && !this.sent.has(id)) { pics[id] = b; this.sent.add(id); } try { this.win.postMessage({ app: this.app, view, pics, title }, target()); } catch (e) { console.warn(e?.message); } }
+  close() { this.win?.close(); }
+}
