@@ -72,6 +72,7 @@ export const APPS = [
   ["tournament-maker","Tournament Maker"],
   ["travel-planner","Travel Planner"],
   ["typing-trainer","Typing Trainer"],
+  ["vehicle-log","Vehicle and Driver Log"],
   ["video-compressor","Universal Video Compressor"],
   ["video-trimmer","Video Trimmer and Joiner"]
 ];

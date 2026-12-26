@@ -1,0 +1,27 @@
+{
+  "slug": "vehicle-log",
+  "name": "Vehicle and Driver Log",
+  "tagline": "Trips, fuel, repairs, papers and real profit",
+  "description": "A log for the owner of one car or a small fleet of cars, taxis, buses, tricycles, motorcycles or vans. Write down returns, trips, fuel, repairs and checks. It shows the real profit of each vehicle, what each driver still owes, fuel use, services and papers that run out, with statements and trip sheets as PDF and Excel.",
+  "category": "business",
+  "tags": [
+    "vehicle",
+    "fleet",
+    "driver",
+    "taxi",
+    "fuel",
+    "mileage",
+    "maintenance",
+    "delivery",
+    "hire-purchase",
+    "logbook"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
