@@ -1,0 +1,32 @@
+// Works on a real folder (File System Access): one file after the other, never over another file, and everything can be taken back.
+import { key } from './logic.js';
+const cut = p => { const i = p.lastIndexOf('/'); return i < 0 ? ['', p] : [p.slice(0, i), p.slice(i + 1)]; };
+/** Moves in an order in which no name is needed before it is free. Circles and changes of capitals go through a passing name. */
+export function sequence(moves, temp) {
+  const todo = new Map(moves.map(m => [key(m.from), { ...m, start: m.from }])), waits = new Map(), out = []; for (const m of todo.values()) { const k = key(m.to); if (todo.has(k)) waits.set(k, m); } const ready = [...todo.values()].filter(m => !todo.has(key(m.to))), run = () => { while (ready.length) { const m = ready.shift(), k = key(m.from); out.push({ from: m.from, to: m.to, start: m.start, last: true }); todo.delete(k); const w = waits.get(k); if (w) { waits.delete(k); ready.push(w); } } };
+  run(); let n = 0; while (todo.size) { const [k, m] = todo.entries().next().value, [dir] = cut(m.from), by = (dir ? dir + '/' : '') + temp(++n); out.push({ from: m.from, to: by, start: m.start, last: false }); todo.delete(k); m.from = by; todo.set(key(by), m); const w = waits.get(k); if (w) { waits.delete(k); ready.push(w); } run(); } return out;
+}
+export async function folderAt(root, path, made) { let d = root, at = ''; for (const p of path.split('/').filter(Boolean)) { at += (at ? '/' : '') + p; if (!made) d = await d.getDirectoryHandle(p); else { try { d = await d.getDirectoryHandle(p); } catch (e) { if (e.name !== 'NotFoundError') throw e; d = await d.getDirectoryHandle(p, { create: true }); made.add(at); } } } return d; }
+export async function has(dir, name) { try { await dir.getFileHandle(name); return true; } catch (e) { if (e.name === 'NotFoundError') return false; if (e.name === 'TypeMismatchError') return true; throw e; } }
+/** Are two files the same, byte by byte? */
+export async function equal(a, b) { if (a.size !== b.size) return false; const STEP = 4 << 20; for (let at = 0; at < a.size; at += STEP) { const [x, y] = (await Promise.all([a, b].map(f => f.slice(at, at + STEP).arrayBuffer()))).map(q => new Uint8Array(q)); if (x.length !== y.length) return false; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; } return true; }
+const wrong = k => Object.assign(new Error(k), { word: k });
+/** One file to its new place. Browsers that can't rename get a copy, compared byte by byte, before the old file goes. */
+async function one(root, m, can, made) {
+  const [d1, n1] = cut(m.from), [d2, n2] = cut(m.to), a = await folderAt(root, d1), h = await a.getFileHandle(n1).catch(() => { throw wrong('notThere'); }), b = d1 === d2 ? a : await folderAt(root, d2, made); if (await has(b, n2)) throw wrong('nameTaken');
+  if (can.move && typeof h.move === 'function') { try { await h.move(b, n2); if (await has(b, n2)) return; } catch { /* not allowed here: copy */ } if (await has(b, n2) && !(await has(a, n1))) return; can.move = false; }
+  const f = await h.getFile(), g = await b.getFileHandle(n2, { create: true }); try { const w = await g.createWritable(); await f.stream().pipeTo(w); if (!(await equal(f, await g.getFile()))) throw wrong('badCopy'); } catch (e) { await b.removeEntry(n2).catch(() => {}); throw e; } can.copied = (can.copied ?? 0) + 1; await a.removeEntry(n1);
+}
+/** Does all moves. tell(done, all) can return true to stop. Returns { done: [{from,to}], failed: [{from,to,word}], dirs, copied, stopped }. */
+export async function moveAll(root, moves, tell = () => {}, can = { move: true }) {
+  const made = new Set(), done = [], failed = [], id = Math.random().toString(36).slice(2, 8), list = sequence(moves, n => `~renaming-${id}-${n}`), final = new Map(moves.map(m => [m.from, m.to])), bad = new Set(), hung = new Map(); let i = 0, stopped = false;
+  for (const m of list) { if (!hung.size && tell(i, list.length)) { stopped = true; break; } i++; if (bad.has(m.start)) continue; try { await one(root, m, can, made); if (m.last) { hung.delete(m.start); done.push({ from: m.start, to: m.to }); } else hung.set(m.start, m.to); } catch (e) { bad.add(m.start); failed.push({ from: m.start, to: final.get(m.start), word: e.word ?? 'cantDo' }); if (hung.has(m.start)) { try { await one(root, { from: hung.get(m.start), to: m.start }, can, made); hung.delete(m.start); } catch { failed.at(-1).word = 'hung'; failed.at(-1).at = hung.get(m.start); hung.delete(m.start); } } } } return { done, failed, dirs: [...made], copied: can.copied ?? 0, stopped };
+}
+/** Takes back what was done; folders that were made and are empty now go too. */
+export async function takeBack(root, log, tell, can) { const r = await moveAll(root, log.moves.map(m => ({ from: m.to, to: m.from })), tell, can); for (const d of [...log.dirs].sort((a, b) => b.length - a.length)) { const [up, n] = cut(d); try { await (await folderAt(root, up)).removeEntry(n); } catch { /* not empty */ } } return r; }
+/** Deletes files for good; only when the one that stays is still there. list: [{ path, keep }] */
+export async function dropAll(root, list, tell = () => {}) { const done = [], failed = []; let i = 0; for (const x of list) { if (tell(i++, list.length)) break; try { const [d, n] = cut(x.path), [e, k] = cut(x.keep); if (!(await has(await folderAt(root, e), k))) throw wrong('notThere'); await (await folderAt(root, d)).removeEntry(n); done.push({ from: x.path, to: '' }); } catch (e) { failed.push({ from: x.path, to: '', word: e.word ?? 'cantDo' }); } } return { done, failed }; }
+/** All files in a folder: [{ dir, name, size, date, file }]. Hidden files and folders are left out. */
+export async function walk(root, deep, most, tell = () => {}) {
+  const out = [], junk = /^(\.|~\$|thumbs\.db$|desktop\.ini$|\$recycle)/i, folders = [['', root]]; let left = 0; while (folders.length) { const [dir, d] = folders.shift(), l = []; for await (const [name, h] of d.entries()) { if (junk.test(name)) continue; if (h.kind === 'directory') { if (deep) folders.push([(dir ? dir + '/' : '') + name, h]); } else if (out.length + l.length < most) l.push([name, h]); else left++; } for (let i = 0; i < l.length; i += 24) { const got = await Promise.all(l.slice(i, i + 24).map(async ([name, h]) => { try { const f = await h.getFile(); return { dir, name, size: f.size, date: f.lastModified, file: f }; } catch { return null; } })); out.push(...got.filter(Boolean)); if (tell(out.length)) return { files: out, left }; } } return { files: out, left };
+}

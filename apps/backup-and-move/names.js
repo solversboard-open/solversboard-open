@@ -35,6 +35,7 @@ export const APPS = [
   ["fees-dues-register","Fees, Dues and Rent Register"],
   ["file-converter","Universal File Converter"],
   ["file-locker","File Locker"],
+  ["file-renamer","File Renamer and Double Finder"],
   ["flashcards","Flashcards and Exam Practice"],
   ["gpa-calculator","GPA and Exam Score Calculator"],
   ["health-record-book","Health Record Book"],

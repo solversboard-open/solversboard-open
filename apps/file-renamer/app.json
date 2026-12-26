@@ -1,0 +1,24 @@
+{
+  "slug": "file-renamer",
+  "name": "File Renamer and Double Finder",
+  "tagline": "Rename many files and find files you have twice",
+  "description": "Give many files new names by pattern: numbers, day taken, clean words, names from a list, folders by month. Find files you have twice and photos that look alike. Works right in a folder in Chrome or Edge on a computer, elsewhere with a zip.",
+  "category": "file-management",
+  "tags": [
+    "rename",
+    "files",
+    "photos",
+    "duplicates",
+    "folders",
+    "batch",
+    "sort"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
