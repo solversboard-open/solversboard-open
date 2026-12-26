@@ -63,6 +63,7 @@ export const APPS = [
   ["school-timetable-maker","School Timetable Maker"],
   ["screen-recorder","Screen Recorder and Screenshot Editor"],
   ["song-presenter","Song and Slide Presenter"],
+  ["speaking-board","Speaking Board and Reading Helper"],
   ["stock-book","Stock and Supplier Book"],
   ["study-planner","Study and Exam Planner"],
   ["subtitle-maker","Subtitle Maker and Fixer"],

@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 7 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. **Wave 7 (61 to 70) is approved;** apps 61 to 68 are built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 7 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. **Wave 7 (61 to 70) is approved;** apps 61 to 69 are built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 

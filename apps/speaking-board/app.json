@@ -1,0 +1,25 @@
+{
+  "slug": "speaking-board",
+  "name": "Speaking Board and Reading Helper",
+  "tagline": "Words and pictures to press, and a calmer way to read",
+  "description": "Press words and pictures to say them aloud or show them large, for people who can't speak at the moment. Add your own photos, words and recorded voice. A calm reading view helps with long texts: larger letters, more space, soft colours, a line ruler and reading aloud.",
+  "category": "accessibility",
+  "tags": [
+    "aac",
+    "communication-board",
+    "speech",
+    "reading",
+    "dyslexia",
+    "text-to-speech",
+    "large-print",
+    "accessibility"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

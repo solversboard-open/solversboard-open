@@ -1,0 +1,15 @@
+// On paper: a board to point at, and a text in large print.
+import { Paper, A4, LETTER } from './paper.js';
+import { Type } from './type.js';
+import { COLORS, sentences } from './logic.js';
+const M = 28, INK = '#1b1525', SOFT = '#5b5468', MAIN = '#6d28d9', f = v => (Math.round(v * 100) / 100).toString();
+/** groups: [{ name, color, keys }]. pics: Map of key id to a canvas. Six keys in a row on paper that lies on its side. */
+export function drawBoard(fonts, groups, pics, { paper = 'a4', cols = 6, words = {} } = {}) {
+  const s = paper === 'letter' ? LETTER : A4, size = [s[1], s[0]], p = new Paper(fonts, size), T = new Type(p), w = size[0] - 2 * M, gap = 7, rows = Math.max(2, Math.round(cols * 0.66)), cw = (w - gap * (cols - 1)) / cols, ch = (size[1] - 2 * M - 30 - gap * (rows - 1)) / rows;
+  for (const g of groups) for (let i = 0; i < g.keys.length; i += cols * rows) { p.page(size); p.text(g.name, M, M + 15, { size: 17, bold: true, color: MAIN }); if (words.point) p.text(words.point, size[0] - M, M + 14, { size: 9.5, color: SOFT, align: 'right' }); g.keys.slice(i, i + cols * rows).forEach((k, j) => { const x = M + j % cols * (cw + gap), y = M + 30 + Math.floor(j / cols) * (ch + gap), pic = pics.get(k.id); p.box(x, y, cw, ch, COLORS[k.color || g.color] ?? '#ffffff'); p.path(`M${f(x)} ${f(y)}L${f(x + cw)} ${f(y)}L${f(x + cw)} ${f(y + ch)}L${f(x)} ${f(y + ch)}Z`, '#8d859c', { line: 0.8 }); const room = pic ? ch * 0.6 : 0; if (pic) { const q = Math.min((cw - 12) / pic.width, (room - 8) / pic.height); p.picture(pic, x + (cw - pic.width * q) / 2, y + 6 + (room - 8 - pic.height * q) / 2, pic.width * q, pic.height * q); } let z = pic ? Math.min(17, cw / 6.5) : 26, l; for (;; z *= 0.94) { l = T.lines(k.label, cw - 10, z, true); if ((l.length * z * 1.2 <= ch - room - 6 && Math.max(...k.label.split(' ').map(o => T.wide(o, true) * z)) <= cw - 10) || z < 5) break; } const top = y + room + (ch - room - l.length * z * 1.2) / 2; l.forEach((o, n) => p.text(o, x + cw / 2, top + n * z * 1.2 + z * 0.95, { size: z, bold: true, color: INK, align: 'center' })); }); }
+  return p;
+}
+/** A text in large print, with the spacing chosen for the screen. */
+export function drawText(fonts, title, text, { paper = 'a4', size = 18, line = 1.6, page = n => String(n) } = {}) {
+  const s = paper === 'letter' ? LETTER : A4, p = new Paper(fonts, s), T = new Type(p), m = 50, w = s[0] - 2 * m, low = s[1] - m - 16; let y = m; const next = () => { p.page(s); y = m; p.text(page(p.pages.length), s[0] / 2, s[1] - 28, { size: 10, color: SOFT, align: 'center' }); }; next(); if (title) { for (const l of T.lines(title, w, size * 1.35, true).slice(0, 4)) { p.text(l, m, y + size * 1.35, { size: size * 1.35, bold: true, color: INK }); y += size * 1.8; } y += size * 0.6; } const paras = sentences(text); if (title && paras[0] && paras[0].map(x => x.text).join(' ') === title) paras.shift(); for (const q of paras) { for (const l of T.lines(q.map(x => x.text).join(' '), w, size)) { if (y + size * line > low) next(); p.text(l, m, y + size, { size, color: INK }); y += size * line; } y += size * 0.75; } return p;
+}
