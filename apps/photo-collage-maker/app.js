@@ -4,6 +4,8 @@ import { readPhotos, readFile, saveFile, savePhotos, dropPhotos } from './store.
 import { Paper } from './paper.js';
 import { makeZip } from './zip.js';
 import { t } from './words.js';
+import { setEmpty, askFirst } from './empty.js';
+import { examplePhoto } from './example.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, rest = () => new Promise(r => setTimeout(r));
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); if (e.tagName === 'BUTTON') e.title = e.ariaLabel; } $('title').placeholder = t('titleHint');
@@ -46,7 +48,7 @@ function draw() {
 function outline() { const g = pages[at], i = photos.indexOf(sel); $('stage').classList.toggle('held', !!sel && (S.mode === 'collage' || S.mode === 'print')); $('over').replaceChildren(...(g && i >= 0 && S.mode !== 'border' ? g.items.filter(x => x.t === 'photo' && x.p === i).map(x => { const e = make('i'); Object.assign(e.style, { left: x.x * css + 'px', top: x.y * css + 'px', width: x.w * css + 'px', height: x.h * css + 'px', borderRadius: x.round * css + 'px' }); return e; }) : [])); }
 function notes(g) {
   const out = []; if (S.mode === 'collage' && photos.length > MOST_COLLAGE) out.push(t('shorter', { n: MOST_COLLAGE })); if (S.mode === 'print') { const n = photos.reduce((s, p) => s + (tooBig.includes(p) ? 0 : p.copies), 0); if (n) out.push(t(pages.length === 1 ? 'sheets1' : 'sheets', { n, all: pages.length })); else if (!tooBig.length) out.push(t('noCopies')); if (tooBig.length) out.push(t('tooBig', { list: some(tooBig.map(p => p.name)) })); }
-  const weak = [...new Set(pages.flatMap(p => (S.mode === 'contact' ? [] : soft(p, photos))))]; if (weak.length) out.push(t(weak.length === 1 ? 'soft1' : 'soft', { n: weak.length, list: some(weak.map(i => photos[i].name)) })); $('note').hidden = !out.length; if ($('note').textContent !== out.join(' ')) $('note').textContent = out.join(' '); $('pdf').disabled = $('picture').disabled = !g || busy;
+  const weak = [...new Set(pages.flatMap(p => (S.mode === 'contact' ? [] : soft(p, photos))))]; if (weak.length) out.push(t(weak.length === 1 ? 'soft1' : 'soft', { n: weak.length, list: some(weak.map(i => photos[i].name)) })); $('note').hidden = !out.length; if ($('note').textContent !== out.join(' ')) $('note').textContent = out.join(' '); $('pdf').disabled = $('picture').disabled = (!g && photos.length > 0) || busy;
 }
 
 /* ---------- controls ---------- */
@@ -60,15 +62,16 @@ function settings() {
 for (const e of document.querySelectorAll('[data-s]')) e.addEventListener('input', () => { const k = e.dataset.s; S[k] = e.type === 'checkbox' ? e.checked : e.type === 'range' ? +e.value : e.value; if (['paper', 'side'].includes(k)) S.layout = S.layout === 'own' ? 'fit' : S.layout; keepSettings(); draw(); settings(); tools(); if (S.mode === 'collage' && ['paper', 'side', 'title', 'titleSize', 'margin'].includes(k)) picker(); });
 for (const e of document.querySelectorAll('[data-own]')) { const put = () => { const v = +e.value; if (!(v >= +e.min && v <= +e.max)) return; S[e.dataset.own][e.dataset.i] = v; S = tidy(S); keepSettings(); draw(); picker(); }; e.oninput = put; e.onchange = () => { e.value = S[e.dataset.own][e.dataset.i]; }; }
 function picker() {
-  if (S.mode !== 'collage' || !photos.length) return; const [w, h] = collagePage([], S).area.slice(2), k = 46 / Math.max(w, h), NS = 'http://www.w3.org/2000/svg';
-  $('layouts').replaceChildren(...choices.map((c, i) => { const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', w * k); svg.setAttribute('height', h * k); for (const [x, y, cw, ch] of place(c.tree, [0, 0, w * k, h * k], 1.5).cells) { const r = document.createElementNS(NS, 'rect'); for (const [a, v] of Object.entries({ x, y, width: cw, height: ch, rx: 1 })) r.setAttribute(a, v); svg.append(r); } const b = make('button', { type: 'button', ariaLabel: t('layoutN', { n: i + 1 }), onclick: () => { S.layout = c.id; keepSettings(); draw(); picker(); $('layouts').children[i]?.focus(); } }, svg); b.setAttribute('aria-pressed', c.id === S.layout); return b; }));
+  if (S.mode !== 'collage') return; const [w, h] = collagePage([], S).area.slice(2), k = 46 / Math.max(w, h), NS = 'http://www.w3.org/2000/svg';
+  const list = photos.length ? choices : layouts([1.5, 0.75, 1, 1.33].map((r, i) => ({ id: 'x' + i, w: r * 900, h: 900, turn: 0 })), w / h);
+  $('layouts').replaceChildren(...list.map((c, i) => { const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', w * k); svg.setAttribute('height', h * k); for (const [x, y, cw, ch] of place(c.tree, [0, 0, w * k, h * k], 1.5).cells) { const r = document.createElementNS(NS, 'rect'); for (const [a, v] of Object.entries({ x, y, width: cw, height: ch, rx: 1 })) r.setAttribute(a, v); svg.append(r); } const b = make('button', { type: 'button', ariaLabel: t('layoutN', { n: i + 1 }), onclick: () => { if (!photos.length) { $('files').click(); return; } S.layout = c.id; keepSettings(); draw(); picker(); $('layouts').children[i]?.focus(); } }, svg); b.setAttribute('aria-pressed', c.id === S.layout); return b; }));
 }
 function strip() { $('count').textContent = photos.length === 1 ? t('count1') : t('count', { n: photos.length }); const from = $('strip').scrollTop; $('strip').replaceChildren(...photos.map((p, i) => { const b = make('button', { type: 'button', ariaLabel: t('photoN', { n: i + 1, name: p.name }), title: p.name, onclick: () => { if (swapping) swapWith(p); else { choose(p, true); $('strip').children[i]?.focus({ preventScroll: true }); } } }, make('img', { src: thumbUrl(p), alt: '' })); if (S.mode === 'print' && p.copies !== 1) b.append(make('b', { textContent: '×' + p.copies })); b.setAttribute('aria-current', p === sel); return b; })); $('strip').scrollTop = from; }
 function choose(p, show) { sel = p; if (p && show && S.mode !== 'border') { const i = photos.indexOf(p), n = pages.findIndex(g => g.items.some(x => x.t === 'photo' && x.p === i)); if (n >= 0) at = n; } if (!p) swapping = false; strip(); tools(); settings(); draw(); }
 function tools() {
   const p = sel; $('tools').hidden = !p; if (!p) return; const i = photos.indexOf(p), m = S.mode, crop = m === 'collage' || (m === 'print' && S.fit === 'fill'); $('zoom-box').hidden = !crop; $('zoom').value = p.zoom; $('copies-box').hidden = $('size-box').hidden = m !== 'print'; if (document.activeElement !== $('copies')) $('copies').value = p.copies; $('photo-size').value = p.size; $('caption-box').hidden = m !== 'border' || S.frame !== 'instant'; if (document.activeElement !== $('caption')) $('caption').value = p.caption; $('swap').hidden = m !== 'collage' || photos.length < 2; $('swap').setAttribute('aria-pressed', swapping); $('earlier').disabled = i < 1; $('later').disabled = i >= photos.length - 1; $('turn').hidden = false;
 }
-function refresh() { if (S.mode === 'border' && !sel && photos.length) sel = photos[0]; $('drop').hidden = photos.length > 0; $('work').hidden = !photos.length; if (!photos.length) { sel = null; return settings(); } draw(); settings(); picker(); strip(); tools(); }
+function refresh() { if (S.mode === 'border' && !sel && photos.length) sel = photos[0]; setEmpty(!photos.length); if (!photos.length) sel = null; draw(); settings(); picker(); strip(); tools(); }
 const changed = p => { keepSoon(p); draw(); tools(); settings(); };
 $('turn').onclick = () => { sel.turn = (sel.turn + 1) % 4; [sel.x, sel.y] = [1 - sel.y, sel.x]; changed(sel); picker(); }; $('zoom').oninput = () => { sel.zoom = +$('zoom').value; changed(sel); };
 const setCopies = n => { sel.copies = Math.max(0, Math.min(200, Math.round(n) || 0)); changed(sel); strip(); }; $('fewer').onclick = () => setCopies(sel.copies - 1); $('extra').onclick = () => setCopies(sel.copies + 1); $('copies').oninput = () => { if ($('copies').value !== '') setCopies(+$('copies').value); }; $('copies').onchange = () => { $('copies').value = sel.copies; }; $('fill-page').onclick = () => { setCopies(fillCopies(photos, photos.indexOf(sel), S)); say(t('filled', { n: sel.copies })); };
@@ -119,7 +122,7 @@ $('picture').onclick = () => make_(async (all, shoot, s, list) => {
 });
 
 /* ---------- start ---------- */
-refresh();
+refresh(); askFirst($('work'), () => $('files').click()); $('example').onclick = () => addFiles([0, 1, 2, 3].map(i => examplePhoto('place' + i, `example-${i + 1}.jpg`)));
 async function restore() {
   const saved = (await readPhotos()).sort((a, b) => a.order - b.order);
   for (const r of saved) { const p = tidyPhoto(r); if (!p || !(r.thumb instanceof Blob)) continue; delete p.order; thumbs.set(p.id, r.thumb); try { const img = await open(r.thumb); small.set(p.id, shrink(img, img.naturalWidth, img.naturalHeight)); photos.push(p); } catch { /* damaged */ } }

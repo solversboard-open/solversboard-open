@@ -11,6 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="open.css">
 <style>
+ .sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
+ #editor{display:grid;gap:20px}@media (min-width:940px){#editor{grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}#editor .cols{grid-template-columns:1fr}.tools{margin-top:0}}
  .stage{position:relative;display:grid;place-items:center;min-height:180px}
  #view{display:block;max-width:100%;border:1px solid var(--sb-border);border-radius:12px;touch-action:none;background:repeating-conic-gradient(#e9e4f5 0 25%,#fff 0 50%) 0 0/20px 20px}
  #ring{position:absolute;left:0;top:0;border:2px solid #fff;outline:1.5px solid var(--sb-purple);border-radius:50%;pointer-events:none}
@@ -34,29 +36,20 @@
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Image Background Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
 
-  <section class="sb-card" id="start">
-    <h2 style="margin-top:0">Add a photo</h2>
-    <label class="sb-drop" id="drop">
-      <input type="file" id="file" accept="image/*">
-      <strong>Drop a photo here</strong>, paste one, or tap to choose<br>
-      <span class="sb-muted">Photos where the subject stands out from the background work best. Nothing is uploaded.</span>
-    </label>
-  </section>
-
-  <section class="sb-card busy" id="busy" hidden>
-    <span class="spin"></span>
-    <p style="margin:0"><strong id="busyText">Removing the background…</strong></p>
-  </section>
-
-  <section class="sb-card" id="editor" hidden>
-    <h2 id="done" tabindex="-1" style="margin-top:0;outline:0">Your cut-out</h2>
-    <div class="stage" id="stage"><canvas id="view" aria-label="Photo with its background removed"></canvas><span id="ring" hidden></span></div>
+  <section class="sb-card" id="editor">
+    <div id="place">
+    <h2 id="done" tabindex="-1" style="margin-top:0;outline:0"><span class="sb-empty">Remove the background of a photo</span><span class="sb-full">Your cut-out</span></h2>
+    <label class="sb-drop sb-empty" id="drop"><input type="file" id="file" accept="image/*"><span class="sb-btn">Choose a photo</span><span>or drop one here, or paste it</span><span class="sb-muted">Photos where the subject stands out from the background work best. Nothing is uploaded.</span></label>
+    <p class="sb-try sb-empty">No photo at hand? <button type="button" id="example" data-free>Try an example</button></p>
+    <p id="startNote" role="alert" hidden></p>
+    <div class="busy" id="busy" hidden><span class="spin"></span><p style="margin:0"><strong id="busyText">Removing the background…</strong></p></div>
+    <div class="stage sb-full" id="stage"><canvas id="view" aria-label="Photo with its background removed"></canvas><span id="ring" hidden></span></div>
     <p id="msg" class="sb-muted" aria-live="polite" style="margin:10px 0 0"></p>
-
-    <div class="tools">
+    </div>
+    <div class="tools" id="tools">
       <div class="cols">
         <fieldset class="chips"><legend>Scribble roughly, edges are found for you</legend>
           <button type="button" class="chip" data-tool="keep" aria-pressed="false">Keep</button>
@@ -73,9 +66,9 @@
           <button type="button" class="chip" id="in" aria-label="Zoom in">+</button>
           <button type="button" class="chip" id="compare" aria-pressed="false">Show original</button>
         </fieldset>
-        <label class="sb-field">Brush size <input type="range" id="brush" min="6" max="120" value="36"></label>
+        <label class="sb-field" data-free>Brush size <input type="range" id="brush" min="6" max="120" value="36"></label>
       </div>
-      <fieldset class="chips"><legend>New background</legend>
+      <fieldset class="chips" data-free><legend>New background</legend>
         <button type="button" class="chip" data-bg="none" aria-pressed="true">Transparent</button>
         <button type="button" class="chip" data-bg="white" aria-pressed="false">White</button>
         <button type="button" class="chip" data-bg="color" aria-pressed="false">Colour</button>
@@ -85,21 +78,21 @@
         <input type="file" id="bgfile" accept="image/*" hidden>
       </fieldset>
       <div class="save">
-      <fieldset class="chips"><legend>Save as</legend>
+      <fieldset class="chips" data-free><legend>Save as</legend>
         <button type="button" class="chip" data-type="png" aria-pressed="true">PNG</button>
         <button type="button" class="chip" data-type="jpg" aria-pressed="false">JPEG</button>
         <button type="button" class="chip" data-type="webp" aria-pressed="false">WebP</button>
       </fieldset>
       <p class="sb-muted" id="typeNote" role="status" style="margin:-6px 0 0"></p>
       <div class="sb-row">
-        <label class="sb-field">Picture size <select id="size"><option value="0">Full size</option><option value="2048">Large, up to 2048 pixels</option><option value="1080">Medium, up to 1080 pixels</option><option value="512">Small, up to 512 pixels</option></select></label>
-        <label class="sb-field" id="qualityRow" hidden>Quality <select id="quality"><option value="0.93">High</option><option value="0.8">Medium, smaller file</option><option value="0.6">Low, smallest file</option></select></label>
+        <label class="sb-field" data-free>Picture size <select id="size"><option value="0">Full size</option><option value="2048">Large, up to 2048 pixels</option><option value="1080">Medium, up to 1080 pixels</option><option value="512">Small, up to 512 pixels</option></select></label>
+        <label class="sb-field" id="qualityRow" data-free hidden>Quality <select id="quality"><option value="0.93">High</option><option value="0.8">Medium, smaller file</option><option value="0.6">Low, smallest file</option></select></label>
       </div>
-      <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="crop" style="margin-top:5px"><span>Trim the empty space around the subject</span></label>
+      <label data-free style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="crop" style="margin-top:5px"><span>Trim the empty space around the subject</span></label>
       <div class="sb-row">
         <button class="sb-btn" id="save">Download PNG</button>
         <button class="sb-btn sb-secondary" id="copy">Copy picture</button>
-        <button class="sb-btn sb-secondary" id="another">Use a different photo</button>
+        <button class="sb-btn sb-secondary sb-full" id="another" data-free>Use a different photo</button>
       </div>
       </div>
     </div>

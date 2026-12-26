@@ -23,6 +23,7 @@ Choose, drop or paste up to 60 photos. Four buttons at the top decide what you d
 **Colour-blind view:** shows a picture as people with weak or no green, red or blue see it, and which main colours they would mix up.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - Every step can be undone, also after you moved on to another tool. Hold **Before** to see the photo without changes.
 - Zoom with + and −, two fingers, or Ctrl and the mouse wheel. The arrow keys move a chosen part, Delete removes it.
 - Photos and changes stay in this browser until you close them in the app. Clearing the browser data removes them, so save your pictures.

@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-audio-cutter-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'tape.js', 'render.js', 'player.js', 'save.js', 'store.js', 'record.js', 'words.js', 'bytes.js', 'mp4.js', 'webm.js', 'media.js', 'encode.js', 'vendor/lame.min.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-audio-cutter-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'tape.js', 'render.js', 'player.js', 'save.js', 'store.js', 'record.js', 'words.js', 'bytes.js', 'mp4.js', 'webm.js', 'media.js', 'encode.js', 'vendor/lame.min.js', 'empty.js', 'example-sound.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

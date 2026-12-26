@@ -10,6 +10,7 @@ Clean up voice recordings and videos: fans, traffic, wind, hiss and electrical h
 5. Download the video, a small sound file, or a full-quality WAV.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - It works on **steady** noise. Sudden or changing sounds, such as barking, keyboards, music, or other people talking, stay mostly as they are.
 - It is made for speech. In music, long notes can be mistaken for noise.
 - A voice that is buried in the noise can't be brought back.

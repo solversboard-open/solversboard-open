@@ -2,13 +2,14 @@ import { inspect } from './media.js';
 import { compress, examine, soundRate, canCompress, Friendly, Stopped } from './compress.js';
 import { formatBytes, formatTime, outputName } from './logic.js';
 import { plan } from './plan.js';
+import { setEmpty, askFirst } from './empty.js';
 
 const $ = id => document.getElementById(id);
 let st = null, job = 0, quality = 'balanced', running = false;         // st: { file, media, src, result }
 const TITLE = typeof document === 'undefined' ? '' : document.title;
 
 function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
-function show(part) { for (const id of ['start', 'opening', 'setup', 'working', 'finished']) $(id).hidden = id !== part; }
+function show(part) { for (const id of ['opening', 'setup', 'working', 'finished']) $(id).hidden = id !== (part === 'start' ? 'setup' : part); if (part === 'start' || part === 'setup') setEmpty(part === 'start'); }
 const options = () => ({ quality, limit: Math.max(0, +$('limit').value || 0) * 1e6, short: +$('short').value, fps: +$('fps').value, format: $('format').value, mute: $('mute').checked });
 const dims = (w, h, turned) => (turned ? `${h} × ${w}` : `${w} × ${h}`);
 
@@ -52,8 +53,9 @@ async function go() {
 
 function press(q) { quality = q; document.querySelectorAll('[data-quality]').forEach(b => b.setAttribute('aria-pressed', b.dataset.quality === q)); $('fit').hidden = q !== 'fit'; guess(); }
 function wire() {
-  if (!canCompress) { say('This browser cannot compress video. Use the latest Chrome, Edge, Safari or Firefox on a computer.'); $('start').hidden = true; }
+  if (!canCompress) { say('This browser cannot compress video. Use the latest Chrome, Edge, Safari or Firefox on a computer.'); $('setup').hidden = true; }
   $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
+  askFirst($('setup'), () => $('file').click());
   const drop = $('drop'); addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('sb-over'); }); addEventListener('dragleave', () => drop.classList.remove('sb-over'));
   addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('sb-over'); if (canCompress) open(e.dataTransfer.files[0]); });
   document.querySelectorAll('[data-quality]').forEach(b => { b.onclick = () => press(b.dataset.quality); });

@@ -2,12 +2,14 @@ import { convert } from './convert.js';
 import { Friendly, Stopped } from './compress.js';
 import { kindOf, targets, LABELS, formatBytes, uniqueNames } from './logic.js';
 import { makeZip } from './zip.js';
+import { setEmpty, askFirst } from './empty.js';
 
 const $ = id => document.getElementById(id), TITLE = typeof document === 'undefined' ? '' : document.title;
 let rows = [], running = false, stop = false, count = 0; const lastChoice = {};              // row: { file, kind, to, state: 'ready' | 'busy' | 'done' | 'failed', result, el }
 function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
 const make = (tag, more = {}, ...inside) => { const e = Object.assign(document.createElement(tag), more); e.append(...inside); return e; };
 
+const SHORT = { txt: 'Text', html: 'Web page', md: 'Markdown', docx: 'Word', xlsx: 'Excel' }, KINDS = [['image', 'Pictures', 'image/*'], ['video', 'Videos', 'video/*,.mkv'], ['audio', 'Sound', 'audio/*'], ['pdf', 'PDF', '.pdf'], ['docx', 'Word', '.docx'], ['md', 'Markdown', '.md,.markdown'], ['xlsx', 'Excel', '.xlsx,.xlsm'], ['csv', 'CSV', '.csv,.tsv']];
 function add(files) {
   if (running) { say('Wait until the current files are done, then add more.'); return; } const unknown = [];
   for (const file of files) { const kind = kindOf(file.name, file.type), list = kind && targets(file.name, kind); if (!list?.length) { unknown.push(file.name); continue; } rows.push(build({ id: ++count, file, kind, list, to: list.includes(lastChoice[kind]) ? lastChoice[kind] : list[0], state: 'ready' })); }
@@ -21,7 +23,7 @@ function build(r) {
 }
 function choose(r, to) { r.to = to; r.pick.value = to; r.state = 'ready'; r.result = null; r.info.textContent = formatBytes(r.file.size); r.info.classList.remove('bad'); r.get.hidden = true; }
 function refresh() {
-  const wait = rows.filter(r => r.state !== 'done'), done = rows.filter(r => r.state === 'done'); $('work').hidden = !rows.length; $('go').hidden = running || !wait.length; const again = wait.length > 0 && wait.every(r => r.state === 'failed'); $('go').classList.toggle('sb-secondary', again && done.length > 0); $('go').textContent = again ? 'Try again' : wait.length === 1 ? 'Convert' : `Convert ${wait.length} files`; $('stop').hidden = !running;
+  const wait = rows.filter(r => r.state !== 'done'), done = rows.filter(r => r.state === 'done'); setEmpty(!rows.length); $('go').hidden = running || (rows.length > 0 && !wait.length); $('more').hidden = running; const again = wait.length > 0 && wait.every(r => r.state === 'failed'); $('go').classList.toggle('sb-secondary', again && done.length > 0); $('go').textContent = again ? 'Try again' : wait.length < 2 ? 'Convert' : `Convert ${wait.length} files`; $('stop').hidden = !running;
   $('all').hidden = running || done.flatMap(r => r.result.files).length < 2; $('all').classList.toggle('sb-secondary', wait.length > 0 && !again); $('clear').hidden = running; $('gif').hidden = !rows.some(r => r.kind === 'video' && r.to === 'gif'); $('quality').disabled = running;
   for (const r of rows) { r.pick.disabled = r.drop.disabled = running; r.bar.hidden = r.state !== 'busy'; }
 }
@@ -42,6 +44,10 @@ async function pack(files, name) { const names = uniqueNames(files.map(f => f.na
 function download(r) { const f = r.result.files; if (f.length === 1) save(f[0].blob, f[0].name); else pack(f, r.file.name.replace(/\.[^.]*$/, '') + `-${r.to}.zip`); }
 
 function wire() {
+  const ask = (accept = '') => { $('file').accept = accept; $('file').click(); $('file').accept = accept; };
+  // Before there are files: what every kind can become. Pressing one remembers it and asks for the files.
+  for (const [kind, name, accept] of KINDS) $('kinds').append(make('div', {}, make('strong', { textContent: `${name} to` }), make('span', {}, ...targets('', kind).map(to => make('button', { type: 'button', textContent: SHORT[to] ?? to.toUpperCase(), ariaLabel: `${name} to ${LABELS[to]}`, onclick: () => { lastChoice[kind] = to; ask(accept); } })))));
+  askFirst($('work'), () => ask()); $('more').onclick = () => ask(); refresh();
   $('file').onchange = e => { add([...e.target.files]); e.target.value = ''; }; $('go').onclick = go; $('stop').onclick = () => { stop = true; }; $('all').onclick = () => pack(rows.filter(r => r.state === 'done').flatMap(r => r.result.files), 'converted-files.zip');
   $('clear').onclick = () => { rows = []; $('list').replaceChildren(); say(''); refresh(); $('file').focus(); };
   const again = test => { for (const r of rows) if (r.state === 'done' && test(r)) choose(r, r.to); refresh(); }; $('quality').onchange = () => again(() => true); for (const id of ['gifStart', 'gifLength', 'gifWidth']) $(id).onchange = () => again(r => r.kind === 'video' && r.to === 'gif');

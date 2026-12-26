@@ -16,6 +16,7 @@ Cut the start and end off a video, take out the middle, join several videos, cro
 - The app picks Fast by itself when your cuts allow it.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file.
 - The sound is always saved again (160 kbps), so it stays in step with the pictures. Joins get a very short fade, so they don't click.
 - Videos with different sizes can be joined: fill the picture and cut the edges, or show everything with black bars.
 - Phones note which way up a video goes; that is respected.

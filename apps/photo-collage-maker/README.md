@@ -13,6 +13,7 @@ Make a collage, print different photos on one sheet at their real size, make a c
 4. Download a PDF for printing, or pictures.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - **Printing at the right size:** choose "Actual size" or 100 % in the print window. "Fit to page" makes photos smaller.
 - Printers often can't print the outer few millimetres of the paper. Keep a paper margin of about 5 mm.
 - The app says when a photo has too few pixels to print sharply (under 150 dots per inch).

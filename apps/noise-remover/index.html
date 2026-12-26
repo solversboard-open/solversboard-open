@@ -35,45 +35,39 @@
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio and Video Background Noise Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
   <p id="msg" class="sb-banner" role="status" hidden></p>
 
-  <section class="sb-card" id="start">
-    <h2 style="margin-top:0">Add a recording</h2>
-    <label class="sb-drop" id="drop">
-      <input type="file" id="file" accept="audio/*,video/*,.mkv,.m4a,.opus">
-      <strong>Drop a sound or video file here</strong>, or tap to choose<br>
-      <span class="sb-muted">Best at steady noise: fans, traffic, wind, hiss and electrical hum. Up to 1 hour. Nothing is uploaded.</span>
-    </label>
-  </section>
-
   <section class="sb-card" id="opening" hidden><p style="margin:0" role="status"><strong id="openingText">Opening…</strong></p></section>
 
-  <section class="sb-card" id="editor" hidden>
-    <h2 id="title" tabindex="-1" style="margin-top:0;outline:0;overflow-wrap:anywhere"></h2>
+  <section class="sb-card" id="editor">
+    <h2 style="margin-top:0" class="sb-empty">Remove background noise</h2>
+    <h2 id="title" class="sb-full" tabindex="-1" style="margin-top:0;outline:0;overflow-wrap:anywhere"></h2>
+    <label class="sb-drop sb-empty" id="drop"><input type="file" id="file" accept="audio/*,video/*,.mkv,.m4a,.opus"><span class="sb-btn">Choose a sound or video</span><span>or drop one here</span><span class="sb-muted">Best at steady noise: fans, traffic, wind, hiss and electrical hum. Up to 1 hour. Nothing is uploaded.</span></label>
+    <p class="sb-try sb-empty">No recording at hand? <button type="button" id="example" data-free>Try an example</button></p>
     <video id="video" muted playsinline hidden></video>
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position">
+    <canvas class="sb-full" id="wave" aria-hidden="true"></canvas>
+    <input type="range" class="sb-full" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position">
     <div class="play">
       <button class="sb-btn" id="play">Play</button>
-      <div class="chips" role="group" aria-label="Which sound to hear">
+      <div class="chips" role="group" aria-label="Which sound to hear" data-free>
         <button type="button" class="chip" data-hear="before" aria-pressed="false">Before</button>
         <button type="button" class="chip" data-hear="after" aria-pressed="true">After</button>
       </div>
       <span id="time" class="sb-muted"></span>
     </div>
-    <div id="work"><div class="sb-progress" id="bar"><i></i></div><p class="sb-muted" id="result" role="status" style="margin:8px 0 0"></p></div>
+    <div id="work" class="sb-full"><div class="sb-progress" id="bar"><i></i></div><p class="sb-muted" id="result" role="status" style="margin:8px 0 0"></p></div>
 
     <div class="cols">
       <div style="display:grid;gap:18px;align-content:start">
-        <fieldset class="chips"><legend>How much to remove</legend>
+        <fieldset class="chips" data-free><legend>How much to remove</legend>
           <button type="button" class="chip" data-strength="light" aria-pressed="false">Light</button>
           <button type="button" class="chip" data-strength="normal" aria-pressed="true">Normal</button>
           <button type="button" class="chip" data-strength="strong" aria-pressed="false">Strong</button>
         </fieldset>
         <div>
-          <fieldset class="chips"><legend>What is noise?</legend>
+          <fieldset class="chips" data-free><legend>What is noise?</legend>
             <button type="button" class="chip" data-find="auto" aria-pressed="true">Find it for me</button>
             <button type="button" class="chip" data-find="pick" aria-pressed="false">I'll show you</button>
           </fieldset>
@@ -84,7 +78,7 @@
           </div>
         </div>
       </div>
-      <div style="display:grid;gap:8px;align-content:start">
+      <div data-free style="display:grid;gap:8px;align-content:start">
         <label class="check"><input type="checkbox" id="rumble" checked><span>Remove low rumble<small>Wind, traffic and desk bumps. Switch off for music.</small></span></label>
         <label class="check"><input type="checkbox" id="hum" checked><span>Remove electrical hum, if there is any</span></label>
         <label class="check"><input type="checkbox" id="louder"><span>Make a quiet recording louder</span></label>
@@ -94,7 +88,7 @@
       <button class="sb-btn" id="saveVideo" hidden>Download video</button>
       <button class="sb-btn" id="saveSmall">Download sound</button>
       <button class="sb-btn sb-secondary" id="saveWav">Download WAV</button>
-      <button class="sb-btn sb-secondary" id="another">Use a different file</button>
+      <button class="sb-btn sb-secondary sb-full" id="another">Use a different file</button>
     </div>
     <p class="sb-muted" id="saveNote" style="margin:12px 0 0"></p>
   </section>

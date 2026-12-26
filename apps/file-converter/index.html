@@ -20,51 +20,34 @@
  .x{grid-column:4;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--sb-muted);font:inherit;cursor:pointer}.x:hover{background:var(--sb-purple-soft)}.x:disabled{opacity:.3}
  #list .sb-progress{grid-column:1/-1}
  .opts{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:18px}.opts .sb-field{min-width:0}.opts input{width:110px}
- details li{margin:6px 0}
+ .sb-drop.sb-empty{min-height:190px}#kinds{display:grid;margin:6px 0 18px}#kinds>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--sb-border)}#kinds strong{font-size:.95rem}#kinds span{display:flex;flex-wrap:wrap;gap:6px}#kinds button{min-height:40px;padding:0 13px;border:1px solid var(--sb-border);border-radius:99px;background:#fff;color:var(--sb-text);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}#kinds button:hover{border-color:var(--sb-purple);background:var(--sb-purple-soft)}#kinds button:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+ @media (max-width:480px){#kinds>div{grid-template-columns:1fr}}
  :is(.x,select,input,summary):focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
  @media (max-width:640px){#list li{grid-template-columns:minmax(0,1fr) 40px}.name{grid-row:1}.x{grid-column:2;grid-row:1}.to{grid-column:1/-1}#list .sb-btn{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Universal File Converter</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
   <p id="msg" class="sb-banner" role="status" hidden></p>
 
-  <section class="sb-card">
-    <h2 style="margin-top:0">Add files</h2>
-    <label class="sb-drop" id="drop">
-      <input type="file" id="file" multiple>
-      <strong>Drop files here</strong>, or tap to choose<br>
-      <span class="sb-muted">Pictures, videos, sound, PDF, Word, Excel and more. Nothing is uploaded.</span>
-    </label>
-  </section>
-
-  <section class="sb-card" id="work" hidden>
-    <h2 style="margin-top:0">Convert to</h2>
+  <section class="sb-card" id="work">
+    <h2 style="margin-top:0">Convert your files</h2>
+    <label class="sb-drop sb-empty" id="drop"><input type="file" id="file" multiple><span class="sb-btn">Choose files</span><span>or drop them here, as many as you like</span><span class="sb-muted">Pictures, videos, sound, PDF, Word, Excel and more. Nothing is uploaded.</span></label>
+    <div id="kinds" class="sb-empty" role="group" aria-label="What to convert"></div>
+    <p class="sb-muted sb-empty" style="margin:0 0 18px">Web pages, plain text, JSON and most other picture, video and sound files work too.</p>
     <ul id="list"></ul>
+    <p class="sb-full" style="margin:0 0 14px"><button type="button" class="sb-btn sb-secondary" id="more">Add more files</button></p>
     <div class="opts">
-      <label class="sb-field">Quality <select id="quality"><option value="high">High</option><option value="balanced">Medium, smaller files</option><option value="small">Low, smallest files</option></select></label>
+      <label class="sb-field" data-free>Quality <select id="quality"><option value="high">High</option><option value="balanced">Medium, smaller files</option><option value="small">Low, smallest files</option></select></label>
       <div class="opts" id="gif" style="margin:0" hidden>
         <label class="sb-field">GIF starts at (seconds) <input type="number" id="gifStart" min="0" step="any" value="0" inputmode="decimal"></label>
         <label class="sb-field">GIF length (up to 30) <input type="number" id="gifLength" min="0.2" max="30" step="any" value="6" inputmode="decimal"></label>
         <label class="sb-field">GIF width <select id="gifWidth"><option value="320">320 pixels</option><option value="480" selected>480 pixels</option><option value="640">640 pixels</option></select></label>
       </div>
     </div>
-    <div class="sb-row"><button class="sb-btn" id="go">Convert</button><button class="sb-btn sb-secondary" id="stop" hidden>Stop</button><button class="sb-btn" id="all" hidden>Download all (.zip)</button><button class="sb-btn sb-secondary" id="clear">Clear list</button></div>
-  </section>
-
-  <section class="sb-card">
-    <details><summary><strong>What can it convert?</strong></summary>
-      <ul>
-        <li><strong>Pictures</strong> (JPG, PNG, WebP, GIF, SVG, AVIF, BMP, ICO) to JPG, PNG, WebP, PDF, GIF, ICO or BMP</li>
-        <li><strong>Videos</strong> (MP4, MOV, WebM, MKV) to MP4, WebM or GIF, or just the sound as MP3, M4A or WAV</li>
-        <li><strong>Sound</strong> (MP3, WAV, M4A, OGG, FLAC and others) to MP3, M4A or WAV</li>
-        <li><strong>PDF</strong> to JPG or PNG pictures, or plain text</li>
-        <li><strong>Word</strong> (DOCX) to web page, Markdown or plain text, and those back to Word</li>
-        <li><strong>Tables</strong>: Excel (XLSX), CSV and JSON, in every direction</li>
-      </ul>
-    </details>
+    <div class="sb-row"><button class="sb-btn" id="go">Convert</button><button class="sb-btn sb-secondary" id="stop" hidden>Stop</button><button class="sb-btn" id="all" hidden>Download all (.zip)</button><button class="sb-btn sb-secondary sb-full" id="clear" data-free>Clear list</button></div>
   </section>
 
   <p class="sb-muted">Your files never leave this device. Check the results before you delete the originals.</p>

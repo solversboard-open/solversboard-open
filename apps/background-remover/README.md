@@ -10,6 +10,7 @@ Cut the subject out of a photo and give it a new background. Everything happens 
 5. Choose **PNG**, **JPEG** or **WebP** (any background works with any type), a picture size, and whether to trim the empty space around the subject. Then download, or use **Copy picture** to paste it somewhere else.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - It works by colour and edges; it does not know what a person or a cat is. Photos where the subject stands out from the background often need no help. Busy photos, or a subject the same colour as its background, need some scribbles.
 - Fine hair, fur, glass and thin straps are hard. Check the edges before you use the result.
 - Photos over 12 megapixels are reduced to 12, so phones don't run out of memory. The app tells you when this happens.

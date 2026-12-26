@@ -4,6 +4,8 @@ import { stamp, hasSignature } from './stamp.js';
 import { openFonts, Paper } from './paper.js';
 import { setUp, askSignature, remembered, forget } from './sign.js';
 import { t, placeHint } from './words.js';
+import { setEmpty, askFirst } from './empty.js';
+import { exampleForm } from './example-form.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); e.title = t(e.dataset.label); }
@@ -17,7 +19,7 @@ const problem = key => { $('problem').hidden = !key; $('problem').textContent = 
 function askPassword(again) { $('pass').value = ''; $('pass-wrong').hidden = !again; $('pass-box').showModal(); $('pass').focus(); return new Promise(ok => { $('pass-form').onsubmit = e => { e.preventDefault(); $('pass-box').close(); ok($('pass').value); }; $('pass-cancel').onclick = () => { $('pass-box').close(); ok(null); }; $('pass-box').oncancel = () => ok(null); }); }
 
 async function open(f) {
-  const mine = ++turn; problem(''); $('busy').hidden = false; $('drop').hidden = true; let pdf = null, gone = false;
+  const mine = ++turn; problem(''); $('busy').hidden = false; $('place').hidden = true; let pdf = null, gone = false;
   try {
     await fontsReady; const bytes = new Uint8Array(await f.arrayBuffer()); pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; const task = pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false, enableXfa: true });
     task.onPassword = (use, why) => { $('busy').hidden = true; askPassword(why === 2).then(p => { if (p === null) { gone = true; task.destroy(); } else { $('busy').hidden = false; use(p); } }); };
@@ -25,10 +27,11 @@ async function open(f) {
     const pages = []; for (let n = 1; n <= pdf.numPages; n++) { const page = await pdf.getPage(n), view = page.getViewport({ scale: 1 }); pages.push({ page, w: view.width, h: view.height, transform: view.transform, fields: fieldsOf(await page.getAnnotations(), r => view.convertToViewportRectangle(r)), items: [] }); }
     file?.pdf.destroy(); let locked = !!(await pdf.getMetadata().catch(() => null))?.info?.EncryptFilterName; if (!locked) try { await PDFLib.PDFDocument.load(bytes, { updateMetadata: false }); } catch { locked = true; }
     const values = new Map(); for (const p of pages) for (const x of p.fields) if (x.kind === 'check' || x.kind === 'radio') { if (!values.has(x.name)) values.set(x.name, 'Off'); if (x.value === x.on) values.set(x.name, x.on); } else if (x.kind !== 'sign') values.set(x.name, x.value);
-    file = { pdf, bytes, name: f.name, pages, values, locked }; dirty = false; chosen = null; zoom = 0; const n = pages.reduce((s, p) => s + p.fields.filter(x => !x.locked).length, 0); $('about').textContent = n ? t('hasForm', { n }) : t('noForm'); $('about-locked').hidden = !locked; $('about-signed').hidden = !hasSignature(bytes); $('name').textContent = f.name; $('editor').hidden = false; pick(''); choose(null); build();
-  } catch (e) { if (!e.key && !gone) console.warn(e); pdf?.destroy(); $('drop').hidden = !!file; $('editor').hidden = !file; if (!gone) problem(e.key ?? 'bad'); } finally { $('busy').hidden = true; }
+    file = { pdf, bytes, name: f.name, pages, values, locked }; dirty = false; chosen = null; zoom = 0; const n = pages.reduce((s, p) => s + p.fields.filter(x => !x.locked).length, 0); $('about').textContent = n ? t('hasForm', { n }) : t('noForm'); $('about-locked').hidden = !locked; $('about-signed').hidden = !hasSignature(bytes); $('name').textContent = f.name; setEmpty(false); pick(''); choose(null); build();
+  } catch (e) { if (!e.key && !gone) console.warn(e); pdf?.destroy(); setEmpty(!file); if (!gone) problem(e.key ?? 'bad'); } finally { $('busy').hidden = true; $('place').hidden = false; }
 }
 const choice = files => { const f = files?.[0]; if (f && (!dirty || confirm(t('foot')))) open(f); };
+askFirst($('editor'), () => $('file').click()); $('example').onclick = async () => open(await exampleForm(PDFLib));
 for (const id of ['file', 'file2']) $(id).onchange = e => { const l = [...e.target.files]; e.target.value = ''; choice(l); };
 addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('sb-over'); }); addEventListener('dragleave', () => $('drop').classList.remove('sb-over')); addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('sb-over'); choice(e.dataTransfer.files); });
 

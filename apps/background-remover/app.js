@@ -1,5 +1,7 @@
 import { WORK_SIDE, fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, toGray, edgeCoefficients, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, saveSize, formatBytes, outputName } from './logic.js';
 import { splitInBackground } from './engine.js';
+import { setEmpty, isEmpty, askFirst } from './empty.js';
+import { examplePhoto } from './example.js';
 
 const $ = id => document.getElementById(id);
 const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -11,7 +13,7 @@ const ADDS = { keep: true, restore: true };
 const st = { name: '', w: 0, h: 0, photo: null, cut: null, prev: null, view: { zoom: 1, x: 0, y: 0 }, tool: 'remove', bg: 'none', type: 'png', bgImage: null, blur: null, ops: [], split: null, original: false, busy: false, job: 0 };
 const stamp = make(1, 1);
 
-function show(id) { for (const s of ['start', 'busy', 'editor']) $(s).hidden = s !== id; }
+function show(id) { const on = id === 'busy'; $('busy').hidden = !on; $('tools').inert = on; for (const s of ['drop', 'stage', 'msg']) $(s).hidden = on; if (!on) setEmpty(id === 'start'); }
 function say(text) { $('msg').textContent = text; }
 
 /* ---------- photo in, cut-out ready ---------- */
@@ -43,8 +45,7 @@ async function open(file) {
   }
 }
 function startNote(text) {
-  let p = $('startNote');
-  if (!p) { p = Object.assign(document.createElement('p'), { id: 'startNote' }); p.setAttribute('role', 'alert'); $('start').append(p); }
+  const p = $('startNote');
   p.textContent = text; p.hidden = !text;
 }
 
@@ -112,7 +113,7 @@ function paint(ctx) {
 let frame = 0;
 function render() { frame ||= requestAnimationFrame(() => { frame = 0; draw(); }); }
 function draw() {
-  if (!st.cut || $('editor').hidden) return;
+  if (!st.cut || isEmpty() || $('stage').hidden) return;
   const v = $('view'), room = $('stage').clientWidth - 2, dpr = Math.min(2, devicePixelRatio || 1);
   const cssH = Math.min(room * st.h / st.w, Math.max(260, innerHeight * 0.62)), cssW = cssH * st.w / st.h;
   v.style.width = cssW + 'px'; v.style.height = cssH + 'px';
@@ -243,6 +244,7 @@ async function copy() {
 
 function wire() {
   $('file').addEventListener('change', e => { open(e.target.files[0]); e.target.value = ''; });
+  askFirst($('editor'), () => $('file').click()); $('example').addEventListener('click', () => open(examplePhoto('person', 'example.jpg'))); refreshButtons();
   const drop = $('drop');
   document.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('sb-over'); });
   document.addEventListener('dragleave', () => drop.classList.remove('sb-over'));
@@ -261,7 +263,7 @@ function wire() {
     } catch { say('That background picture could not be opened.'); }
   });
   $('undo').addEventListener('click', undo);
-  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !$('editor').hidden) { e.preventDefault(); undo(); } });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !isEmpty()) { e.preventDefault(); undo(); } });
   $('in').addEventListener('click', () => zoomBy(1.6)); $('out').addEventListener('click', () => zoomBy(1 / 1.6));
   $('compare').addEventListener('click', () => { st.original = !st.original; refreshButtons(); render(); });
   $('save').addEventListener('click', save);

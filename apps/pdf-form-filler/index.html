@@ -21,6 +21,7 @@
  .bad{color:var(--sb-bad);font-weight:600}.hint{font-size:.85rem;color:var(--sb-muted);margin:6px 0 0}
  .pick{position:relative;display:inline-flex;align-items:center}.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--sb-purple);outline-offset:2px}
  #name{overflow-wrap:anywhere;margin:0 auto 0 0;font-size:1.05rem}
+ #place{margin:16px 0}#place .sb-drop{min-height:clamp(230px,52vh,520px)}
  #sheets{overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0;padding:0 0 4px}
  .sheet{position:relative;margin:0 auto 16px;background:#fff;box-shadow:0 0 0 1px var(--sb-border),0 6px 24px #1e103814;overflow:hidden}
  .sheet>canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -58,13 +59,13 @@
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Form Filler and Signer</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
-  <label class="sb-drop" id="drop"><input type="file" id="file" accept="application/pdf,.pdf"><strong data-t="drop"></strong> <span data-t="dropOr"></span><br><span class="sb-muted" data-t="dropNote"></span></label>
   <p id="busy" role="status" data-t="opening" hidden></p><p class="bad" id="problem" role="alert" hidden></p>
-  <div id="editor" hidden>
-    <section class="sb-card"><div class="sb-row"><h2 id="name"></h2><label class="mini pick"><span data-t="another"></span><input type="file" id="file2" accept="application/pdf,.pdf"></label></div><p id="about" style="margin:10px 0 0"></p><p class="hint" id="about-locked" data-t="pictures" hidden></p><p class="bad" id="about-signed" data-t="signed" hidden></p></section>
-    <div id="sheets"></div>
+  <div id="editor">
+    <section class="sb-card sb-full"><div class="sb-row"><h2 id="name"></h2><label class="mini pick"><span data-t="another"></span><input type="file" id="file2" accept="application/pdf,.pdf"></label></div><p id="about" style="margin:10px 0 0"></p><p class="hint" id="about-locked" data-t="pictures" hidden></p><p class="bad" id="about-signed" data-t="signed" hidden></p></section>
+    <div id="place"><label class="sb-drop sb-empty" id="drop"><input type="file" id="file" accept="application/pdf,.pdf"><span class="sb-btn" data-t="pickPdf"></span><span data-t="dropOr"></span><span class="sb-muted" data-t="dropNote"></span></label><p class="sb-try sb-empty"><button type="button" id="example" data-free data-t="tryIt"></button></p></div>
+    <div id="sheets" class="sb-full"></div>
     <div class="bar"><p class="hint" id="hint" role="status" style="margin:0" hidden></p>
       <div class="line" id="item-tools" role="group" data-label="chosen" hidden><button class="mini icon" type="button" id="smaller" data-label="smaller">−</button><button class="mini icon" type="button" id="bigger" data-label="bigger">+</button><label><span class="sb-sr" data-t="color"></span><select id="color"><option value="black" data-t="black"></option><option value="blue" data-t="blue"></option></select></label><label id="gap-box"><span data-t="gap"></span><input type="range" id="gap" min="0" max="30" step="0.25" style="width:110px" data-label="gapHint"></label><button class="mini" type="button" id="new-sign" data-t="change"></button><button class="mini" type="button" id="remove" data-t="remove"></button></div>
       <div class="line"><div id="tools" role="group" data-label="tools"></div><button class="mini icon end" type="button" id="zoom-out" data-label="zoomOut">⊖</button><button class="mini icon" type="button" id="zoom-in" data-label="zoomIn">⊕</button><button class="mini" type="button" id="share" data-t="share" hidden></button><button class="sb-btn" type="button" id="download" data-t="download"></button></div></div>

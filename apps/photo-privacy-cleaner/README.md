@@ -8,6 +8,7 @@ Photos can carry the place, date, phone and owner inside the file. See what your
 3. Press **Download clean photos**. Several photos come as one zip.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - **No quality loss:** JPEG, PNG, WebP and GIF photos that you only clean keep every dot. Only the parts needed to show the picture are copied; everything else is left behind, known or not. Photos with covered parts are saved again.
 - **Checked twice:** each clean photo is read again before you get it. If anything were left, it would not be saved.
 - **What you can keep:** the date (useful for photo albums), the camera name and the colour profile. A note about which way up the photo goes is always kept when it is needed.

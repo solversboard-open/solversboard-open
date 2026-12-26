@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-subtitle-maker-v0.1.0';
+const CACHE = 'sb-open-subtitle-maker-v0.2.0';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'voice.js', 'sound.js', 'paint.js', 'burn.js', 'starters.js', 'words.js', 'keep.js', 'compress.js', 'encode.js', 'media.js', 'mp4.js', 'webm.js', 'plan.js', 'bytes.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

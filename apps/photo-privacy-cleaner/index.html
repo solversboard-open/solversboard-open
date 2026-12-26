@@ -42,26 +42,28 @@
  #sum{margin:0 0 10px;padding:10px 14px;border-radius:12px;font-weight:600;background:#fff1f2;color:#9f1239}#sum.ok{background:#ecfdf5;color:#065f46}
  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .sb-btn{flex:1 1 100%}.acts .mini{flex:1 1 auto}#fx-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px;margin-top:10px}
  .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
- @media(max-width:860px){.work{display:flex;flex-direction:column;align-items:stretch}.work>div{display:contents}.work .sb-card{margin-block:8px}.work>.sb-card{order:1}#save-card{order:2}}@media(max-width:480px){#found li{grid-template-columns:1fr}}
+ @media(max-width:860px){.work{display:flex;flex-direction:column;align-items:stretch}.work>div{display:contents}.work .sb-card{margin-block:8px}.work>.sb-card{order:1}#save-card{order:2}[data-empty] .work>.sb-card{order:0}}@media(max-width:480px){#found li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Photo Privacy Cleaner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
-  <section class="sb-card"><h2 data-t="add"></h2><div class="start"><label class="sb-btn pick"><span data-t="files"></span><input type="file" id="files" accept="image/*,.heic,.heif" multiple></label></div><p class="hint" data-t="addHint"></p><p id="busy" role="status" style="font-weight:600;margin:10px 0 0" hidden></p></section>
-  <div id="work" hidden>
-  <section class="sb-card"><div class="tools" style="margin:0"><h2 id="count" style="margin:0"></h2><button class="mini push" type="button" id="clear" data-t="clear"></button></div><ol id="strip" data-label="photos"></ol></section>
+  <p id="busy" class="sb-banner" role="status" hidden></p>
+  <div id="work">
+  <section class="sb-card sb-full"><div class="tools" style="margin:0"><h2 id="count" style="margin:0"></h2><label class="mini pick" for="files" data-t="add"></label><button class="mini push" type="button" id="clear" data-t="clear"></button></div><ol id="strip" data-label="photos"></ol></section>
   <div class="work">
-    <section class="sb-card"><div class="tools" style="margin:0"><h2 id="title" style="margin:0;overflow-wrap:anywhere;flex:1 1 160px"></h2><button class="mini" type="button" id="remove" data-t="remove"></button></div>
-      <div class="tools"><div class="chips" id="tools" role="group" data-label="tools"></div></div>
-      <div id="stage"><canvas id="draw" data-label="picture"></canvas><button id="sel" type="button" data-label="selected" hidden><span id="grip"></span></button></div>
+    <section class="sb-card"><div class="tools" style="margin:0"><h2 class="sb-empty" data-t="head" style="margin:0"></h2><h2 id="title" class="sb-full" style="margin:0;overflow-wrap:anywhere;flex:1 1 160px"></h2><button class="mini sb-full" type="button" id="remove" data-t="remove"></button></div>
+      <div class="tools"><div class="chips" data-free id="tools" role="group" data-label="tools"></div></div>
+      <label class="sb-drop sb-empty" style="margin-top:12px"><input type="file" id="files" accept="image/*,.heic,.heif" multiple><span class="sb-btn" data-t="files"></span><span class="sb-muted" data-t="addHint"></span></label>
+      <p class="sb-try sb-empty"><button type="button" id="example" data-free data-t="tryIt"></button></p>
+      <div id="stage" class="sb-full"><canvas id="draw" data-label="picture"></canvas><button id="sel" type="button" data-label="selected" hidden><span id="grip"></span></button></div>
       <p class="hint" id="tip"></p>
       <div class="tools"><button class="mini icon" type="button" id="undo-edit" data-label="undoEdit">↶</button><button class="mini icon" type="button" id="redo-edit" data-label="redoEdit">↷</button><button class="mini" type="button" id="middle" data-t="middle"></button><button class="mini" type="button" id="drop" data-t="drop" hidden></button></div>
-      <div class="tools"><strong data-t="cover"></strong><div class="chips" id="effects" role="group" data-label="cover"></div></div>
-      <div id="fx-box"><label class="sb-field" id="strength-box"><span data-t="strength"></span><input type="range" id="strength" min="0" max="1" step="0.05"></label><label class="sb-field" id="color-box"><span data-t="color"></span><input type="color" id="color"></label><label class="sb-field" id="size-box"><span data-t="size"></span><input type="range" id="size" min="0.008" max="0.08" step="0.002"></label></div><p class="hint" id="fx-hint"></p></section>
-    <div><section class="sb-card"><h2 data-t="hidden"></h2><p id="sum" role="status"></p><ul id="found"></ul><p class="hint" id="note" hidden></p></section>
-    <section class="sb-card" id="save-card"><h2 data-t="save"></h2><p class="hint" style="margin:0 0 6px" data-t="saveHint"></p><label class="check"><input type="checkbox" id="k-date"><span data-t="keepDate"></span></label><label class="check"><input type="checkbox" id="k-camera"><span data-t="keepCamera"></span></label><label class="check"><input type="checkbox" id="k-color"><span data-t="keepColor"></span></label><label class="check"><input type="checkbox" id="rename"><span data-t="rename"></span></label><p class="bad" id="name-bad" data-t="nameBad" hidden></p>
+      <div class="tools"><strong data-t="cover"></strong><div class="chips" data-free id="effects" role="group" data-label="cover"></div></div>
+      <div id="fx-box" data-free><label class="sb-field" id="strength-box"><span data-t="strength"></span><input type="range" id="strength" min="0" max="1" step="0.05"></label><label class="sb-field" id="color-box"><span data-t="color"></span><input type="color" id="color"></label><label class="sb-field" id="size-box"><span data-t="size"></span><input type="range" id="size" min="0.008" max="0.08" step="0.002"></label></div><p class="hint" id="fx-hint"></p></section>
+    <div><section class="sb-card"><h2 data-t="hidden"></h2><p class="hint sb-empty" data-t="hiddenWhat"></p><p id="sum" class="sb-full" role="status"></p><ul id="found"></ul><p class="hint" id="note" hidden></p></section>
+    <section class="sb-card" id="save-card"><h2 data-t="save"></h2><p class="hint" style="margin:0 0 6px" data-t="saveHint"></p><label class="check" data-free><input type="checkbox" id="k-date"><span data-t="keepDate"></span></label><label class="check" data-free><input type="checkbox" id="k-camera"><span data-t="keepCamera"></span></label><label class="check" data-free><input type="checkbox" id="k-color"><span data-t="keepColor"></span></label><label class="check" data-free><input type="checkbox" id="rename"><span data-t="rename"></span></label><p class="bad" id="name-bad" data-t="nameBad" hidden></p>
       <div class="acts"><button class="sb-btn" type="button" id="all"></button><button class="mini" type="button" id="one" data-t="one"></button><button class="mini" type="button" id="share" data-t="share" hidden></button></div><div class="tools" id="progress" hidden><span id="progress-text" role="status"></span><button class="mini" type="button" id="stop" data-t="stop"></button></div><p class="hint" id="result" role="status"></p></section></div>
   </div></div>
   <p class="sb-muted" data-t="foot"></p>

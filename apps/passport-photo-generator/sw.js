@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-passport-photo-generator-v0.2.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-passport-photo-generator-v0.3.0';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'empty.js', 'example.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

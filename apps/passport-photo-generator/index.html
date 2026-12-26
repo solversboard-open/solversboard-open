@@ -16,61 +16,55 @@
  .sb-field{min-width:0;grid-template-columns:minmax(0,1fr)} .sb-field select{width:100%;min-width:0;text-overflow:ellipsis}
  .controls{display:grid;gap:14px}
  @media (max-width:700px){.editor{grid-template-columns:1fr}#view{margin:0 auto;display:block}}
+ .editor{margin-top:16px}@media (min-width:700px){main[data-empty] .editor{grid-template-columns:1fr 1fr}main[data-empty] .editor>div{min-width:0}}
 </style>
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Passport Photo Generator</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
 
-  <section class="sb-card" id="start">
-    <h2 style="margin-top:0">1. Add a photo of yourself</h2>
-    <label class="sb-drop" id="drop">
-      <input type="file" id="file" accept="image/*">
-      <strong>Drop a photo here</strong> or tap to choose<br>
-      <span class="sb-muted">A recent, front-facing photo with a plain background works best. Nothing is uploaded.</span>
-    </label>
-  </section>
-
-  <section class="sb-card" id="editor" hidden>
-    <h2 style="margin-top:0">2. Size, position and download</h2>
-    <label class="sb-field" style="max-width:520px">Photo type
+  <section class="sb-card" id="editor">
+    <h2 style="margin-top:0">Your passport or ID photo</h2>
+    <label class="sb-field" style="max-width:520px" data-free>Photo type
       <select id="std"></select>
     </label>
-    <p class="sb-row" id="custom" hidden>
+    <p class="sb-row" id="custom" data-free hidden>
       <label class="sb-field">Width (mm) <input type="number" id="cw" min="10" max="200" value="35"></label>
       <label class="sb-field">Height (mm) <input type="number" id="ch" min="10" max="200" value="45"></label>
     </p>
-    <p class="sb-row" id="customPx" hidden>
+    <p class="sb-row" id="customPx" data-free hidden>
       <label class="sb-field">Width (pixels) <input type="number" id="pw" min="50" max="4000" value="600"></label>
       <label class="sb-field">Height (pixels) <input type="number" id="ph" min="50" max="4000" value="800"></label>
     </p>
     <p class="sb-banner" id="note" hidden></p>
     <div class="editor">
       <div>
-        <canvas id="view" width="327" height="420" aria-label="Photo preview. Drag to move."></canvas>
+        <label class="sb-drop sb-empty" id="drop"><input type="file" id="file" accept="image/*"><span class="sb-btn">Choose a photo</span><span>or drop one here</span><span class="sb-muted">A recent, front-facing photo with a plain background works best. Nothing is uploaded.</span></label>
+        <p class="sb-try sb-empty">No photo at hand? <button type="button" id="example" data-free>Try an example</button></p>
+        <canvas class="sb-full" id="view" width="327" height="420" aria-label="Photo preview. Drag to move."></canvas>
         <p class="sb-muted" id="dims" style="margin:6px 0 0"></p>
         <p id="soft" role="status" style="margin:6px 0 0;max-width:327px" hidden><strong>This part of your photo is small, so the result may look soft.</strong> Zoom out or use a larger photo.</p>
       </div>
       <div class="controls">
         <label class="sb-field">Zoom <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
-        <p class="sb-muted" style="margin:-8px 0 0">Drag the photo to move it. Line your face up with the dashed guide.</p>
+        <p class="sb-muted sb-full" style="margin:-8px 0 0">Drag the photo to move it. Line your face up with the dashed guide.</p>
         <label class="sb-field">Brightness <input type="range" id="bright" min="70" max="140" value="100"></label>
         <label class="sb-field">Contrast <input type="range" id="contrast" min="70" max="140" value="100"></label>
-        <label><input type="checkbox" id="guides" checked> Show face guide</label>
+        <label data-free><input type="checkbox" id="guides" checked> Show face guide</label>
         <hr style="width:100%;border:0;border-top:1px solid var(--sb-border)">
         <div id="print" class="controls">
-        <label class="sb-field">Print sheet
+        <label class="sb-field" data-free>Print sheet
           <select id="sheet"></select>
         </label>
         <p class="sb-muted" id="sheetInfo" style="margin:-8px 0 0"></p>
         <button class="sb-btn" id="dlSheet">Download print sheet</button>
         </div>
-        <label class="sb-field">Max file size for online forms (KB, optional)
+        <label class="sb-field" data-free>Max file size for online forms (KB, optional)
           <input type="number" id="maxkb" min="10" placeholder="e.g. 200" inputmode="numeric">
         </label>
         <button class="sb-btn sb-secondary" id="dlOne">Download single photo</button>
-        <button class="sb-btn sb-secondary" id="another">Use a different photo</button>
+        <button class="sb-btn sb-secondary sb-full" id="another">Use a different photo</button>
       </div>
     </div>
     <p id="msg" class="sb-muted" aria-live="polite"></p>

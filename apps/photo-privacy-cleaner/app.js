@@ -2,6 +2,8 @@ import { readHidden, strip as withoutHidden, makeExif } from './meta.js';
 import { bounds, cellSize, coarse, hit, moved, sized, between, tellsDate, cleanNames } from './hide.js';
 import { makeZip } from './zip.js';
 import { t } from './words.js';
+import { setEmpty, askFirst } from './empty.js';
+import { examplePhoto } from './example.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, canvas = (w, h) => make('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }), rest = () => new Promise(r => setTimeout(r)), pen = c => c.getContext('2d', { willReadFrequently: true });
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); if (e.matches('.icon')) e.title = e.ariaLabel; } $('draw').setAttribute('role', 'img');
@@ -23,10 +25,11 @@ $('files').onchange = e => { const f = [...e.target.files]; e.target.value = '';
 addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); }); addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); if (e.dataTransfer?.files.length) addFiles(e.dataTransfer.files); });
 addEventListener('beforeunload', e => { if (photos.some(p => p.edits.length && !p.saved)) e.preventDefault(); });
 function strip() {
-  $('work').hidden = !photos.length; $('count').textContent = photos.length === 1 ? t('count1') : t('count', { n: photos.length }); $('all').textContent = photos.length === 1 ? t('all1') : t('all', { n: photos.length }); $('one').hidden = photos.length < 2; names();
+  setEmpty(!photos.length); $('count').textContent = photos.length === 1 ? t('count1') : t('count', { n: photos.length }); $('all').textContent = photos.length < 2 ? t('all1') : t('all', { n: photos.length }); $('one').hidden = photos.length < 2; names();
   $('strip').replaceChildren(...photos.map((p, i) => { const n = p.hidden.items.length, b = make('button', { type: 'button', ariaLabel: `${t('photo', { n: i + 1, name: p.name })}. ${n ? t('finds', { n }) : t('none')}`, title: p.name, onclick: () => pick(p) }, make('img', { src: p.thumb, alt: '' }), make('span', { className: 'flag' + (n ? '' : ' ok'), textContent: n ? t('finds', { n }) : t('none') })); b.setAttribute('aria-current', p === now); return make('li', {}, b); }));
 }
 async function pick(p) { now = p; chosen = -1; view = null; strip(); found(); if (!p) return; $('strip').children[photos.indexOf(p)]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('title').textContent = p.name; let i = null; try { i = await picture(p.file); } catch { return; } if (now !== p) return; view = shrunk(i, 1400); $('draw').width = view.width; $('draw').height = view.height; show(); }
+askFirst($('work'), () => $('files').click()); $('example').onclick = () => addFiles([examplePhoto('person', 'example.jpg', true)]);
 $('remove').onclick = () => { const p = now, i = photos.indexOf(p); if (i < 0 || busy) return; photos.splice(i, 1); pick(photos[Math.min(i, photos.length - 1)] ?? null); say(t('removed'), () => { photos.splice(i, 0, p); pick(p); }); }; $('clear').onclick = () => { if (busy) return; const was = photos; photos = []; pick(null); say(t('cleared'), () => { photos = [...was, ...photos]; pick(photos[0]); }); };
 
 /* ---------- what is hidden ---------- */
@@ -54,7 +57,7 @@ function show() {
 }
 const before = () => { now.past.push(JSON.stringify(now.edits)); if (now.past.length > 100) now.past.shift(); now.next = []; now.saved = false; };
 const step = (from, to) => { if (!now?.[from].length) return; now[to].push(JSON.stringify(now.edits)); now.edits = JSON.parse(now[from].pop()); now.saved = false; chosen = -1; show(); }; $('undo-edit').onclick = () => step('past', 'next'); $('redo-edit').onclick = () => step('next', 'past');
-chips($('tools'), ['box', 'oval', 'brush', 'crop'], k => { tool = k; chosen = k === 'crop' ? now.edits.findIndex(e => e.t === 'crop') : -1; show(); }); chips($('effects'), ['pixel', 'blur', 'solid'], k => { effect = k; change({ fx: k }); });
+chips($('tools'), ['box', 'oval', 'brush', 'crop'], k => { tool = k; chosen = k === 'crop' && now ? now.edits.findIndex(e => e.t === 'crop') : -1; show(); }); chips($('effects'), ['pixel', 'blur', 'solid'], k => { effect = k; change({ fx: k }); });
 let tuning = 0; function change(more, slide) { if (now?.edits[chosen]) { if (!slide || Date.now() - tuning > 1200) before(); tuning = slide ? Date.now() : 0; now.edits[chosen] = { ...now.edits[chosen], ...more }; now.saved = false; } show(); }
 $('strength').oninput = () => { strength = +$('strength').value; change({ s: strength }, true); }; $('color').oninput = () => { color = $('color').value; change({ color }, true); }; $('size').oninput = () => { thick = +$('size').value; change({ r: thick }, true); };
 const look = () => ({ fx: effect, s: strength, color }); function put(e) { before(); if (e.t === 'crop') now.edits = now.edits.filter(x => x.t !== 'crop'); now.edits.push(e); chosen = now.edits.length - 1; }
@@ -91,5 +94,5 @@ function download(name, blob) { const url = URL.createObjectURL(blob); make('a',
 const give = async files => (files.length === 1 ? download(files[0].name, new Blob([files[0].data], { type: files[0].type })) : download(t('zip') + '.zip', await makeZip(files))); $('all').onclick = () => work([...photos], give); $('one').onclick = () => work([now], give); $('stop').onclick = () => { halt = true; };
 let can = false; try { can = !!navigator.canShare?.({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] }); } catch { /* sharing is not available */ } $('share').hidden = !can; $('share').onclick = () => work([...photos], files => navigator.share({ files: files.map(f => new File([f.data], f.name, { type: f.type })) }));
 
-show();
+strip(); show();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }

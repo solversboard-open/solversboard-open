@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-video-trimmer-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'cut.js', 'join.js', 'words.js', 'bytes.js', 'compress.js', 'encode.js', 'media.js', 'mp4.js', 'plan.js', 'webm.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-video-trimmer-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'cut.js', 'join.js', 'words.js', 'bytes.js', 'compress.js', 'encode.js', 'media.js', 'mp4.js', 'plan.js', 'webm.js', 'empty.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

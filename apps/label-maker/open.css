@@ -39,4 +39,11 @@ input[type=number], input[type=text], select { min-height: 40px; padding: 0 10px
 .sb-progress > i { display: block; height: 100%; width: 0; background: var(--sb-purple); transition: width .2s; }
 .sb-banner { padding: 10px 14px; border-radius: 12px; background: var(--sb-purple-soft); color: var(--sb-link); font-size: .85rem; font-weight: 600; }
 .sb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (max-width: 480px) { .sb-card { padding: 14px; } .sb-btn { width: 100%; } }
+/* Before a file is there (<main data-empty>): the whole tool can be seen, and the drop area lies where the file will be. See packages/page/empty.js. */
+main:not([data-empty]) .sb-empty, main[data-empty] .sb-full { display: none !important; }
+.sb-drop.sb-empty { display: grid; align-content: center; justify-items: center; gap: 6px; width: 100%; min-height: clamp(190px, 38vh, 380px); font: inherit; color: inherit; }
+.sb-drop.sb-empty > .sb-btn { margin-bottom: 6px; pointer-events: none; }
+.sb-try { margin: 10px 0 0; text-align: center; color: var(--sb-muted); font-size: .9rem; }
+.sb-try button { min-height: 40px; padding: 0 14px; border: 1px solid var(--sb-border); border-radius: 10px; background: var(--sb-card); color: var(--sb-link); font: inherit; font-weight: 600; cursor: pointer; }
+main[data-empty] :is(select, input:not([type=file]), textarea, [role=slider]):not([data-free], [data-free] *, .sb-empty *) { pointer-events: none; }
+@media (max-width: 480px) { .sb-card { padding: 14px; } .sb-btn { width: 100%; } .sb-drop.sb-empty { min-height: 190px; padding: 20px 14px; } .sb-drop.sb-empty > .sb-btn { width: auto; } }

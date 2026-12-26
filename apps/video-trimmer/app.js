@@ -3,6 +3,7 @@ import { examine, repack, canCompress, Friendly, Stopped } from './compress.js';
 import { copyPlan, copyFilm, drawFilm, outFormat, stills } from './join.js';
 import { showTime, readTime, frameAt, snap, total, turned, windowOf, fromWindow, outSize, goodRate, newName, size, shift } from './cut.js';
 import { t } from './words.js';
+import { setEmpty, askFirst } from './empty.js';
 
 const $ = id => document.getElementById(id), THUMBS = 14, SHAPES = { '9:16': 9 / 16, '1:1': 1, '16:9': 16 / 9, '4:5': 4 / 5 };
 let sources = [], clips = [], cur = 0, shape = 'keep', ratio = 1, fit = false, mode = null, now = 0, playing = '', job = 0, busy = false, result = null, past = [], nextId = 1, format = 'mp4';
@@ -35,7 +36,7 @@ async function add(files) {
     } catch (e) { console.warn(e); bad.push(e instanceof Friendly ? (e.message.startsWith(file.name) ? e.message : `${file.name}: ${e.message}`) : t('badFile', { n: file.name })); }
   }
   busy = false; $('busy').hidden = true; say('msg', bad.join(' ')); if (!clips.length) return; if (first) { past = []; const i = src(clips[0]).info; format = await outFormat(...Object.values(outSize([{ w: i.w, h: i.h }], i.w / i.h, false, 1080)), 30) ?? 'mp4'; }
-  $('work').hidden = false; $('add-hint').hidden = true; pick(first ? 0 : cur); if (first) $('title').scrollIntoView({ block: 'nearest' });
+  setEmpty(false); pick(first ? 0 : cur); if (first) $('title').scrollIntoView({ block: 'nearest' });
 }
 function draw(s) { stills(s, THUMBS, 96, (n, c, at) => { s.thumbs[n] = { c, at }; if (src(clip() ?? {}) === s) strip(); list(); }, () => !sources.includes(s)).catch(e => console.warn(e)); }
 
@@ -104,7 +105,9 @@ function list() {
   $('sum').textContent = t(clips.length === 1 ? 'sum1' : 'sum', { n: clips.length, len: showTime(total(clips), true) });
 }
 function move(i, by) { mark(); const id = clip().id; clips = shift(clips, i, by); cur = clips.findIndex(c => c.id === id); changed(); }
-function empty() { pause(); $('work').hidden = true; $('add-hint').hidden = false; player.removeAttribute('src'); delete player.dataset.url; player.load(); stale(); }
+/** Before there is a video: every tool can be seen, and pressing one asks for the video. */
+function still() { setEmpty(true); $('kept').style.cssText = 'left:0;width:100%'; $('h0').style.left = '0'; $('h1').style.left = '100%'; $('s0').style.width = $('s1').style.width = '0'; $('turn').textContent = '↻ ' + t('turn'); $('undo').disabled = $('go').disabled = false; for (const [n, v] of [['shape', 'keep'], ['fit', ''], ['mode', 'exact']]) document.querySelectorAll(`[data-${n}]`).forEach(b => { b.setAttribute('aria-pressed', b.dataset[n] === v); b.disabled = false; }); for (const id of ['play', 'play-all', 'back', 'forward', 'start-here', 'end-here', 'split', 'turn']) $(id).disabled = false; for (const id of ['fit-box', 'whole', 'only-box', 'crop-hint', 'no-play', 'win']) $(id).hidden = true; $('vol-box').hidden = false; $('vol').value = 1; $('vol-out').textContent = '100%'; for (const id of ['clock', 'sum', 'mode-hint', 'guess', 'save-msg']) $(id).textContent = ''; $('t0').value = $('t1').value = ''; $('list').replaceChildren(); $('thumbs').replaceChildren(); }
+function empty() { pause(); still(); player.removeAttribute('src'); delete player.dataset.url; player.load(); stale(); }
 function frame() {
   const c = clip(), R = theRatio(), odd = clips.some(x => { const u = upright(x); return Math.abs(u.w / u.h - R) > 0.004; }); document.querySelectorAll('[data-shape]').forEach(b => b.setAttribute('aria-pressed', b.dataset.shape === shape)); document.querySelectorAll('[data-fit]').forEach(b => b.setAttribute('aria-pressed', !!b.dataset.fit === fit));
   $('fit-box').hidden = !odd || shape === 'own'; $('turn').textContent = '↻ ' + t('turn'); $('only-box').hidden = clips.length < 2; $('whole').hidden = shape === 'keep' && c.z === 1 && c.cx === 0.5 && c.cy === 0.5;
@@ -151,7 +154,8 @@ function framing(set, name) { mark(name); const c = clip(); for (const x of $('o
 
 function wire() {
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); }); document.querySelectorAll('[data-label]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.label)); if (e.matches('.icon')) e.title = t(e.dataset.label); });
-  if (!canCompress) { say('msg', t('noTools')); $('files').disabled = true; return; }
+  if (!canCompress) { say('msg', t('noTools')); $('files').disabled = true; $('work').inert = true; return; }
+  askFirst($('work'), () => $('files').click()); $('add-more').onclick = () => $('files').click(); still();
   $('files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; add(f); };
   addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('over'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('over'); }); addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('over'); add([...e.dataTransfer.files]); });
   $('undo').onclick = undo; $('toast').lastElementChild.onclick = () => { $('toast').hidden = true; undo(); };
@@ -163,7 +167,7 @@ function wire() {
   let hold = null;
   track.onpointerdown = e => { if (e.button) return; pause(); const end = e.target.closest('.end'); hold = end ? { w: +(end.id === 'h1'), slip: timeAt(e) - (end.id === 'h1' ? clip().to : clip().from), name: 'drag' + e.timeStamp } : { w: -1 }; track.setPointerCapture(e.pointerId); if (end) end.focus({ preventScroll: true }); else { track.focus({ preventScroll: true }); seek(timeAt(e)); } e.preventDefault(); };
   track.onpointermove = e => { if (!hold) return; if (hold.w < 0) seek(timeAt(e)); else trim(hold.w, timeAt(e) - hold.slip, hold.name); }; track.onpointerup = track.onpointercancel = () => { hold = null; };
-  track.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (e.key === ' ' && e.target === track) { e.preventDefault(); return start(false); } if (!d) return; e.preventDefault(); const end = e.target.closest('.end'); if (!end) return stepBy(d, e.shiftKey); const s = src(clip()), w = +(end.id === 'h1'), v = w ? clip().to : clip().from, i = frameAt(s.shown, v), to = e.shiftKey ? v + d : v >= s.info.seconds - 1e-4 ? (d < 0 ? s.shown.at(-1) : v) : s.shown[Math.max(0, i + d)] ?? s.info.seconds; pause(); trim(w, to, 'key' + w); };
+  track.onkeydown = e => { if (!clip()) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (e.key === ' ' && e.target === track) { e.preventDefault(); return start(false); } if (!d) return; e.preventDefault(); const end = e.target.closest('.end'); if (!end) return stepBy(d, e.shiftKey); const s = src(clip()), w = +(end.id === 'h1'), v = w ? clip().to : clip().from, i = frameAt(s.shown, v), to = e.shiftKey ? v + d : v >= s.info.seconds - 1e-4 ? (d < 0 ? s.shown.at(-1) : v) : s.shown[Math.max(0, i + d)] ?? s.info.seconds; pause(); trim(w, to, 'key' + w); };
   document.querySelectorAll('[data-shape]').forEach(b => { b.onclick = () => { mark(); const c = clip(), R = theRatio(), next = b.dataset.shape; if (next === 'own' && shape !== 'own') { const u = upright(c), v = windowOf(u.w, u.h, R, c), k = v.w > u.w * 0.97 && v.h > u.h * 0.97 ? 0.8 : 1; ratio = R; for (const x of clips) if (k < 1 && x.z > 0.97) x.z = k; } else if (next === 'keep' || shape === 'own') for (const x of clips) Object.assign(x, { cx: 0.5, cy: 0.5, z: 1 }); shape = next; if (next === 'own') fit = false; changed(); }; });
   document.querySelectorAll('[data-fit]').forEach(b => { b.onclick = () => { mark(); fit = !!b.dataset.fit; changed(); }; });
   $('turn').onclick = () => framing(c => { c.turn = (c.turn + 1) % 4; }); $('whole').onclick = () => { mark(); shape = 'keep'; for (const c of clips) Object.assign(c, { cx: 0.5, cy: 0.5, z: 1 }); changed(); };
@@ -175,7 +179,7 @@ function wire() {
   win.onpointerdown = e => { if (e.button) return; win.setPointerCapture(e.pointerId); win.focus({ preventScroll: true }); grab = { x: e.clientX, y: e.clientY, r: rect(), grow: e.target.id === 'grip', k: upright(clip()).w / $('stage').clientWidth, name: 'win' + e.timeStamp }; e.preventDefault(); };
   win.onpointermove = e => { if (!grab) return; const dx = (e.clientX - grab.x) * grab.k, dy = (e.clientY - grab.y) * grab.k, r = { ...grab.r }; if (!grab.grow) return slide(r, dx, dy, grab.name); if (shape === 'own') { r.w += dx; r.h += dy; } else r.w += Math.abs(dx) > Math.abs(dy * theRatio()) ? dx : dy * theRatio(); put(r, grab.name); }; win.onpointerup = win.onpointercancel = () => { grab = null; };
   win.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const u = upright(clip()), k = u.w / 50, r = rect(); if (e.shiftKey) { r.w += (shape === 'own' ? d[0] : d[0] || d[1]) * k; r.h += d[1] * k; put(r, 'winkey'); } else slide(r, d[0] * k, d[1] * k, 'winkey'); };
-  document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { mode = b.dataset.mode; saveBox(); }; }); $('size').onchange = () => { saveBox(); };
+  document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { mode = b.dataset.mode; saveBox(); }; }); $('size').onchange = () => { if (clip()) saveBox(); };
   $('go').onclick = go; $('stop').onclick = () => { job++; busy = false; lock(false); document.title = TITLE; stale(); toast(t('stopped')); $('go').focus(); }; $('again').onclick = () => { stale(); $('go').focus({ preventScroll: true }); };
   $('download').onclick = () => { const a = Object.assign(document.createElement('a'), { href: result.url, download: result.name }); document.body.append(a); a.click(); a.remove(); };
   addEventListener('resize', () => { if (clip()) stage(); }); addEventListener('beforeunload', e => { if (clips.length && !result) e.preventDefault(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });

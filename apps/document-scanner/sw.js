@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-document-scanner-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'find.js', 'flatten.js', 'store.js', 'camera.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'zip.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-document-scanner-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'find.js', 'flatten.js', 'store.js', 'camera.js', 'words.js', 'paper.js', 'font.js', 'bytes.js', 'zip.js', 'empty.js', 'example.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

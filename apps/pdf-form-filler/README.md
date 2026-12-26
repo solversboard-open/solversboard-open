@@ -10,6 +10,7 @@ Fill in and sign any PDF on your own device: no printing, no upload, no account,
 5. Press **Download PDF**. You get a final copy named `<name>-filled.pdf`; your original is not changed.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - In the saved copy the form boxes become part of the page, so it looks the same everywhere and can't be edited as a form. Keep the original if you may need to change something.
 - Everything happens on your device. What you type is **not saved** until you download. Only a signature is remembered, and only if you tick the box; you can delete it at any time.
 - Text shrinks to fit its box. A box turns red when the text is still too long.

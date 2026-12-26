@@ -9,6 +9,7 @@ Turn phone photos of paper into straight, clean PDF pages. Free, no account, no 
 4. Download one PDF, download pictures, or share the PDF from your phone.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - **Upload limits:** set a largest file size (200 KB to 5 MB) and the quality is lowered only as far as needed. Check afterwards that the text can still be read.
 - **ID cards:** photograph the front and back, then choose "Two pages" under "On each sheet". Cards are placed in their real size.
 - **Page shape:** the real shape is worked out from the photo. Pages close to A4 or US Letter become exactly that. You can also choose the shape yourself.

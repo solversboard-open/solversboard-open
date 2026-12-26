@@ -1,6 +1,6 @@
 // Every word people see lives here, so the app can be translated by adding a second list like `en`.
 const en = {
-  offline: 'Ready to work offline.', drop: 'Drop a PDF here', dropOr: 'or tap to choose', dropNote: 'Forms with boxes, scanned forms and letters all work.', opening: 'Opening…', another: 'Open another PDF',
+  offline: 'Ready to work offline.', tryIt: 'Try an example form', pickPdf: 'Choose a PDF', dropOr: 'or drop it here', dropNote: 'Forms with boxes, scanned forms and letters all work.', opening: 'Opening…', another: 'Open another PDF',
   bad: 'This file could not be opened. It may be damaged, or not a PDF.', xfa: 'This PDF uses an old Adobe form type (XFA) that browsers cannot fill in. Open it in Adobe Acrobat Reader, or ask for a normal PDF.', noFill: 'The maker of this PDF does not allow filling, changing or printing it, so this app leaves it alone.',
   locked: 'This PDF needs a password', password: 'Password', unlock: 'Open', cancel: 'Cancel', wrong: 'That password is not right. Try again.',
   hasForm: 'This PDF has {n} boxes to fill in. Tap one and type. Use the tools below for anything else.', noForm: 'This PDF has no boxes of its own. Pick a tool below, then tap the page where it should go.', pictures: 'This PDF is protected, so its pages will be saved as pictures. They look the same, but their text can’t be selected.', signed: 'This PDF already has a digital signature. Adding anything makes that signature invalid.',

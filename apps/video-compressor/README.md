@@ -9,6 +9,7 @@ Make big videos small enough to email, message or store. Everything happens on y
 4. Watch the result, then download it. If you don't like it, choose **Try other settings**.
 
 ## Good to know
+- All tools can be seen before you open a file. Pressing one asks for the file.
 - **Compressing always loses a little quality.** With Best quality or Balanced it is usually hard to see. When a long video must fit a small size, the picture gets softer, and the app warns you.
 - Videos that are already well compressed, such as ones downloaded from the web or received in a chat app, may not get much smaller. The app says so.
 - **MP4** plays almost anywhere. **WebM** is often smaller, but some phones, TVs and video editors can't open it.

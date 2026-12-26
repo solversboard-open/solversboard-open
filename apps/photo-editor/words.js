@@ -1,6 +1,6 @@
 // Every word the app shows, in one place, ready for translation.
 const en = {
-  offline: 'Ready to work offline.', full: 'This browser can\'t save the photos. Save your pictures before you close the page.', modes: 'What to do', m_edit: 'Edit', m_colors: 'Colours', m_compare: 'Compare', m_blind: 'Colour-blind view',
+  offline: 'Ready to work offline.', tryIt: 'Try an example', full: 'This browser can\'t save the photos. Save your pictures before you close the page.', modes: 'What to do', m_edit: 'Edit', m_colors: 'Colours', m_compare: 'Compare', m_blind: 'Colour-blind view',
   a_edit: 'Crop, improve, write on and repair photos. Your own file is never changed.', a_colors: 'See which colours a picture has. Press a spot in the picture for its colour code.', a_compare: 'Find what is different between two pictures.', a_blind: 'See a picture the way people with a colour vision deficiency see it.',
   drop: 'Choose photos', dropHint: 'or drop them here, or paste a picture', opening: 'Opening {n} of {all}…', cantOpen: 'Can\'t open: {names}', tooMany: 'Up to {n} photos at a time.', photos: 'Photos', add: 'Add photos', close: 'Close this photo', closeAll: 'Close all', closed: 'Closed', undo: 'Undo', redo: 'Redo', ready: 'Picture',
   before: 'Before', beforeLong: 'Before: hold to see the photo without changes', reset: 'Start again', wasReset: 'Back to the original', bigger: 'Zoom in', smaller: 'Zoom out', shrunk: 'This photo is very large. It is edited and saved at {w} × {h}.', tools: 'Tools',

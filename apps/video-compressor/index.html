@@ -33,37 +33,30 @@
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Universal Video Compressor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
+<main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
   <p id="msg" class="sb-banner" role="status" hidden></p>
 
-  <section class="sb-card" id="start">
-    <h2 style="margin-top:0">Add a video</h2>
-    <label class="sb-drop" id="drop">
-      <input type="file" id="file" accept="video/*,.mkv">
-      <strong>Drop a video here</strong>, or tap to choose<br>
-      <span class="sb-muted">MP4, MOV, WebM or MKV. Nothing is uploaded.</span>
-    </label>
-  </section>
-
   <section class="sb-card" id="opening" hidden><p style="margin:0" role="status"><strong id="openingText">Opening…</strong></p></section>
 
-  <section class="sb-card" id="setup" hidden>
-    <h2 id="title" tabindex="-1" style="margin-top:0;outline:0"></h2>
-    <p class="sb-muted" id="facts" style="margin:0"></p>
+  <section class="sb-card" id="setup">
+    <h2 style="margin-top:0" class="sb-empty">Make a video smaller</h2>
+    <h2 id="title" class="sb-full" tabindex="-1" style="margin-top:0;outline:0"></h2>
+    <label class="sb-drop sb-empty" id="drop"><input type="file" id="file" accept="video/*,.mkv"><span class="sb-btn">Choose a video</span><span>or drop one here</span><span class="sb-muted">MP4, MOV, WebM or MKV. Nothing is uploaded.</span></label>
+    <p class="sb-muted sb-full" id="facts" style="margin:0"></p>
     <div class="stack">
-      <fieldset class="chips"><legend>How small?</legend>
+      <fieldset class="chips" data-free><legend>How small?</legend>
         <button type="button" class="chip" data-quality="high" aria-pressed="false">Best quality</button>
         <button type="button" class="chip" data-quality="balanced" aria-pressed="true">Balanced</button>
         <button type="button" class="chip" data-quality="small" aria-pressed="false">Small file</button>
         <button type="button" class="chip" data-quality="fit" aria-pressed="false">Fit a size</button>
       </fieldset>
-      <div id="fit" hidden>
+      <div id="fit" data-free hidden>
         <label class="sb-field">Largest size in MB <input type="number" id="limit" min="1" max="4000" step="any" value="25" inputmode="decimal"></label>
         <div class="chips" role="group" aria-label="Common sizes"><button type="button" class="chip" data-mb="10">10</button><button type="button" class="chip" data-mb="16">16</button><button type="button" class="chip" data-mb="25">25</button><button type="button" class="chip" data-mb="100">100</button></div>
         <span class="sb-muted" style="flex-basis:100%">Many email services stop at about 25 MB. Limits change, so check the service you use.</span>
       </div>
-      <details><summary>More choices</summary>
+      <details data-free open><summary>More choices</summary>
         <div class="grid">
           <label class="sb-field">Picture size <select id="short"><option value="0">Automatic</option><option value="4320">Keep as it is</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
           <label class="sb-field">Pictures per second <select id="fps"><option value="0">Keep as it is</option><option value="30">At most 30</option><option value="24">At most 24</option><option value="15">At most 15</option></select></label>
@@ -71,8 +64,8 @@
         </div>
         <label class="check" id="muteRow" style="margin-top:14px"><input type="checkbox" id="mute"><span>Remove the sound</span></label>
       </details>
-      <p id="guess" role="status"></p>
-      <div class="sb-row"><button class="sb-btn" id="go">Compress video</button><button class="sb-btn sb-secondary" id="another">Use a different video</button></div>
+      <p class="sb-full" id="guess" role="status"></p>
+      <div class="sb-row"><button class="sb-btn" id="go">Compress video</button><button class="sb-btn sb-secondary sb-full" id="another">Use a different video</button></div>
     </div>
   </section>
 

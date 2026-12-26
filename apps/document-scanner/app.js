@@ -6,6 +6,8 @@ import { cameraScreen } from './camera.js';
 import { Paper } from './paper.js';
 import { makeZip } from './zip.js';
 import { t } from './words.js';
+import { setEmpty, askFirst } from './empty.js';
+import { examplePhoto } from './example.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, canvas = (w, h) => make('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }), rest = () => new Promise(r => setTimeout(r));
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); if (e.tagName === 'BUTTON') e.title = e.ariaLabel; }
@@ -15,7 +17,7 @@ const bytesOf = (c, q) => Uint8Array.from(atob(c.toDataURL('image/jpeg', q).spli
 
 /* ---------- pages ---------- */
 // A page: { id, order, blob, w, h, corners, turns, look, dark, shape, unsure }. The photo is kept as it was; everything else is worked out from it.
-const BIG = 3600; let pages = [], now = null, mode = 'result', busy = false, halt = false; const thumbs = new Map(), used = { look: 'clean', dark: 0.5 };
+const BIG = 3600; let pages = [], now = null, mode = 'result', busy = false, halt = false; const thumbs = new Map(), used = { look: 'clean', dark: 0.5, shape: 'auto' };
 const keep = async list => { list.forEach(p => { p.order = pages.indexOf(p); }); $('full').hidden = await savePages(list); }; let waiting = 0; const keepSoon = p => { clearTimeout(waiting); waiting = setTimeout(() => keep([p]), 400); };
 const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 async function open(blob) { const url = URL.createObjectURL(blob); try { const i = await loadImage(url); await i.decode?.().catch(() => {}); return i; } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); } }
@@ -23,7 +25,7 @@ function shrunk(picture, w, h, most) { const k = Math.min(1, most / Math.max(w, 
 const look = (c, w, h) => { const s = shrunk(c, w, h, 900), r = findPage(s.getContext('2d').getImageData(0, 0, s.width, s.height).data, s.width, s.height); return r && { corners: r.corners.map(p => [p[0] * w / s.width, p[1] * h / s.height]), sure: r.sure }; };
 /** picture: anything a canvas can draw. */
 async function addPage(picture, w, h) {
-  const c = shrunk(picture, w, h, BIG), found = look(c, c.width, c.height), p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), order: pages.length, blob: new Blob([bytesOf(c, 0.92)], { type: 'image/jpeg' }), w: c.width, h: c.height, corners: found?.corners ?? wholePhoto(c.width, c.height), turns: 0, look: used.look, dark: used.dark, shape: 'auto', unsure: !found || found.sure < 0.5 };
+  const c = shrunk(picture, w, h, BIG), found = look(c, c.width, c.height), p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), order: pages.length, blob: new Blob([bytesOf(c, 0.92)], { type: 'image/jpeg' }), w: c.width, h: c.height, corners: found?.corners ?? wholePhoto(c.width, c.height), turns: 0, look: used.look, dark: used.dark, shape: used.shape, unsure: !found || found.sure < 0.5 };
   pages.push(p); photos.clear(); photos.set(p.id, Promise.resolve(c)); await thumb(p); await keep([p]); return p;
 }
 async function addFiles(files) {
@@ -43,18 +45,20 @@ async function finish(p, dpi) {
 async function thumb(p, from) { const c = from ?? (await finish(p, 60)).canvas; thumbs.set(p.id, shrunk(c, c.width, c.height, 220).toDataURL('image/jpeg', 0.75)); }
 
 /* ---------- the list ---------- */
-function strip() { $('pages').hidden = !pages.length; $('count').textContent = pages.length === 1 ? t('count1') : t('count', { n: pages.length }); $('strip').replaceChildren(...pages.map((p, i) => { const b = make('button', { type: 'button', ariaLabel: t('page', { n: i + 1 }), onclick: () => pick(p) }, make('img', { src: thumbs.get(p.id) ?? '', alt: '' }), make('span', { textContent: i + 1 })); b.setAttribute('aria-current', p === now); return make('li', {}, b); })); const i = pages.indexOf(now); $('left').disabled = i <= 0; $('right').disabled = i < 0 || i >= pages.length - 1; $('same').hidden = pages.length < 2; }
-function pick(p) { now = p; if (p) { mode = p.unsure ? 'corners' : 'result'; used.look = p.look; used.dark = p.dark; } strip(); $('strip').children[pages.indexOf(p)]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); show(); }
+function strip() { setEmpty(!pages.length); $('count').textContent = pages.length === 1 ? t('count1') : t('count', { n: pages.length }); $('strip').replaceChildren(...pages.map((p, i) => { const b = make('button', { type: 'button', ariaLabel: t('page', { n: i + 1 }), onclick: () => pick(p) }, make('img', { src: thumbs.get(p.id) ?? '', alt: '' }), make('span', { textContent: i + 1 })); b.setAttribute('aria-current', p === now); return make('li', {}, b); })); const i = pages.indexOf(now); $('left').disabled = i <= 0; $('right').disabled = i < 0 || i >= pages.length - 1; $('same').hidden = pages.length < 2; }
+function pick(p) { now = p; if (p) { mode = p.unsure ? 'corners' : 'result'; used.look = p.look; used.dark = p.dark; used.shape = 'auto'; } strip(); $('strip').children[pages.indexOf(p)]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); show(); }
 const move = by => { const i = pages.indexOf(now), j = i + by; if (i < 0 || j < 0 || j >= pages.length) return; [pages[i], pages[j]] = [pages[j], pages[i]]; keep([pages[i], pages[j]]); strip(); $('strip').children[j].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }; $('left').onclick = () => move(-1); $('right').onclick = () => move(1);
 $('remove').onclick = () => { const p = now, i = pages.indexOf(p); if (i < 0) return; pages.splice(i, 1); dropPages([p.id]); keep(pages); pick(pages[Math.min(i, pages.length - 1)] ?? null); say(t('removed'), () => { pages.splice(i, 0, p); keep(pages); pick(p); }); };
 $('clear').onclick = () => { const was = pages; pages = []; photos.clear(); dropPages(was.map(p => p.id)); pick(null); $('size').textContent = ''; say(t('cleared'), () => { pages = [...was, ...pages]; keep(pages); pick(pages[0]); }); };
 $('turn').onclick = () => { now.turns = (now.turns + 1) % 4; mode = 'result'; changed(); show(); };
 
 /* ---------- one page ---------- */
-chips($('modes'), ['result', 'corners'], k => { mode = k; show(); }); chips($('looks'), LOOKS, k => { now.look = used.look = k; mode = 'result'; changed(); show(); }); $('dark').oninput = () => { now.dark = used.dark = +$('dark').value; mode = 'result'; changed(); show(); }; $('shape').onchange = () => { now.shape = $('shape').value; mode = 'result'; changed(); show(); };
+const restyle = () => { mode = 'result'; if (now) changed(); show(); };
+askFirst($('pages'), () => $('files').click()); $('more-camera').onclick = () => $('open-camera').click(); $('example').onclick = () => addFiles([examplePhoto('page', 'example.jpg')]);
+chips($('modes'), ['result', 'corners'], k => { mode = k; show(); }); chips($('looks'), LOOKS, k => { used.look = k; if (now) now.look = k; restyle(); }); $('dark').oninput = () => { used.dark = +$('dark').value; if (now) now.dark = used.dark; restyle(); }; $('shape').onchange = () => { used.shape = $('shape').value; if (now) now.shape = used.shape; restyle(); };
 $('same').onclick = async () => { for (const p of pages) { p.look = now.look; p.dark = now.dark; } keep(pages); for (const p of [...pages]) { if (p !== now) await thumb(p); strip(); } say(t('sameDone')); };
 let drawing = 0, again = false; const changed = () => keepSoon(now);
-function show() { if (!now) return; press($('modes'), mode); press($('looks'), now.look); $('dark').value = now.dark; $('dark-box').hidden = now.look === 'photo'; $('shape').value = now.shape; const c = mode === 'corners'; $('photo').hidden = $('corner-tools').hidden = !c; $('shade').style.display = $('corners').style.display = c ? '' : 'none'; $('result').hidden = c; $('note').hidden = !c; $('note').textContent = t(now.unsure ? 'unsure' : 'dragHint'); if (c) drawPhoto(); else drawResult(); }
+function show() { press($('modes'), mode); if (!now) { press($('looks'), used.look); $('dark').value = used.dark; $('dark-box').hidden = used.look === 'photo'; $('shape').value = used.shape; return; } press($('looks'), now.look); $('dark').value = now.dark; $('dark-box').hidden = now.look === 'photo'; $('shape').value = now.shape; const c = mode === 'corners'; $('photo').hidden = $('corner-tools').hidden = !c; $('shade').style.display = $('corners').style.display = c ? '' : 'none'; $('result').hidden = c; $('note').hidden = !c; $('note').textContent = t(now.unsure ? 'unsure' : 'dragHint'); if (c) drawPhoto(); else drawResult(); }
 async function drawResult() {
   if (drawing) { again = true; return; } drawing = 1; try { do { again = false; const p = now; if (!p) break; await rest(); const { canvas: c } = await finish(p, 110); if (p !== now || mode !== 'result') continue; const to = $('result'); to.width = c.width; to.height = c.height; to.getContext('2d').drawImage(c, 0, 0); await thumb(p, c); const img = $('strip').children[pages.indexOf(p)]?.querySelector('img'); if (img) img.src = thumbs.get(p.id); } while (again); } finally { drawing = 0; }
 }
@@ -88,5 +92,6 @@ $('pictures').onclick = () => work(async () => { const [dpi, q] = STEPS[START[$(
 let can = false; try { can = !!navigator.canShare?.({ files: [new File(['x'], 'a.pdf', { type: 'application/pdf' })] }); } catch { /* sharing is not available */ } $('share').hidden = !can; $('share').onclick = () => work(async () => { await navigator.share({ files: [new File([await makePdf()], wanted() + '.pdf', { type: 'application/pdf' })] }); });
 
 /* ---------- start ---------- */
+show();
 readPages().then(async list => { const old = list.map(tidyPage).filter(Boolean); if (!old.length) return; pages = [...old, ...pages]; for (const p of old) { try { if (!thumbs.has(p.id)) await thumb(p); } catch { pages = pages.filter(x => x !== p); } if (p === old[0] && !now) pick(p); else strip(); } if (!pages.includes(now)) pick(pages[0] ?? null); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }

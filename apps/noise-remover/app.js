@@ -2,6 +2,8 @@ import { clean } from './clean.js';
 import { inspect, soundOnly, layout, arrange, withSound } from './media.js';
 import { pickCodec, encode } from './encode.js';
 import { formatTime, outputName, toStereo, peaks, wav, noiseRange } from './logic.js';
+import { setEmpty, askFirst } from './empty.js';
+import { exampleSound } from './example-sound.js';
 
 const $ = id => document.getElementById(id);
 const RATE = 48000, MAX_SECONDS = 3600, STEREO_SECONDS = 1800, MAX_WHOLE = 600e6;
@@ -10,7 +12,7 @@ let st = null, job = 0, ctx = null, worker = null, saving = false;
 const opt = { strength: 'normal', find: 'auto', hear: 'after' };
 
 function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
-function show(part) { for (const id of ['start', 'opening', 'editor']) $(id).hidden = id !== part; }
+function show(part) { $('opening').hidden = part !== 'opening'; $('editor').hidden = part === 'opening'; if (part !== 'opening') setEmpty(part === 'start'); }
 const channelsOf = b => Array.from({ length: b.numberOfChannels }, (_, i) => b.getChannelData(i));
 function toBuffer(ch) { const b = new AudioBuffer({ length: ch[0].length, numberOfChannels: ch.length, sampleRate: RATE }); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; }
 class Friendly extends Error {}
@@ -74,7 +76,7 @@ function run() {
   };
   const channels = channelsOf(s.before).map(c => c.slice()); w.postMessage({ channels, rate: RATE, opts }, channels.map(c => c.buffer));
 }
-function buttons() { for (const id of ['saveVideo', 'saveSmall', 'saveWav']) $(id).disabled = !st?.ready || saving; $('another').disabled = saving; }
+function buttons() { for (const id of ['saveVideo', 'saveSmall', 'saveWav']) $(id).disabled = (!!st && !st.ready) || saving; $('another').disabled = saving; }
 
 /* ---------- listening ---------- */
 let play = null, loop = 0;                            // play: { sources, gains, from, t0 }. Both sounds run together, so switching is instant.
@@ -132,6 +134,7 @@ function setPick(a, b, final) { st.pick = noiseRange(a, b, st.length); if (final
 
 function wire() {
   $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
+  askFirst($('editor'), () => $('file').click()); $('example').onclick = () => open(exampleSound(true)); buttons();
   const drop = $('drop'); addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('sb-over'); }); addEventListener('dragleave', () => drop.classList.remove('sb-over'));
   addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('sb-over'); open(e.dataTransfer.files[0]); });
   $('play').onclick = () => (play ? pause() : start()); $('seek').oninput = e => seek(e.target.value / 1000 * st.length);

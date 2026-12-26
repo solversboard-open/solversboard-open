@@ -13,6 +13,7 @@ Record, cut and join sound, and save it as MP3, M4A or WAV. For voice notes, ser
 
 ## Good to know
 
+- All tools can be seen before you open a file. Pressing one asks for the file, and “Try an example” opens a made-up one.
 - Without a selection, fades work on the first or last 3 seconds, and louder, quieter and speed change everything.
 - **Speed** keeps the pitch of the voice.
 - **Same loudness** brings all parts to about -16 LUFS, the usual loudness of podcasts. Loud moments are held back so nothing crackles.

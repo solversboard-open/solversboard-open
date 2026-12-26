@@ -1,4 +1,6 @@
 import { STANDARDS, SHEETS, DPI, mmToPx, outputPixels, sizeLimit, cropRect, clampCenter, layoutSheet, setJpegDpi, fitQuality, formatBytes } from './logic.js';
+import { setEmpty, askFirst } from './empty.js';
+import { examplePhoto } from './example.js';
 
 const $ = id => document.getElementById(id);
 const st = { img: null, zoom: 1, cx: 0.5, cy: 0.5 };
@@ -23,8 +25,10 @@ function drawPhoto(ctx, W, H) {
 }
 
 function preview() {
-  if (!st.img) return;
   const s = size(), { w, h } = s, out = outputPixels(s), c = $('view');
+  $('dims').textContent = s.px ? `${w} × ${h} pixels, for uploading` : `${w} × ${h} mm  ·  ${out.w} × ${out.h} px at ${DPI} dpi`;
+  $('note').textContent = s.note ?? ''; $('note').hidden = !s.note; $('print').hidden = !!s.px; $('dlOne').classList.toggle('sb-secondary', !s.px);
+  if (!s.px) sheetInfo(); if (!st.img) return;
   const ph = PREVIEW_H, pw = Math.round(ph * (w / h));
   c.width = pw; c.height = ph; c.style.aspectRatio = `${w} / ${h}`;
   const ctx = c.getContext('2d'); drawPhoto(ctx, pw, ph);
@@ -35,10 +39,7 @@ function preview() {
     const eyes = ph * (s.head ? 0.46 : 0.40); ctx.beginPath(); ctx.moveTo(0, eyes); ctx.lineTo(pw, eyes); ctx.stroke();                       // eye line
     ctx.setLineDash([]);
   }
-  $('dims').textContent = s.px ? `${w} × ${h} pixels, for uploading` : `${w} × ${h} mm  ·  ${out.w} × ${out.h} px at ${DPI} dpi`;
   $('soft').hidden = cropRect(st.img.width, st.img.height, w, h, st.zoom, st.cx, st.cy).sw >= out.w * 0.98;
-  $('note').textContent = s.note ?? ''; $('note').hidden = !s.note; $('print').hidden = !!s.px; $('dlOne').classList.toggle('sb-secondary', !s.px);
-  if (!s.px) sheetInfo();
 }
 
 function sheetInfo() {
@@ -52,7 +53,7 @@ async function load(file) {
   try { st.img = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
   catch { $('msg').textContent = 'That image could not be opened.'; return; }
   st.zoom = 1; st.cx = 0.5; st.cy = 0.5; $('zoom').value = 1; $('msg').textContent = '';
-  $('editor').hidden = false; $('start').hidden = true; preview();
+  setEmpty(false); preview();
 }
 
 // Not canvas.toBlob: browsers may put that off until the page is idle, which can take many seconds.
@@ -129,8 +130,9 @@ if (typeof document !== 'undefined') {
   });
   v.addEventListener('pointerup', () => { drag = null; });
   v.addEventListener('wheel', e => { e.preventDefault(); $('zoom').value = Math.min(3, Math.max(1, st.zoom - e.deltaY / 500)); $('zoom').dispatchEvent(new Event('input')); }, { passive: false });
+  askFirst($('editor'), () => $('file').click()); $('example').addEventListener('click', () => load(examplePhoto('face', 'example.jpg'))); preview();
   $('dlOne').addEventListener('click', downloadSingle);
   $('dlSheet').addEventListener('click', downloadSheet);
-  $('another').addEventListener('click', () => { st.img = null; $('editor').hidden = true; $('start').hidden = false; $('msg').textContent = ''; });
+  $('another').addEventListener('click', () => { st.img = null; setEmpty(true); $('msg').textContent = ''; $('file').focus(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => { $('offline-note').hidden = false; }).catch(() => {});
 }
