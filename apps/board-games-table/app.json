@@ -1,0 +1,23 @@
+{
+  "slug": "board-games-table",
+  "name": "Board Games Table",
+  "tagline": "Ludo, draughts, chess, ayo and more",
+  "description": "Ludo, ayo (oware), draughts, chess, four in a row, and snakes and ladders on one device: two to four people, or against the computer in three strengths. Rules can be chosen, open games are kept, results are counted.",
+  "category": "games",
+  "tags": [
+    "ludo",
+    "chess",
+    "draughts",
+    "ayo",
+    "oware",
+    "snakes-and-ladders"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

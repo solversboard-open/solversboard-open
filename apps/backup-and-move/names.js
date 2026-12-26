@@ -8,6 +8,7 @@ export const APPS = [
   ["backup-and-move","Backup and Move"],
   ["bill-splitter","Bill Splitter"],
   ["board-game-maker","Board Game Maker"],
+  ["board-games-table","Board Games Table"],
   ["budget-tracker","Budget and Expense Tracker"],
   ["building-materials-calculator","Building Materials Calculator"],
   ["bulk-image-resizer","Bulk Image Resizer and Compressor"],
