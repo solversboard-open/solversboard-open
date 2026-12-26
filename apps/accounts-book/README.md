@@ -17,7 +17,7 @@ Bookkeeping in plain words for a small business, church, mosque, school, associa
 - **Close a time** after a report is approved. Entries up to that day can no longer be changed by mistake. Anyone using this browser can open it again.
 - **Entries are cancelled, never deleted,** so the numbers stay complete.
 - **An old cash book** from Excel or CSV can be read under *Bank check*, also with its categories.
-- **From our other apps:** open a backup file of Sales Register, Fees Register or Payroll Maker under *More*. Sales and fees come in as one sum a day, finished pay runs as pay and deductions. Open a newer file later and only what is new or changed is added.
+- **From our other apps:** open a backup file of Shop Book, Fees Register or Payroll Maker under *More*. Sales and fees come in as one sum a day, finished pay runs as pay and deductions. Open a newer file later and only what is new or changed is added.
 - **For an accountant:** the Excel file also has every entry with debit and credit, and all balances.
 - Payment vouchers and receipts can be printed from each entry. The amount in words is in English.
 

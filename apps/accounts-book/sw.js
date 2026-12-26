@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-accounts-book-v0.2.0';
+const CACHE = 'sb-open-accounts-book-v0.2.1';
 const FILES = ['./', 'index.html', 'app.js', 'bank.js', 'bring.js', 'bytes.js', 'desk.js', 'font.js', 'logic.js', 'money.js', 'paper.js', 'papers.js', 'photos.js', 'records.js', 'report.js', 'sheet.js', 'sheets.js', 'spell.js', 'starters.js', 'type.js', 'words.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'peek.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

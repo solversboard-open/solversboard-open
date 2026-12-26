@@ -1,7 +1,7 @@
 {
-  "name": "Sales Register",
-  "short_name": "Sales",
-  "description": "Daily sales and summaries for a small shop",
+  "name": "Shop Book",
+  "short_name": "Shop Book",
+  "description": "Sales, stock, debts and suppliers of a small shop",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",

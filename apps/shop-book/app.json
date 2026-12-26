@@ -1,0 +1,53 @@
+{
+  "slug": "shop-book",
+  "name": "Shop Book",
+  "tagline": "Sales, stock, debts and suppliers of a small shop",
+  "description": "The till and the stock book of a small shop in one. Write down every sale in a few taps, count the cash drawer, and know who owes you. Every sale is taken off the stock by itself: see what is left, what to order and from whom, what ends soon, what suppliers are owed, and what you earned each day, month or year. Receipts, orders, count sheets and shelf labels.",
+  "category": "business",
+  "tags": [
+    "shop",
+    "sales",
+    "till",
+    "cash-book",
+    "receipts",
+    "stock",
+    "inventory",
+    "debts",
+    "profit",
+    "daily-sales",
+    "point-of-sale",
+    "suppliers",
+    "orders",
+    "expiry-dates",
+    "warehouse",
+    "stocktaking",
+    "reorder",
+    "qr-labels"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none",
+  "tools": [
+    {
+      "path": "",
+      "name": "Sales",
+      "was": "sales-register",
+      "title": "Sales Register",
+      "tagline": "Daily sales and summaries for a small shop",
+      "description": "Write down every sale in a few taps: products or any amount, cash with change, transfers, cards and customers who pay later. Count the cash drawer, follow stock and debts, print or send receipts, and see what you earned each day, month or year."
+    },
+    {
+      "path": "stock",
+      "name": "Stock and suppliers",
+      "was": "stock-book",
+      "title": "Stock and Supplier Book",
+      "tagline": "Goods, places, best-before dates, orders and suppliers",
+      "description": "A stock book for a small shop, store, kitchen, clinic or workshop. Goods in one or several places, received, moved, sold, damaged and counted. It shows what is left, what ends soon, what to order and from whom, what each supplier is still owed, and what was gained. Orders, count sheets and shelf labels with QR codes as PDF. Reads lists from Excel; what is sold at the till is taken off by itself."
+    }
+  ]
+}
