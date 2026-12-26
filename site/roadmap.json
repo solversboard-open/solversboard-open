@@ -1,5 +1,4 @@
 [
-  {"slug": "list-cleaner", "name": "List and Spreadsheet Cleaner", "tagline": "Join, compare and repair lists and Excel files", "category": "data-science"},
   {"slug": "citation-maker", "name": "Reference and Citation Maker", "tagline": "Reference lists in APA, MLA, Chicago and Harvard", "category": "academic-research"},
   {"slug": "farm-record-book", "name": "Farm Record Book", "tagline": "Crops, animals, costs, harvests and profit", "category": "business"},
   {"slug": "equipment-register", "name": "Belongings and Equipment Register", "tagline": "What you own, where it is and who borrowed it", "category": "everyday-utilities"},

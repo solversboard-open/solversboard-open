@@ -1,0 +1,25 @@
+{
+  "slug": "list-cleaner",
+  "name": "List and Spreadsheet Cleaner",
+  "tagline": "Join lists, remove doubles, repair names, dates and phone numbers",
+  "description": "Open Excel and CSV lists and repair them: extra spaces, capital letters, dates, phone numbers, numbers and different spellings. Find doubles, also nearly the same names. Join many files, compare two lists, cut one into several, and save the steps for next month. Your files are not changed or uploaded.",
+  "category": "data-science",
+  "tags": [
+    "excel",
+    "csv",
+    "spreadsheet",
+    "duplicates",
+    "clean-data",
+    "merge",
+    "compare-lists",
+    "phone-numbers"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

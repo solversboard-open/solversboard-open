@@ -76,6 +76,7 @@ const byApp = {
   'invoice-maker': '<path d="M5 3h14v18l-2.300-1.500L14.300 21 12 19.500 9.700 21l-2.400-1.500L5 21z"/><path d="M9 8h6M9 12h6"/>',
   'song-presenter': '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v2.5M8.5 21l3.5-2.5 3.5 2.5M10.5 12.2V7.6l4-.9v4.6"/><circle cx="9.3" cy="12.2" r="1.2"/><circle cx="13.3" cy="11.3" r="1.2"/>',
   'survey-kit': '<path d="M4 3h11l4 4v5M4 3v18h7"/><path d="M7.5 8.5l1 1 2-2M7.5 13.5l1 1 2-2M13 8.5h2"/><path d="M14 21v-3M17.5 21v-6M21 21v-4"/>',
+  'list-cleaner': '<rect x="3" y="4" width="12" height="16" rx="1.5"/><path d="M6 8.5h6M6 12h6M6 15.5h3"/><path d="M15.5 16.5l2 2 4-4.5"/><path d="M19 3v4M17 5h4"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
