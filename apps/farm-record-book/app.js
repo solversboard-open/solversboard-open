@@ -1,4 +1,5 @@
 // The page: today, crops and herds, the book, the store, results, and settings.
+import { peek } from './peek.js';
 import { KINDS, CATS, WHYS, HEADS, SHARES, clean, make as fresh, amount, cash, uncash, addDays, inTime, inOrder, heads, change, totals, store as stored, about, waits, blocked, again, tick, readEntries } from './logic.js';
 import { CROPS, ANIMALS, UNITS, example } from './starters.js';
 import { drawGroup, drawYear, drawTreat, drawBook, drawEmpty } from './sheet.js';
@@ -113,3 +114,4 @@ picked('restore', async ([f]) => { let r = null; try { r = JSON.parse(await f.te
 $('tabs').addEventListener('click', e => { if (e.target.dataset.v === 'groups') one = null; }, true);     // the tab itself always leads to the list
 const view = tabs({ today: todayTab, groups: groupsTab, book: bookTab, store: storeTab, result: resultTab, more: moreTab });
 db.open().then(() => { pick(); view.render(); document.body.dataset.ready = '1'; offline(); });
+peek($('n-start'), () => $('n-ex').click());

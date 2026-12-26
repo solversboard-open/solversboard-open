@@ -10,6 +10,7 @@ Work out what your team earns, what comes off and what everybody takes home. The
 5. **Print:** payslips (one, two or three on a sheet), pay sheet for signing, bank list, cash list with the banknotes you need, lists for the tax office or pension fund, costs, and a year for each person. Also Excel, CSV, and one PDF per person.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Check the rates first.** Tax and pension rules differ by country and change. The Nigerian rules were put together from guides by tax firms, not from the official text, which we could not open. Check them with the tax office or your accountant before you pay anybody. Housing fund and health insurance are there but switched off, because they do not apply to everybody.
 - **How tax is counted:** the pay of one pay run is taken as if it came all year, the yearly tax is worked out, and one part of it comes off. A one-off bonus is taxed on top. If pay goes up and down, choose “Even out over the year”.
 - **Tax-free amount for one person**, such as rent relief in Nigeria: enter it for the whole year on that person’s page.

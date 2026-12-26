@@ -5,7 +5,7 @@
   "description": "One book for everyone who pays you regularly: school fees by term, church and association dues, or rent. Enter the people and what they should pay, once or again and again. The app shows who owes how much and since when, takes part payments, writes numbered receipts to print or share, reads a pasted bank list, prepares reminders and prints notices and statements. It keeps records only and never moves money.",
   "category": "business",
   "tags": ["fees", "school-fees", "dues", "rent", "receipts", "payments", "arrears", "landlord", "church", "association"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "beta",
   "runsIn": [

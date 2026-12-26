@@ -11,6 +11,7 @@ Your scheme of work and your lesson notes in one place, ready to use again next 
 6. Save as **PDF** or **Word**: one lesson, all lessons of a week or a scheme, or the scheme itself.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Six ready-made layouts (full lesson note; starter, main, plenary; 5E; practical; early years; short plan). Change the headings of a lesson and press *Keep as a layout* to make your own.
 - In a text, lines that begin with `-` or `1.` become a list.
 - *Worth a look* tells you about empty headings, steps that take longer than the lesson, and objectives nobody can see, such as “understand”.

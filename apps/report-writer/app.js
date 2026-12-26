@@ -1,4 +1,5 @@
 // The page: reports, writing, sources, title page and rules, finished pages, saving.
+import { peek } from './peek.js';
 import { PARTS, HEADS, NAMES, LINES, SIZES, RULE, newId as shortId, clean, block, pictures, plainOf, wordsIn, wordsOf, isEmpty, numbers, inOrder, sources, citing, check, toLines, fromLines, moved, MOST } from './logic.js';
 import { layout } from './pages.js';
 import { writeWord } from './word.js';
@@ -171,3 +172,4 @@ const openFile = ([f]) => work(async () => { let j = null, z = null; try { z = o
 let now = 'works'; const on = (k, f) => () => { document.body.dataset.now = k; if (now === 'write' && k !== 'write') { if (typedAt) taken(); flush().then(() => { if (now === 'works') works(); }); } now = k; f(); }, open1 = k => k === 'works' || k === 'more' || !!D, tabbed = tabs({ works: on('works', works), write: on('write', write), sources: on('sources', sourceTab), setup: on('setup', setup), pages: on('pages', pages), more: on('more', () => { $('m-save').disabled = !db.of('work').length; }) }, { shown: open1 }), view = { render: () => tabbed.render(), go: k => tabbed.go(k), now: k => now === k };
 if (matchMedia('(min-width: 900px)').matches) $('w-outline').open = true;
 db.open().then(() => { warn(); view.render(); document.body.dataset.ready = '1'; db.tidyPictures(new Set(db.of('work').flatMap(pictures))); }); offline();
+peek($('a-ready').closest('section'), ['#a-ready button', ['#d-body input', 'Rainfall and maize yields in northern Nigeria'], '#d-save'], () => !$('a-list').querySelector('.row'));

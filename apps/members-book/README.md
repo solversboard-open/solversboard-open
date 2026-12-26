@@ -14,6 +14,7 @@ A book of members for a church, mosque, club, association or alumni group: peopl
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **These details are private.** Ask people before you write them down, keep out what you don't need, and follow the privacy law of your country. The empty form has a line for their agreement.
 - "Keep out of the printed directory" is for people who don't want to be in it. The directory never shows the year of birth.
 - With a **password** everything is encrypted, photos and backups too, and the book locks by itself. Nobody can bring back a forgotten password. Files you print or save for Excel, phones and calendars are not locked.

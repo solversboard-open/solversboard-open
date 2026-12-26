@@ -25,6 +25,7 @@ The keys 1 to 8 are the buzzers of the teams. You can plug in a second keyboard,
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Questions can have a picture and a sound (up to 8 MB). “Double field” counts twice on the board.
 - A game keeps its own copy of the questions, so changing a quiz never changes a game. A game that was not finished can go on later, also after closing the page.
 - “One step back” takes back wrong presses.

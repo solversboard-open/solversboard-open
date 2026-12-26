@@ -12,6 +12,7 @@ Draw your family tree with photos, dates and stories. Print it as a chart or as 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Days are written as you know them: `12 May 1950`, `1950`, `about 1950`, `before 1950`. Unknown things stay empty.
 - **Pass it on with care.** "Leave out dates, places, photos and stories of people who are alive" works for the chart, the book and the .ged file. Names stay. Backups always hold everything.
 - Half-brothers and half-sisters: add the child from the shared parent, and choose the other parent there. A person can have several partners.

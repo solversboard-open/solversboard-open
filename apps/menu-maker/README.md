@@ -9,6 +9,7 @@ Make a restaurant menu, a price list or a product catalogue, with or without pho
 4. Save it as a PDF, as pictures, as text for a chat, as Excel, or as a web page for orders.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Pasting a list:** one item on each line with the price at the end. A line without a price is a heading, or a description of the item above it. Headings are clearest with an empty line before them or a colon after them.
 - **Photos** with the same name as an item (`jollof rice.jpg`) go to that item. Other photos become new items. Open an item and tap the photo to choose what stays in the picture.
 - **Sizes:** open a section with the pencil and type sizes such as “Small, Large”. Each item then has a price for each size.

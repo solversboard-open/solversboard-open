@@ -1,4 +1,5 @@
 // The page: today, the calendar, cycles, a pregnancy, visits, and settings. The book is one piece of data, encrypted when a password is set.
+import { peek } from './peek.js';
 import { FLOWS, SIGNS, ENDS, CONTACTS, clean, addDays, between, cycles, usual, ahead, fertile, now, pregnant, pregStart, weeks, weekDays, dueFrom, marks, writeDay, clash, patterns, waves, dates, join, example } from './logic.js';
 import { keyFor, seal, unseal, open } from './vault.js';
 import { drawSummary } from './sheet.js';
@@ -101,3 +102,4 @@ const bring = async b => { await change(q => { Object.assign(q, join(q, clean(b)
 picked('restore', async ([f]) => { let r = null; try { r = JSON.parse(await f.text()); } catch { /* not a backup */ } if (r?.app !== APP || !(r.book || r.lock)) { say(t('restoreBad')); return; } if (r.book) { await bring(r.book); return; } const i = ask({ title: t('filePass'), fields: [{ k: 'one', label: 'password', max: 200 }], word: 'openIt', save: async v => { const o = await open(r.lock, v.one).catch(() => null); if (!o) return ['wrong', 'one']; await bring(JSON.parse(o.text)); return null; } }); i.one.type = 'password'; });
 const view = tabs({ today: todayTab, month: monthTab, past: pastTab, preg: pregTab, visits: visitsTab, more: moreTab }), kept = readStore();
 if (kept?.lock) shut = kept.lock; else book = clean(kept?.book ?? { set: { week: ['US', 'CA', 'PH', 'MX', 'ZA', 'KE'].includes(region) ? 0 : ['EG', 'DZ', 'SA', 'AE'].includes(region) ? 6 : 1 } }); view.render(); showLock(); document.body.dataset.ready = '1'; offline();
+peek($('n-start'), ['#n-ex', '#tabs [data-v=month]']);

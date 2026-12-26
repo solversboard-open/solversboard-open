@@ -1,4 +1,5 @@
 // The page: programmes, showing them, songs, looks, and settings.
+import { peek } from './peek.js';
 import { SONGS, ITEMS, PICS, KINDS, FEET, plain, readSong, readOrder, orderText, songSlides, pages, flow, clock, endsAt, indexOf, search, keyOf, newSong, newPlan, newItem, newSet, BLANK, clean, picsOf, bundleOf, newer, shown, move, step } from './logic.js';
 import { H, wide, paint, sizesOf, reads, rulerOn } from './layout.js';
 import { songsFrom, readFile, toText } from './read.js';
@@ -172,3 +173,4 @@ if (role) { runScreen(role, { hint: t('outHint'), alone: t('outAlone'), label: t
   const read = l => { R = new Map(l.map(clean).filter(Boolean).map(r => [r.id, r])); sort(); }; load(async () => { read(await again()); if (!$('d').open && !editing) render(); push(); }).then(read).catch(e => { console.warn(e?.message); $('full').hidden = false; $('full').textContent = t('noKeep'); sort(); }).then(() => { go('plan'); document.body.dataset.ready = 1; push(); tidyPictures(picsOf([...R.values()])); });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
 }
+peek($('p-start'), () => $('p-example').click());

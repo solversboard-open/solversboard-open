@@ -1,4 +1,5 @@
 // The page: stories, the map, writing pages, the story as text, reading, files.
+import { peek } from './peek.js';
 import { LOOKS, COLORS, ENDS, MOST, clean, pageOf, freeName, dataOf, toText, fromText, check, mapOf, bookOf } from './logic.js';
 import { engine } from './engine.js';
 import { play, LOOK } from './play.js';
@@ -95,3 +96,4 @@ function more() { $('m-paper').value = Me().paper; $('m-save').disabled = !db.ma
 
 const view = tabs({ stories: showStories, edit, page: showPage, text: asText, read: reading, more }, { shown: k => (k === 'edit' || k === 'text' ? !!story && !!S() : k === 'page' ? !!at : true) });
 for (const b of all('#tabs button')) b.addEventListener('pointerdown', flush); open0(); async function open0() { await db.open(); warn(); view.render(); db.tidyPictures(new Set([...db.map.values()].flatMap(r => (r.pages ? picsIn(r) : [])))); document.body.dataset.ready = '1'; } offline();
+peek($('d1-ready').closest('section'), ['#d1-ready button:nth-child(2)'], () => !$('d1-list').querySelector('.row'));

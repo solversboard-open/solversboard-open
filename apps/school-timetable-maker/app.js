@@ -1,4 +1,5 @@
 // The page: the school's times, its lessons and teachers, making and changing the timetable, who takes over when someone is away, and printing.
+import { peek } from './peek.js';
 import { MOST, fresh, newClass, newTeacher, newLesson, clean, readBackup, plain, countOn, dayPlan, readLens, isOff, lessonOf, idsOf, tidy, missing, against, move, would, of, load, space, problems, splitNames, named, toRows, readLessons, takeLessons, copyLessons, cover, example } from './logic.js';
 import { Solver, run, quality } from './solve.js';
 import { SHEETS, PAPERS, cell, sorted, weeksOf, drawSheet } from './sheet.js';
@@ -118,3 +119,4 @@ const TABS = { files: filesTab, times: timesTab, lessons: lessonsTab, people: pe
 function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset.in !== k; render(); } function render() { if (!d && tab !== 'files') { go('files'); return; } for (const x of $('tabs').children) { x.hidden = !d && x.dataset.v !== 'files'; x.ariaPressed = String(x.dataset.v === tab); } TABS[tab](); }
 go(d ? (d.grid.length ? 'grid' : 'lessons') : 'files'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (tab === 'print') render(); }, 120); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('s-start'), ['#s-example', '#g-make']);

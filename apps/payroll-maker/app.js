@@ -1,4 +1,6 @@
 // The page: one business at a time with its overview, pay runs, people, rules, printed sheets, and the list of all businesses.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { EVERY, KINDS, WAYS, SIDES, HOWS, BOOKS, PEOPLE, ITEMS, RUNS, fresh, newPerson, newItem, newLoan, newRun, clean, readBackup, parseDay, addDays, endOf, nextSpan, between, plain, toSmall, fromSmall, toParts, fromParts, groupsOf, applies, active, namesOf, book, addUp, finish, reopen, linesOf, yearTo, others, check, tryPay, payFor, raise, readStaff, addPeople, find, columns, columnFits, setColumn, getColumn, readNumbers, readBands, taxOn, waNumber } from './logic.js';
 import { SHEETS, PAPERS, lineName, amountOf, workedOf, slipPage, drawSheet } from './sheet.js';
 import { STARTS, startWith } from './starters.js';
@@ -169,3 +171,4 @@ const TABS = { home: homeTab, pay: payTab, staff: staffTab, rules: rulesTab, pri
 function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset.in !== k; render(); } function render() { if (!d && !['home', 'books'].includes(tab)) { go('home'); return; } if (tab !== 'staff') who = null; for (const x of $('tabs').children) { x.hidden = !d && !['home', 'books'].includes(x.dataset.v); x.ariaPressed = String(x.dataset.v === tab); } TABS[tab](); }
 go('home'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (tab === 'print') render(); }, 120); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('h-start'), () => { const x = sample(today(), t, newId); runId = null; openId = x.id; put(x, false); go('pay'); });

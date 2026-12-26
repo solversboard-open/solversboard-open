@@ -15,6 +15,7 @@ Lists can come back every day, week, month or year. **Dates for my calendar** sa
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - A check is compared with the finished one before it of the same list. If the first line at the top is filled in (such as Address or Vehicle), only checks with the same words there are compared.
 - Changing a list never changes older checks.
 - If something is changed after somebody signed, the report says so next to the signature. If a finished check is opened again, the signatures are taken out and the report says that it was changed.

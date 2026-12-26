@@ -14,6 +14,7 @@ Run a small library, a school book room or the shelf of a church, club or office
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **A whole class:** open a book and press "Lend to a class" to give everybody a textbook. For the new school year use Readers, "Change a whole class".
 - **Waiting list:** "Keep for a reader". When a copy comes back, the app says who waits for it.
 - The app warns when a reader has late books, too many books, something to pay or an ended membership. You decide: "Lend anyway".

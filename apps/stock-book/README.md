@@ -11,6 +11,7 @@ What is there, what ends soon, what to order, and what you still owe your suppli
 6. **Reports:** what is there and worth, what was sold and gained, what was lost, one supplier’s account, and more. As PDF or Excel.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Places:** shop, back store, a vehicle. Goods can be moved between them.
 - **Best-before dates** are asked for when you switch them on for goods. Whatever ends first is taken first, unless you choose another date.
 - **Cost for one** is the average of what you paid. Transport or a discount typed into the whole amount is shared over the goods of that delivery.

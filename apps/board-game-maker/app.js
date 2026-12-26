@@ -1,4 +1,5 @@
 // The page: games, the board with fields to press and move, cards, playing, printing.
+import { peek } from './peek.js';
 import { KINDS, SHAPES, LOOKS, DECKS, PIECES, LEAST, MOST, clean, cleanField, layout, sizeOf, readCards, cardLines, effect, fieldAt, throwDice, newMatch, turn, answer, simulate, fill, check, resize } from './logic.js';
 import { drawBoard, drawTiles, drawWhole, drawCards, drawPieces, drawRules, rulesOf, wordsOf, effectWords, MM } from './sheet.js';
 import { GAMES, gameOf } from './starters.js';
@@ -87,3 +88,4 @@ function more() { $('m-sound').checked = Me().sound; $('m-paper').value = Me().p
 
 const view = tabs({ games: showGames, edit: board, cards, play: playing, more }, { shown: k => !['edit', 'cards'].includes(k) || !!game });
 open0(); async function open0() { await db.open(); sounds.on = Me().sound; warn(); view.render(); db.tidyPictures(new Set(filesOf([...db.map.values()]))); document.body.dataset.ready = '1'; } offline();
+peek($('g-ready').closest('section'), ['#g-ready button'], () => !$('g-list').querySelector('.row'));

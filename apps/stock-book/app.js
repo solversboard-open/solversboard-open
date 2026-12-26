@@ -1,4 +1,5 @@
 // The page: overview, goods, the book with its list editor, orders, suppliers, counting, reports and settings.
+import { peek } from './peek.js';
 import { KINDS, WHYS, UNITS, ITEMS, MOVES, LINES, clean, newShop, newItem, newSupplier, newMove, newOrder, addDays, amount, plain, major, pieces, count as asCount, sizeOf, replay, there, worth, lots, speed, orderState, isOpen, coming, short, nextNo, account, findItem, matches, fromSales } from './logic.js';
 import { PAPERS, blocks, orderBlocks } from './papers.js';
 import { drawBlocks, showBlocks, blockRows } from './blocks.js';
@@ -162,3 +163,4 @@ picked('restore', async ([f]) => { let z = null, r = null; try { z = openZip(awa
 const raw = tabs({ now: nowTab, goods: goodsTab, book: bookTab, orders: ordersTab, shops: shopsTab, count: countTab, papers: papersTab, more: moreTab }, { shown: k => k === 'now' || k === 'more' || k === 'goods' || items.length > 0 }), note = () => { $('n-draft').hidden = !draft || !['now', 'goods', 'orders', 'shops'].includes(raw.now()); }, view = { now: raw.now, render: () => { raw.render(); note(); }, go: k => { raw.go(k); note(); } };
 $('tabs').addEventListener('click', note);
 db.open().then(() => { pick(); view.render(); db.tidyPictures(new Set(items.flatMap(x => x.pics))); document.body.dataset.ready = '1'; offline(); });
+peek($('n-start'), () => $('n-ex').click());

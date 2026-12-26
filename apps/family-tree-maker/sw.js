@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-family-tree-maker-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'book.js', 'bytes.js', 'chart.js', 'desk.js', 'docs.js', 'font.js', 'gedcom.js', 'kin.js', 'logic.js', 'paper.js', 'photos.js', 'records.js', 'starters.js', 'type.js', 'words.js', 'written.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-family-tree-maker-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'book.js', 'bytes.js', 'chart.js', 'desk.js', 'docs.js', 'font.js', 'gedcom.js', 'kin.js', 'logic.js', 'paper.js', 'photos.js', 'records.js', 'starters.js', 'type.js', 'words.js', 'written.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'peek.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

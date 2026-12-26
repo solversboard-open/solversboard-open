@@ -22,6 +22,7 @@ One list of words becomes seven games: for class, homework, language learning or
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - The app offers only games that fit the list and says what the others need.
 - When two words have the same meaning, only the first one is used in pair games, so that every pair is clear.
 - “Name and questions” decides whether the word or the meaning is shown, or both ways mixed.

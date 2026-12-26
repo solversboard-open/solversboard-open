@@ -1,0 +1,8 @@
+// A made-up meeting, shown as the live example on the start page. No real people.
+import { fresh, newItem, newEntry, addDays } from './logic.js';
+export function sample(today, newId) {
+  const e = (kind, text, more = {}) => newEntry(newId(), { kind, text, ...more }), item = (title, minutes, ...entries) => newItem(newId(), title, minutes, { entries });
+  return fresh(newId(), { title: 'Residents’ meeting', group: 'Garden Court', date: today, from: '18:00', to: '19:10', place: 'Community room', chair: 'Ada Obi', secretary: 'Ben Carter', quorum: 4, people: [['Ada Obi', 'Chair'], ['Ben Carter', 'Secretary'], ['Fatima Bello', 'Treasurer'], ['Julia Rossi', ''], ['Kwame Boateng', ''], ['Hana Suzuki', '']].map(([name, role], i) => ({ id: newId(), name, role, state: i === 5 ? 'apologies' : i === 4 ? 'late' : 'present', note: '' })),
+    items: [item('Money', 15, e('note', 'The roof repair cost $1,240, which is $160 less than planned.'), e('decision', 'The rest stays in the repair fund.'), e('action', 'Send everyone the yearly accounts', { who: 'Fatima Bello', due: addDays(today, 7) })), item('Bicycle room', 20, e('note', 'Nine bicycles have no name on them.'), e('vote', 'Put up a second bicycle stand', { yes: 4, no: 1, away: 0, mover: 'Julia Rossi' }), e('action', 'Get two offers for the stand', { who: 'Kwame Boateng', due: addDays(today, 14) }), e('action', 'Put a notice on bicycles without a name', { who: 'Julia Rossi', due: addDays(today, 3) })), item('Summer party', 10, e('decision', 'The party is on the first Saturday in July.'))],
+    next: { date: addDays(today, 28), time: '18:00', place: 'Community room' } });
+}

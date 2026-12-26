@@ -1,4 +1,5 @@
 // The page: playing, quizzes, questions, settings. The second window shows only the stage.
+import { peek } from './peek.js';
 import { MODES, WHO, TIMES, MOST_TEAMS, MOST_ITEMS, clean, cleanItem, items, itemOf, catOf, scores, ranking, choicesOf, mark, opened, closed, nextOf, left, ladder, safe, climb, answered, stopped, nextClimber, help, canSwap, newGame, readQuestions, readTable, addAll, nextPoints, HELPS } from './logic.js';
 import { draw, fit } from './stage.js';
 import { drawHost, drawAnswerSheet } from './sheet.js';
@@ -110,3 +111,4 @@ async function start() {
 
   const view = tabs({ play: playing, lists, edit, more }, { shown: k => k !== 'edit' || !!quiz }); await db.open(); warn(); sounds.on = Me().sound; view.render(); db.tidyPictures(new Set(filesOf([...db.map.values()]))); document.body.dataset.ready = '1'; offline();
 }
+peek($('p-first'), ['#p-ready button', '#d-save']);

@@ -16,6 +16,7 @@ One book for the health of the whole family: readings, medicines, vaccinations, 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Reminders**: the app can't ring while it is closed. Under Medicines you can save a calendar file; your phone's calendar then reminds you. If a medicine changes, make a new file and remove the old entries.
 - **Privacy**: anyone who uses the same browser can open the book. There is no password. A backup file can be read by anyone who has it; the File Locker app can lock it.
 - **Backups**: the book is only in this browser. Clearing the browser's data deletes it, so save a backup now and then. To use another device, open the backup there. For each person the newer version replaces the older one; two devices are not mixed line by line.

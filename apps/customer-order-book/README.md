@@ -14,6 +14,7 @@ Orders, measurements, deposits and collection dates for tailors, bakers, caterer
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Set **Most orders for one day** and your closed days under Shop. The order form then warns you when a day is full.
 - Set your **country code**, so WhatsApp also opens for numbers that start with 0.
 - A new order's form is kept while you type, also when the page closes.

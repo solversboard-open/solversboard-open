@@ -44,6 +44,7 @@ Write the minutes while the meeting runs, and send them before everyone is home.
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - After each line the kind goes back to **Note**.
 - **Private** notes stay in the app. They are in the backup file, but never in anything you print, copy or save for others.
 - A name is only filled in when it is clear. With two people called Ade, type the full name.

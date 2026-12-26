@@ -1,3 +1,5 @@
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { CURRENCIES, money, decimals } from './money.js';
 import { MOST, KINDS, COLORS, dateOf, addDays, weekday, weekOf, monthOf, nextMonth, span, length, hhmm, readTime, readMoney, plain, newTeam, newPerson, addNames, dropPerson, kindOf, byTime, newShift, between, isOff, against, problems, addNeeded, assign, copyWeek, newWork, hours, totals, fromRota, doubles, clockTo, calendar, hourRows, rotaRows, clean, readBackup } from './logic.js';
 import { Keep, newId } from './keep.js';
@@ -136,3 +138,4 @@ $('restore').onchange = async e => { const f = e.target.files[0]; e.target.value
 
 all();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+document.body.dataset.ready = 1; peek($('start'), () => { open(sample(blank(), week), 'rota'); });

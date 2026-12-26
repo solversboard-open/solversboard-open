@@ -31,6 +31,7 @@ A list of answers at the end ("Answers: 1. B 2. A") works as well.
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **The first print fixes the order** of questions and choices, so that the sheets can be marked. You can still correct words and right answers; everything already marked is counted again.
 - Version A keeps your order. "None of the above" stays last, choices such as "Both A and B" are not mixed, and questions stay with their passage.
 - Marks that are hard to see, erased answers and two answers to one question are put on a list for you to look at. The app shows the photo with the answers it read. Look at a few sheets yourself before you give out marks.

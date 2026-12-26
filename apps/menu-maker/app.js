@@ -1,3 +1,4 @@
+import { peek } from './peek.js';
 import { ONE, LOOKS, SHOW, PAPERS, MOST, newItem, newSection, fresh, clean, readBackup, allItems, shown, readPrice, pricer, raise, readMenu, toRows, toText, nameOf as fromFile, itemFor, waNumber, linkOf, qrText } from './logic.js';
 import { Type, layOut, sheetsOf } from './layout.js';
 import { webPage } from './page.js';
@@ -141,3 +142,4 @@ let can = false; try { can = !!navigator.canShare?.({ files: [new File(['x'], 'a
 $('jump').onclick = e => { e.preventDefault(); $('view').scrollIntoView({ behavior: 'smooth' }); $('view').focus({ preventScroll: true }); }; if ('IntersectionObserver' in window) new IntersectionObserver(l => $('jump').classList.toggle('off', l[0].isIntersecting)).observe($('view')); let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth !== wideNow) { wideNow = innerWidth; later(); } });
 go('items'); show(); tidyPictures(new Set(keep.docs.map(clean).filter(Boolean).flatMap(d => allItems(d).map(i => i.pic)))); openFonts({ ...SB_FONT, ...SB_FANCY }).then(f => { fonts = f; type = new Type(new Paper(f)); draw(); }).catch(e => { console.warn(e?.message); say(t('failed')); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek(document.querySelector('.desk'), ['#example'], () => !$('empty').hidden);

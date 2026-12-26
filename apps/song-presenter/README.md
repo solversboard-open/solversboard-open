@@ -16,6 +16,7 @@ Show song words, readings, notices and pictures on a projector or TV. On your ow
 - If the app is reloaded, the big screen keeps its slide and connects again.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Second language:** type the same verses in another language. They appear smaller under each line or below the verse.
 - **Files with songs:** text, ChordPro, Word (.docx), PowerPoint (.pptx), OpenLyrics (OpenLP) and OpenSong, many at once. From PowerPoint only the words are taken.
 - **Slides from PowerPoint as they look:** save them as PDF there, then add the PDF.

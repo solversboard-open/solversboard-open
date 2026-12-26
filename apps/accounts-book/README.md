@@ -10,6 +10,7 @@ Bookkeeping in plain words for a small business, church, mosque, school, associa
 5. **Reports:** money in and out, income and costs, what you own and owe, funds, open bills, plan and reality, or one account. All in one PDF with lines to sign, or as Excel.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Funds** are for money kept for one purpose, such as a new roof. The report shows what each fund got, spent and still has.
 - **Things you own and loans:** buying a vehicle is not a cost, the money becomes something you own. A loan is not income. Choose the right kind of category and the report does the rest. *Lost value* writes down that things get older.
 - **Bills** count on their day or only when they are paid. You can choose this in the reports.

@@ -1,4 +1,5 @@
 // The screen. The finished page is made in page.js, the signature in sign.js, all checking and reading in logic.js.
+import { peek } from './peek.js';
 import { SITES, PARTS, ITEMS, PHOTOS, KINDS, LOOKS, FACES, TOPS, DOES, TYPES, TYPE, newSite, newPart, newItem, noPic, clean, picsOf, readBackup, readLines, readHours, linkOf, isShown, shownParts, check, target, fileName, isZone, changeLang } from './logic.js';
 import { TONGUES, wordsOf, isRtl } from './tongues.js';
 import { page, stageDoc, forStage, colours } from './page.js';
@@ -139,3 +140,4 @@ function draw() {
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
 load(); tidyPictures(new Set(sites.flatMap(picsOf))); draw(); document.body.dataset.ready = 1;
+peek($('start'), () => $('example').click());

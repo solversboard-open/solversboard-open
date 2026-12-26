@@ -1,4 +1,6 @@
 // The page: the trips, one trip opened (overview, day plan, packing, money), and the papers of everyone.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { KINDS, MOVES, COSTS, PER, PAPERS, GROUPS, TRIPS, LINES, LONGEST, freshTrip, freshMe, cleanTrip, cleanMe, readBackup, again, parseDay, addDays, between, nights, days, phase, byDay, noBed, clashes, units, readRate, toHome, times, money, check, paperCheck, dueOn, byDue, weigh, weightOf, shareOut, takeIn, readPlan, toIcs, papersIcs } from './logic.js';
 import { WEATHER, DOING, suggest, tasks } from './starters.js';
 import { CURRENCIES, money as cash, decimals } from './money.js';
@@ -108,3 +110,4 @@ const TABS = { trips: tripsTab, trip: tripTab, days: daysTab, pack: packTab, mon
 function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset.in !== k; render(); } function render() { if (!trip() && NEEDS.includes(tab)) { openId = null; go('trips'); return; } for (const b of $('tabs').children) { b.hidden = !trip() && NEEDS.includes(b.dataset.v); b.ariaPressed = String(b.dataset.v === tab); } TABS[tab](); }
 openId = trips.some(x => x.id === recall()) ? recall() : null; go(openId ? 'trip' : 'trips'); document.body.dataset.ready = 1; document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('d').open && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) render(); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('t-list').closest('section'), () => { const x = sample(today(), newId); put(x, false); openTrip(x.id); }, () => !trips.length);

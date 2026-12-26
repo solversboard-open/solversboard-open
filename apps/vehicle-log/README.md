@@ -10,6 +10,7 @@ For the owner of one car or a small fleet: cars, taxis, buses, tricycles, motorc
 5. **Reports**: profit of every vehicle, one vehicle, what drivers owe, a statement for a driver, trips with a distance claim, fuel, papers and services, the whole book, and two empty sheets to print for the vehicle. PDF and Excel.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - What a driver owes is worked out again from the entries every time: every agreed day, week or month up to today, less days without work, less what was paid in. A weekly or monthly amount is due on the last day of that week or month, counted from the first day of the agreement.
 - If the driver paid for fuel or a repair out of the return, tick that on the cost. It then counts as a cost and as paid in.
 - If an amount changes, end the agreement and start a new one, so the past stays right.

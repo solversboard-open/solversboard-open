@@ -1,3 +1,5 @@
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { CURRENCIES, MODES, money, decimals, tidy, today, dateText, newId, names, newGroup, newEntry, rateOf, changeHome, foreign, work, balances, settle, usedIn, clean, readBackup, byDate, fileName, asText, toCsv } from './logic.js';
 import { Keep } from './keep.js';
 import { t } from './words.js';
@@ -93,3 +95,4 @@ $('delete').onclick = () => { flush(); const gone = structuredClone(group); keep
 
 show();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }
+document.body.dataset.ready = 1; peek($('start'), () => { group = sample(n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10)); show(); changed(); });

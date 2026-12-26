@@ -28,6 +28,7 @@ Make a questionnaire, collect answers, and understand them. Or open answers you 
 The results were checked against SciPy on more than 200 made-up examples and agree to at least 8 digits. Mann–Whitney and Wilcoxon use the normal approximation, so with fewer than about 10 answers other programs can show slightly different values.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **A test is only as good as the way you asked.** If people were not chosen by chance, the results hold for those you asked, not for everybody.
 - “Probably real” means p below 0.05. “Not shown” does not mean that there is no difference.
 - Scales and tables of statements are counted as numbers. That is common, but some teachers ask for the second test. Both are shown.

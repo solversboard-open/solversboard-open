@@ -1,0 +1,8 @@
+// Made-up notes, days and habits, shown as the live example on the start page.
+import { clean } from './logic.js';
+export function sample(day, newId) {
+  const note = (name, text, book, n, pin = false) => ({ id: newId(), type: 'note', name, text, book, pin, made: Date.parse(day(n)), changed: Date.parse(day(n)) }), H = [['Read', 7, 20, 'pages'], ['Walk', 4, 1, '']].map(([name, per, goal, unit], no) => ({ id: newId(), type: 'habit', name, per, goal, unit, from: day(-40), no })), marks = new Map();
+  H.forEach((h, k) => { for (let n = -34; n < 0; n++) { if ((n * n + k) % (k ? 2 : 6) === 1) continue; const d = day(n), key = h.id + d.slice(0, 7), m = marks.get(key) ?? { id: `m-${h.id}-${d.slice(0, 7)}`, type: 'mark', habit: h.id, month: d.slice(0, 7), days: {} }; m.days[d.slice(8)] = h.goal; marks.set(key, m); } });
+  return [note('Shopping', '☑ Bread\n☑ Milk\n☐ Eggs\n☐ Candles for Saturday\n☐ Batteries\n\nBudget: *30 dollars*', 'Home', -1, true), note('Ideas for the garden', '# In spring\n• Tomatoes by the south wall\n• A small bench\n• Ask Ben for seeds #garden\n\nSee also [[Shopping]]', 'Home', -4), note('Book list', '☑ The old lighthouse\n☐ Rivers of the north\n☐ A short history of bread', 'Reading', -9), note('Meeting with the landlord', 'Tuesday at 10.\n☐ Ask about the window\n☐ Take photos of the damp corner', 'Home', -12),
+    ...[[-1, 4, 'Long walk by the river. Finished the first chapter.'], [-2, 3, 'Quiet day, rain. Soup.'], [-3, 5, 'Julia visited! We cooked together.'], [-5, 2, 'Tired. Early night.'], [-6, 4, 'Planted the tomatoes. #garden']].map(([n, mood, text]) => ({ type: 'day', id: 'day-' + day(n), day: day(n), mood, text })), ...H, ...marks.values()].map(clean);
+}

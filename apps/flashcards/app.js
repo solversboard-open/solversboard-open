@@ -1,3 +1,4 @@
+import { peek } from './peek.js';
 import { MOST, GRADES, HARD, dayOf, dayOfDate, newDeck, newCard, dropCard, topics, addCards, choices, missed, level, queue, next, rate, wait, streak, remembered, coming, pace, compare, plain, shuffle, options, makeTest, testable, isRight, mark, readCards, readTable, toRows, clean, join, share, readBackup, pieces, flat } from './logic.js';
 import { Keep, newId } from './keep.js';
 import { savePicture, readPicture, tidyPictures } from './store.js';
@@ -146,3 +147,4 @@ $('reset').onclick = () => undoable(() => { for (const c of deck.cards) c.s = [n
 tidyPictures(new Set(keep.docs.flatMap(d => (Array.isArray(d?.cards) ? d.cards : []).flatMap(c => [c?.picQ, c?.picA])))); home();
 try { const r = JSON.parse(localStorage.getItem(RUN)), d = r && docs().find(x => x.id === r.deck); if (d && Array.isArray(r.items) && r.items.length && r.items.every(x => typeof x?.a === 'string' && typeof x.answer === 'string' && Array.isArray(x.options))) { if (r.done) localStorage.removeItem(RUN); else say(t('running'), () => { run = r; open(d, 'test'); goOn(); }, t('goOn')); } } catch { /* nothing to go on with */ }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+document.body.dataset.ready = 1; peek($('ready').closest('section'), ['#ready button:nth-child(2)'], () => !$('decks').children.length);

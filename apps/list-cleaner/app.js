@@ -1,4 +1,5 @@
 // The page: open lists, repair them, find doubles, compare two, save. Lists are never changed in place, so undo just goes back.
+import { peek } from './peek.js';
 import { ROWS, LISTS, TESTS, LANDS, DATES, listFrom, heads, fold, kindOf, dateOrder, spellings, doubles, stays, merge, apply, applyAll, cleanSteps, findings, about, pairUp, stack, compare, bring, cutUp, forExcel, forCsv, vcards } from './logic.js';
 import { parseCsv, readXlsx, writeXlsx, toCsv } from './sheets.js';
 import { makeZip } from './zip.js';
@@ -116,3 +117,4 @@ $('v-cards').onclick = () => { const r = vcards(T(), { name: $('v-name').value, 
 
 const view = tabs({ lists: listsTab, clean: cleanTab, twice: twiceTab, two: twoTab, save: saveTab }, { shown: k => k === 'lists' || !!cur }); addEventListener('beforeunload', e => { if (dirty && lists.length) e.preventDefault(); });
 view.render(); document.body.dataset.ready = 1; offline();
+peek($('example').closest('section'), () => $('example').click(), () => !lists.length);

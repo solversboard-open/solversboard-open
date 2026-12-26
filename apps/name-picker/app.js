@@ -1,4 +1,5 @@
 // The page: names, picking, groups, prize draws, timer and scores.
+import { peek } from './peek.js';
 import { PEOPLE, SIDES, below, clean, newPerson, readNames, here, eligible, pick, take, waiting, rejoin, sizes, makeGroups, checkGroups, readPrizes, nextPrize, drawOne, ranking, reached, readTime, showTime } from './logic.js';
 import { WHEEL, drawWheel, stopAt, sliceAt } from './wheel.js';
 import { parseCsv, readXlsx, writeXlsx } from './sheets.js';
@@ -99,3 +100,4 @@ $('s-new').onclick = () => gameForm(null); $('s-edit').onclick = () => gameForm(
 $('backup').onclick = () => give(`names-${today()}.json`, new Blob([JSON.stringify({ app: 'name-picker', version: 1, docs: [...lists(), ...games()] })], { type: 'application/json' }));
 picked('restore', async ([f]) => { let r = null; try { r = JSON.parse(await f.text()); } catch { /* not a backup */ } if (r?.app !== 'name-picker' || !Array.isArray(r.docs)) { say(t('restoreBad')); return; } const n = keep.merge(r.docs.map(clean).filter(Boolean)); view.render(); say(t('restored', { n: N(n) })); });
 const view = tabs({ names: namesTab, pick: pickTab, groups: groupsTab, draw: drawTab, timer: timerTab, score: scoreTab, more: () => { $('backup').disabled = !keep.docs.length; } }); view.render(); document.body.dataset.ready = '1'; offline();
+peek($('n-ex').closest('section'), () => { $('n-ex').click(); view.go('pick'); }, () => $('n-box').hidden);

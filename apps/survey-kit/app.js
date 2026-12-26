@@ -1,4 +1,5 @@
 // The page: surveys, their questions, answers, results, comparisons, and how many people to ask.
+import { peek } from './peek.js';
 import { KINDS, SURVEYS, QUESTIONS, ANSWERS, newSurvey, newQuestion, newAnswer, nextId, optionsFrom, clean, isEmpty, readCell, showCell, typedCell, asked, toNumber, readQuestions, problems, toTable, codeBook, readAnswers, surveyFrom, packAnswer, unpackAnswers, variables, only, resultOf, compare, change, reliability, against } from './logic.js';
 import { sampleSize, marginOf, shareOut } from './stats.js';
 import { summary, explain } from './say.js';
@@ -139,3 +140,4 @@ for (const id of ['n-all', 'n-margin', 'n-sure', 'n-share', 'n-back', 'n-have', 
 const view = tabs({ home: homeTab, ask: askTab, get: getTab, see: seeTab, test: testTab, size: sizeTab }, { shown: k => k === 'home' || k === 'size' || !!s }), draw = view.render; view.render = () => { $('which').textContent = s ? nameOf(s) : ''; draw(); };
 store.open().then(() => { pick(); view.go(s ? (answers.length ? 'see' : 'ask') : 'home'); $('which').textContent = s ? nameOf(s) : ''; document.body.dataset.ready = 1; offline(); });
 openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (s && view.now() === 'ask') drawPrint(); }).catch(e => console.warn(e?.message)); let wideNow = innerWidth, timer = 0; addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (['see', 'test'].includes(view.now()) && !$('d').open) view.render(); }, 150); });
+peek($('h-ex').closest('section'), () => $('h-ex').click(), () => !$('h-list').querySelector('.row'));

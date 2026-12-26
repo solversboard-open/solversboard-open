@@ -27,6 +27,7 @@ Make a treasure hunt or an escape room for home, class or a party: one step lead
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Capital letters, accents, spaces and a leading “the” don't matter in answers.
 - After a wrong choice, or three wrong tries, the players wait 10 seconds. That stops guessing.
 - Let the last hint give the answer, so that nobody stays stuck.

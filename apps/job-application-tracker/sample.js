@@ -1,0 +1,8 @@
+// Made-up applications, shown as the live example on the start page. No real people or companies.
+import { freshApp, freshMe, addStep, addDays } from './logic.js';
+export function sample(today, newId) {
+  const day = n => addDays(today, n), me = { ...freshMe(), name: 'Ada Obi', goal: 4 }, app = (title, company, more, ...log) => { const a = freshApp(newId(), { title, company, made: Date.parse(day(log[0]?.[1] ?? -1)), ...more }); for (const [kind, n, text = '', time = ''] of log) addStep(a, { id: newId(), kind, date: day(n), time, text }, day(Math.min(n, 0))); return a; };
+  return [me, app('Office assistant', 'Northwind Paper', { place: 'Riverside', source: 'Job board', pay: '$2,400 a month', person: 'Ms Carter', email: 'jobs@example.com', way: 'site', hours: 'full' }, ['applied', -12], ['call', -5, 'Short talk with Ms Carter'], ['interview', 2, 'Bring certificates', '10:30']),
+    app('Data entry clerk', 'Bluebird Clinic', { place: 'Town centre', source: 'Friend', way: 'hybrid', hours: 'part' }, ['applied', -16]), app('Shop supervisor', 'Greenleaf Market', { place: 'Hill Road', source: 'Shop window', way: 'site', hours: 'full', pay: '$2,650 a month' }, ['applied', -20], ['interview', -8], ['offer', -1, 'Answer within a week']),
+    app('Receptionist', 'Harbour Hotel', { source: 'Company website', closes: day(3), way: 'site', hours: 'shift' }), app('Customer support', 'Example Telecom', { source: 'Job board', way: 'home', hours: 'full' }, ['applied', -4]), app('Library helper', 'City Library', { source: 'Newspaper', hours: 'part' }, ['applied', -30], ['refused', -14]), app('Junior bookkeeper', 'Miller and Sons', { source: 'Friend', hours: 'full' }, ['applied', -2])];
+}

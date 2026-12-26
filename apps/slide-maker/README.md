@@ -27,6 +27,7 @@ A line with `#` begins a slide, `-` makes points, “Notes:” is only for you.
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - In the PowerPoint file, words, tables and charts can still be changed; charts have their numbers inside. Notes and hidden slides go along.
 - PowerPoint files use Arial, because every computer has it. Lines may break a little differently from here. Look through the file once before the day.
 - Keys in the show: B makes the screen black, a number and Enter jumps to that slide, Home and End go to the first and last slide.

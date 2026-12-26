@@ -1,4 +1,5 @@
 // The page: decks, cards, a pile to use on the screen, printing.
+import { peek } from './peek.js';
 import { KINDS, SIZES, LOOKS, COLORS, MOST, clean, cleanCard, printed, readStats, statLines, readCards, readRows, readCorners, makeSet, matchFiles, check, shuffled } from './logic.js';
 import { drawCard, drawBack, drawSheets, drawBox, drawRules, perSheet, MM } from './sheet.js';
 import { DECKS, deckOf } from './starters.js';
@@ -73,3 +74,4 @@ function more() { $('m-paper').value = Me().paper; $('m-save').disabled = !db.ma
 
 const view = tabs({ decks: showDecks, edit, use, more }, { shown: k => k !== 'edit' || !!deck });
 open0(); async function open0() { await db.open(); warn(); view.render(); db.tidyPictures(new Set(filesOf([...db.map.values()]))); document.body.dataset.ready = '1'; } offline();
+peek($('d1-ready').closest('section'), ['#d1-ready button:nth-child(2)'], () => !$('d1-list').querySelector('.row'));

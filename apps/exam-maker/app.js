@@ -1,4 +1,5 @@
 // The page: exams, their questions and students, printing, marking with the camera or from photos, and results.
+import { peek } from './peek.js';
 import { MOST, GRADES, fresh, newQ, addItems, addPeople, questions, written, ptsOf, setsOf, orderOf, keyOf, lockIt, unlock, tagsOf, sheetOf, fits, check, lopsided, readKey, readPeople, person, byNumber, sorted, newMark, pack, unpack, readTyped, lettersOf, letterOf, score, readGrades, nameOf, results, absent, summary, spread, analyse, topics, open, takeMark, clean, readBackup, copyOf, bare, round } from './logic.js';
 import { SIZES } from './form.js';
 import { grayOf, find, flat, read } from './see.js';
@@ -180,3 +181,4 @@ function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset
 go(d ? (d.marks.length ? 'results' : 'questions') : 'files'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth, timer = 0; addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (tab === 'print') render(); }, 120); });
 setTimeout(() => tidyPictures(new Set(docs.flatMap(x => [...x.items.map(i => i.pic).filter(Boolean), ...x.marks.filter(m => m.pic).map(m => 's-' + m.id)]))), 4000);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('s-example').closest('section'), () => $('s-example').click(), () => !docs.length);

@@ -1,4 +1,6 @@
 // The page: today's work, orders with their form, customers with measurements, money, printed sheets and the shop's own settings.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { STATES, WAYS, NOTES, ORDERS, CUSTOMERS, PICTURES, newShop, newCustomer, clean, parseDay, addDays, between, plain, toSmall, fromSmall, qtyText, lineSum, toQty, bill, received, months, earned, open, agenda, load as fullness, freeDay, next, setStep, takeNo, search, toForm, fromForm, sizeIn, readCustomers, newOnes, waNumber, fillIn, toIcs } from './logic.js';
 import { TRADES } from './trades.js';
 import { SHEETS, PAPERS, whatOf, slipPage, drawSheet } from './sheet.js';
@@ -165,3 +167,4 @@ const refresh = async () => { try { take(await again()); } catch { return; } if 
 try { load(refresh).then(take, e => { console.warn(e?.message); kept = false; $('full').hidden = false; $('full').textContent = t('notKept'); }).then(() => { render(); document.body.dataset.ready = 1; const d = shop && readDraft(); if (d && (d.who || d.items.some(x => x.what))) { F = d; go('edit'); say(t('draftBack')); } tidyPictures(new Set([...list().flatMap(o => o.pics), ...(F?.pics ?? [])])); }); } catch { say(t('failed')); } navigator.storage?.persist?.().catch(() => {});
 openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth, dayNow = today(); addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (tab === 'print') render(); }, 120); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && dayNow !== today()) { dayNow = today(); if (tab !== 'edit' && !$('d').open) render(); } });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('h-start'), async () => { await store(sample(today(), newId)); go('home'); });

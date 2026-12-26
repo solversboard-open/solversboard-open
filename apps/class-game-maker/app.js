@@ -1,4 +1,5 @@
 // The page: playing, lists, words, settings.
+import { peek } from './peek.js';
 import { GAMES, MOST, clean, cleanItem, fits, readList, readRows, addAll } from './logic.js';
 import { play, LOOK, WORDS } from './play.js';
 import { dataOf, pupilFile } from './page.js';
@@ -53,3 +54,4 @@ function more() { $('m-sound').checked = Me().sound; $('m-save').disabled = !db.
 
 const view = tabs({ play: playing, lists: showLists, edit, more }, { shown: k => k !== 'edit' || !!list });
 open0(); async function open0() { await db.open(); warn(); view.render(); db.tidyPictures(new Set(filesOf([...db.map.values()]))); document.body.dataset.ready = '1'; } offline();
+peek($('p-first'), ['#p-ready button']);

@@ -1,4 +1,5 @@
 // The page: overview, the book, what is owed, checking with the bank, reports, and settings.
+import { peek } from './peek.js';
 import { KINDS, SIDES, SORTS, USES, MOST, clean, newBook, newEntry, newBill, addDays, addMonths, between, yearOf, spanOf, amount, plain, major, ready, postings, opening, balances, flow, funds, open as openBills, months, check, pairUp, guesser, nextNo, closed, used } from './logic.js';
 import { PAPERS, blocks, journal } from './papers.js';
 import { drawBlocks, drawVoucher } from './sheet.js';
@@ -184,3 +185,4 @@ picked('restore', async ([f]) => { let z = null, r = null; try { z = openZip(awa
 
 const view = tabs({ now: nowTab, book: bookTab, owed: owedTab, check: checkTab, papers: papersTab, more: moreTab }, { shown: k => k === 'now' || !!book });
 db.open().then(() => { pick(); view.render(); db.tidyPictures(new Set([...db.map.values()].flatMap(x => x.pics ?? []))); document.body.dataset.ready = '1'; offline(); });
+peek($('n-start'), () => $('n-ex').click());

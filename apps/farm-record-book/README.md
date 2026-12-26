@@ -11,6 +11,7 @@ Write down what happens on a farm, and see what every crop and every herd brings
 6. **Results:** by year or any dates, by crop and herd, by kind of cost, month by month, and what is still to be paid. As PDF for a cooperative or a bank, or Excel.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Units:** write the weight with the unit, such as `bag (50 kg)`. Then bags and kilos add up. A plain `bag` is counted on its own, because the app can’t know how heavy it is.
 - **Costs of the whole farm** (rent, fence, fuel) can stay apart, be spread evenly over what was going on that day, or over the crops by size. A cost can also be split between several crops or herds.
 - **Waiting times:** type the days from the label or from your vet. The app shows them and warns when you write a harvest or a sale too early. It does not stop you.

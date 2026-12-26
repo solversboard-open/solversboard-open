@@ -8,6 +8,7 @@ Mark who came to a class, church service, club, meeting or shift. See who is mis
 3. In **Reports**, see percentages, who needs attention, and download the register.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **ID cards:** type a number and press Enter, use a USB card scanner, or scan QR codes with the camera. Cards from our ID Card Maker work when their code holds the person's number or name. Set a time after which scanned people are marked late.
 - **Percentage:** present ÷ (present + late + absent). You choose how late and excused count. Days when a person was not marked are left out, so people who join later are not punished.
 - **Minimum:** set one, such as 75%, to see who is below it. Check your school's or employer's own rule; this app is not official.

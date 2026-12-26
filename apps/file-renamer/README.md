@@ -11,6 +11,7 @@ Give many files better names at once, and find files and photos you have twice. 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - A file is never written over another one. When two would get the same name, the second becomes "name (2)".
 - The day of a photo or video comes from inside the file. If it isn't there, a day in the name counts (as in `IMG-20260314-WA0003`), else the day of the file. The app tells you for how many files that was so.
 - Signs that some computers don't accept, such as `:` or `?`, are replaced.

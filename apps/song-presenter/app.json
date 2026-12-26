@@ -5,7 +5,7 @@
   "description": "Show song words, readings, notices, pictures and PDF slides on a projector or TV, while you see on your own screen what comes next. Type or paste words, or open files from other song programs, Word and PowerPoint. Verses are split into slides that fit. With a second language, a view for singers, countdown, messages, and a list of the songs you showed. No songs are included except two old ones as an example.",
   "category": "creative-design",
   "tags": ["church", "worship", "lyrics", "projector", "slides", "hymns", "presentation", "school", "event"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "beta",
   "runsIn": ["browser"],

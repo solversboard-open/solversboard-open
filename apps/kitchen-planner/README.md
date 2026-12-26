@@ -17,6 +17,7 @@ Recipes for any number of people, meals for the week, a shopping list that write
 - **No amount at home** means you always have it: it is then never on the shopping list.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Turning cups into grams uses common kitchen values. It is a good guess, not exact: for baking, keep to the measures of the recipe.
 - Changing the number of people changes amounts, not cooking times, pan sizes or oven heat.
 - The app does not know whether food is safe. “Use by” is about safety: do not eat it after that date. “Best before” is about quality. Follow the pack and your country’s food advice.

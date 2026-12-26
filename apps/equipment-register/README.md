@@ -10,6 +10,7 @@ A list of what you own: at home, in a school, a church, an office or a workshop.
 5. **Print:** a list, a list with photos for an insurance, totals by place and kind, who has what, a list to tick by hand, and labels with QR codes (plain paper to cut, four A4 and two Letter label sheets).
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Worth now** is the price you typed, or your own amount. With “Lasts (years)” it goes down evenly from the price to zero. An insurance may count differently.
 - **Labels** hold the number, and the name and phone number from “More”. Anyone who scans one can read them. Leave the phone number empty if you don’t want that.
 - A guarantee date, a price and a photo of the receipt help most when something is stolen or burnt. **Keep a backup and the photo list somewhere else than the things themselves.**

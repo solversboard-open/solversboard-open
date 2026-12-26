@@ -15,6 +15,7 @@ Makes a simple website of one page for a small business, a person, an event, or 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Keep the file from "Save to edit later".** Your page is only in this browser, and a finished page can't be opened in the app again.
 - The finished page loads nothing from other companies, sets no cookies and doesn't count visitors. Your host may keep its own records.
 - Links to WhatsApp, a map or social media open those services only when a visitor taps them.

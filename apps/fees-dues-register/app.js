@@ -1,4 +1,6 @@
 // The page: one book at a time with its overview, people, payments, charges, printed sheets, and the list of all books.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { KINDS, EVERY, WAYS, BOOKS, PEOPLE, CHARGES, ENTRIES, fresh, newPerson, newCharge, clean, readBackup, parseDay, addDays, plain, toSmall, fromSmall, groupsOf, datesOf, pays, sumFor, changeFrom, book, taken, after, write, chargeLate, nextBook, readPeople, addPeople, find, takeDate, readOwn, readPayments, toRows, waNumber, toIcs } from './logic.js';
 import { SHEETS, PAPERS, dueName, forWhat, receiptPage, drawSheet } from './sheet.js';
 import { CURRENCIES, money as cash } from './money.js';
@@ -122,3 +124,4 @@ const TABS = { home: homeTab, people: peopleTab, taken: takenTab, charges: charg
 function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset.in !== k; render(); } function render() { if (!d && !['home', 'books'].includes(tab)) { go('home'); return; } for (const x of $('tabs').children) { x.hidden = !d && !['home', 'books'].includes(x.dataset.v); x.ariaPressed = String(x.dataset.v === tab); x.textContent = x.dataset.v === 'people' && d ? w('people') : t('tab_' + x.dataset.v); } TABS[tab](); }
 go('home'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth, dayNow = today(); addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(timer); timer = setTimeout(() => { if (tab === 'print') render(); }, 120); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && dayNow !== today()) { dayNow = today(); load(); if (!$('d').open) render(); } });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('h-start'), () => { const x = sample(today(), newId); openId = x.id; put(x); });

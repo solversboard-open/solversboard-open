@@ -20,6 +20,7 @@ Draw your own figures and levels, choose what everything does, and play. No prog
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - If the app finds no way through a level, there may still be one, above all with boxes to push or things to throw. If it finds one, there certainly is one.
 - “You have finished it” is shown for levels you finished yourself. It goes away when you change something that matters.
 - Some phones, above all iPhones, open web files badly from a messenger. Then put the file on a website; a free host is enough.

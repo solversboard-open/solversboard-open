@@ -39,6 +39,7 @@ Stories with decisions are also good for practising: talking to customers, safet
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Some phones, above all iPhones, open web files badly from a messenger. Then put the file on a website; a free host is enough.
 - Readers can look into the file and find all pages. It is a story, not a safe.
 - What a page gives counts only at the first visit, unless you switch that off.

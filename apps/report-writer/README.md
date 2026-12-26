@@ -15,6 +15,7 @@ The app does not write the text for you. It takes care of everything around it.
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - The words “Chapter”, “Table”, “References” and so on can be changed, for a report in another language.
 - Sources can be pasted from Google Scholar, Zotero or Mendeley (BibTeX, RIS), typed, or taken from a backup of our Citation Maker.
 - Tables can be pasted from Excel or Word, or opened from an Excel or CSV file.

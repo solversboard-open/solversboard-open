@@ -13,6 +13,7 @@ Who should pay, who has paid and who still owes, for schools, churches and mosqu
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - A payment covers the oldest open amount first. Choose a charge under **For** to change that. What is left over counts as paid ahead.
 - Someone is late from the day after the due day.
 - **Paste payments** reads bank statement lines or typed lines such as `Ada Obi 5,000 12/3 cash`. It finds people by number or by at least two of their names. You check everything before it is added.

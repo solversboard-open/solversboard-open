@@ -11,6 +11,7 @@ Reference lists and citations for essays, projects and theses in seven styles: A
 6. **Copy the list** into Word or Google Docs, or save it as a Word, `.bib` or `.ris` file.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **It can’t look anything up.** The app works offline, so it can’t find the details of a book from its title or DOI. That also means nobody sees what you write about.
 - **Capital letters** in titles are set for the style. In APA, Harvard, Vancouver and IEEE most words become small. The app knows common countries, towns and peoples; for other names, tap them under the preview to keep the capital.
 - **Finished references** pasted as plain lines are read by guessing. They are marked “please check” until you open and save them.

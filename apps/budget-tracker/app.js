@@ -1,3 +1,5 @@
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { CURRENCIES, money, tidy, decimals } from './money.js';
 import { MOST, dateOf, addDays, addMonths, period, amount, plain, newBook, newCat, other, dropCat, sorted, newEntry, setCurrency, nextDue, runRules, yearly, active, coming, sums, month, trend, key, guess, favourites, find, goalState, challenge, fares, clean, readBackup, entryRows, monthRows, guessColumns, readBank } from './logic.js';
 import { Keep, newId } from './keep.js';
@@ -125,3 +127,4 @@ $('restore').onchange = async e => { const f = e.target.files[0]; e.target.value
 
 catchUp(); all();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+document.body.dataset.ready = 1; peek(document.querySelector('[data-tab=month]'), () => open(sample(blank(), n => addDays(today(), n), today())), () => !book.entries.length);

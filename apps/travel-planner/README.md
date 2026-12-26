@@ -13,6 +13,7 @@ Days, packing, money and papers for any trip, from a day at the beach to a month
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Trip file for others** holds one whole trip, with its money and booking numbers but without your papers. The other person opens it with **Open a backup or trip file**.
 - The printed or copied plan has no money and no paper numbers. Booking numbers are left out unless you tick the box.
 - In **Add things** you can type several: `Charger, 2 books, rice 1 kg`.

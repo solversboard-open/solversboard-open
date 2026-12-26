@@ -1,4 +1,6 @@
 // The page: what to do today, the applications and one of them opened, numbers, work experience, and getting ready for an interview.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { STAGES, OPEN, KINDS, MEET, TYPES, WAYS, APPS, STEPS, JOBS, freshApp, freshMe, cleanApp, cleanMe, readBackup, parseDay, addDays, steps, appliedOn, lastDay, addStep, setStage, name, twin, search, newest, todo, numbers, weeks, monday, diary, experience, reach, fields, latest, toIcs } from './logic.js';
 import { readDay, isNow, readAdvert, warnings, readList, readJobs } from './read.js';
 import { parseCsv, readXlsx, writeXlsx } from './sheets.js';
@@ -112,3 +114,4 @@ const TABS = { today: todayTab, jobs: jobsTab, job: jobTab, numbers: numbersTab,
 function go(k) { tab = k; for (const e of all('[data-in]')) e.hidden = e.dataset.in !== k; render(); } function render() { for (const b of $('tabs').children) { b.hidden = b.dataset.v === 'job' && !get(openId); b.ariaPressed = String(b.dataset.v === tab); } TABS[tab](); }
 go('today'); document.body.dataset.ready = 1; document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('d').open && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) render(); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('t-list').closest('section'), () => { const l = sample(today(), newId); l.forEach((x, i) => put(x, i === l.length - 1)); }, () => !apps.length);

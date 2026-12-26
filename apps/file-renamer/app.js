@@ -1,4 +1,5 @@
 // The page: files, steps for new names, doubles, and taking things back.
+import { peek } from './peek.js';
 import { DO, PIECES, HOW, clean, cleanStep, split, kindOf, sorted, needs, newNames, readNames, parts, pathOf } from './logic.js';
 import { moveAll, takeBack, dropAll, walk } from './do.js';
 import { look } from './info.js';
@@ -99,3 +100,4 @@ $('h-clear').onclick = async () => { const was = await change([], db.of('log').m
 
 const view = tabs({ files: filesTab, names: namesTab, doubles: doublesTab, past: pastTab }, {});
 db.open().then(() => { const me = Me(); steps = me.steps; $('deep').checked = me.deep; $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; view.render(); document.body.dataset.ready = '1'; offline(); });
+peek($('f-start'), () => $('try').click());

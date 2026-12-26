@@ -1,3 +1,5 @@
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { MARKS, MOST, dateOf, timeOf, newRegister, clean, readBackup, addPeople, ordered, listFor, whoIs, matches, inOrder, newDay, isEmpty, setMark, fillRest, checkIn, counts, daysBetween, month, stats, report, percent, tableRows, safeName } from './logic.js';
 import { printRegister } from './sheet.js';
 import { Keep, newId } from './keep.js';
@@ -118,3 +120,4 @@ $('restore').onchange = async e => { const f = e.target.files[0]; e.target.value
 
 goTo(date); all();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+document.body.dataset.ready = 1; peek(document.querySelector('[data-tab=people]'), () => { open(sample(n => dateOf(new Date(Date.now() + n * 864e5)), newId), 'take'); }, () => !$('start').hidden);

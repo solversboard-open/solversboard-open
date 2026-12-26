@@ -1,4 +1,5 @@
 // The page: playing, hunts, steps, printing, results.
+import { peek } from './peek.js';
 import { KINDS, SECRETS, MOST, clean, cleanStep, newCode, answersOf, check, dataOf, readLines, sumOf, total } from './logic.js';
 import { play, LOOK } from './play.js';
 import { playerFile, wordsOf } from './page.js';
@@ -70,3 +71,4 @@ function more() { $('m-sound').checked = Me().sound; $('m-paper').value = Me().p
 
 const view = tabs({ play: playing, hunts: showHunts, edit, more }, { shown: k => k !== 'edit' || !!hunt });
 open0(); async function open0() { await db.open(); warn(); view.render(); db.tidyPictures(new Set(filesOf([...db.map.values()]))); document.body.dataset.ready = '1'; } offline();
+peek($('p-first'), ['#p-ready button']);

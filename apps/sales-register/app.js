@@ -1,3 +1,5 @@
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { CURRENCIES, money, decimals, tidy } from './money.js';
 import { readGoods } from './goods.js';
 import { WAYS, MOVES, amount, plain, count, dayOf, addDays, span, lineSum, gross, discount, pays, nextNo, report, bars, drawer, debts, stock, shelf, clean, readBackup, news } from './logic.js';
@@ -131,3 +133,4 @@ $('wipe').onclick = () => form(t('wipeTitle'), [{ k: 'word', label: t('wipeSay',
 const awake = () => { const d = today(); if (d !== seen) { if (now === seen) now = d; seen = d; if (!$('form').open) show(); } }; document.addEventListener('visibilitychange', () => { if (!document.hidden) awake(); }); setInterval(awake, 60000);
 const other = async () => { try { took(await again()); order = []; if (tab !== 'sell' || !basket.length) show(); else sellView(); } catch (e) { console.warn(e?.message); } }; show(); load(other).then(list => { took(list); order = []; show(); document.body.dataset.ready = '1'; }).catch(e => { console.warn(e?.message); $('full').hidden = false; document.body.dataset.ready = '1'; });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek(document.querySelector('[data-tab=sell]'), () => put(sample(now, addDays, id), ''), () => !$('start').hidden);

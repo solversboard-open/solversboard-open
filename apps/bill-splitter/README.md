@@ -9,6 +9,7 @@ Split restaurant bills, trips, rent and shopping, and see who owes whom in the f
 4. **Settle up** shows who pays whom. Press "Mark as paid" when it is done, or "Copy result" to paste it into your chat.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **By item:** type each dish and tap who had it. Whatever is left of the bill (tax, tip or a discount) is shared in the same proportion.
 - **Other currencies:** choose the currency on the expense, then type the exchange rate you agreed on. Turn it round with ⇄ if that is easier.
 - **Leftover cents:** ₦100 between three people can't be equal, so someone pays one kobo more. The app varies who that is, and the total always adds up.

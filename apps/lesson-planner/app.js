@@ -1,4 +1,5 @@
 // The page: this week, schemes with their weeks, the lesson editor (saves while you type), layouts and backup.
+import { peek } from './peek.js';
 import { MOST, WEEKS, KINDS, STATES, clean, addDays, weekDay, weekAt, mondayOf, progress, shiftWeeks, meaning, emptyPart, newNote, copyNote, copyScheme, lacks, readTable, readLines, readScheme, readNote } from './logic.js';
 import { LAYOUTS, COLS, VERBS, example } from './starters.js';
 import { noteBlocks, schemeBlocks, weekBlocks, asText } from './content.js';
@@ -106,3 +107,4 @@ picked('restore', async ([f]) => { let z = null, r = null; try { z = openZip(awa
 
 const view = tabs({ now: nowTab, schemes: schemesTab, notes: notesTab, more: moreTab }); $('tabs').addEventListener('click', e => { flush(); if (e.target.dataset.v === 'schemes') scheme = null; if (e.target.dataset.v === 'notes') one = null; }, true);
 db.open().then(() => { pick(); view.render(); db.tidyPictures(new Set(notes.flatMap(n => n.pics))); document.body.dataset.ready = '1'; offline(); });
+peek($('n-start'), () => $('n-ex').click());

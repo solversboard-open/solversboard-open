@@ -1,4 +1,5 @@
 // The page: the desk for lending and returning, books, readers, what is out, checks of the shelves, printing and settings.
+import { peek } from './peek.js';
 import { STATES, MOST, clean, open, noOf, plain, dayOf, addDays, cash, uncash, inHouse, free, fineFor, lateDays, against, lend, giveBack, longer, find, nextNos, forAll, late, counted, numbers, readBooks, readReaders } from './logic.js';
 import { LABELS, drawLate, drawLetters, drawBooks, drawShelves, drawCount, drawNumbers, drawLabels, drawCards } from './sheet.js';
 import { money as asMoney, CURRENCIES } from './money.js';
@@ -131,3 +132,4 @@ picked('m-file', ([f]) => work(async () => { let j = null; try { j = JSON.parse(
 
 const on = (k, f) => () => { now = k; onCode = k === 'desk' ? deskCode : k === 'count' ? seen : null; f(); }, tabbed = tabs({ desk: on('desk', deskTab), books: on('books', booksTab), readers: on('readers', readersTab), out: on('out', outTab), count: on('count', countTab), print: on('print', printTab), more: on('more', moreTab) }), view = { render: () => tabbed.render(), go: k => tabbed.go(k) };
 db.open().then(() => { warn(); view.render(); if (matchMedia('(pointer:fine)').matches) $('k-in').focus(); document.body.dataset.ready = '1'; }); offline();
+peek($('k-example'), ['#k-ex', '#tabs [data-v=books]']);

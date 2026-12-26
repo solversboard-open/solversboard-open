@@ -1,4 +1,6 @@
 // The page: films, photos and words, music and voice, look, making the video.
+import { peek } from './peek.js';
+import { examplePhoto } from './example.js';
 import { SHAPES, QUALITY, CHANGES, MOVES, FACES, CAPS, PLACES, TONES, LOOKS, MOST, newId, clean, cleanSlide, kept, sizeOf, musicOf, line, bytesFor, bitsFor, beatsOnFilm, clock, readClock, readWords, moved, sorted } from './logic.js';
 import { Painter, setFaces } from './draw.js';
 import { bank, openSound, beat, mixer, Player, canRecord, record, speaker } from './sound.js';
@@ -127,3 +129,4 @@ const openFile = ([f]) => work(async () => { let j = null, z = null; try { z = o
 
 let now = 'films'; const on = (k, f) => () => { document.body.dataset.now = k; if (now !== k) { stop(); flush(); } now = k; if (D && ['edit', 'sound', 'look'].includes(k)) paint(); f(); }, tabbed = tabs({ films: on('films', films), edit: on('edit', () => { strip(); editor(); }), sound: on('sound', soundTab), look: on('look', lookTab), save: on('save', saveTab), more: on('more', () => { $('b-own').disabled = !D; }) }, { shown: k => k === 'films' || k === 'more' || !!D }), view = { render: () => tabbed.render(), go: k => tabbed.go(k), now: k => now === k }; let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; paint(); } }); document.addEventListener('fullscreenchange', () => setTimeout(paint, 100));
 db.open().then(() => { warn(); view.render(); document.body.dataset.ready = '1'; db.tidyPictures(new Set(db.of('film').flatMap(kept).flatMap(x => [x, x + '-s']))); }); offline();
+peek($('a-ready').closest('section'), async () => { await begin('A week by the sea', { look: 'clean', first: { big: 'A week by the sea', small: 'Summer' } }); await addPhotos([0, 1, 2, 3].map(i => examplePhoto('place' + i, `photo-${i + 1}.jpg`))); }, () => !$('a-list').querySelector('.row'));

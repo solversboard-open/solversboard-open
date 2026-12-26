@@ -14,6 +14,7 @@ Every job you want or have applied for, what happens next, and how long you have
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - An interview counts as an answer on the day you wrote it down, not on the day of the interview.
 - "Ask how it stands" comes after 10 quiet days (you can change it). After two questions without an answer, or 60 days, the app offers to close the application.
 - Work experience: first and last day both count. Jobs held at the same time count once. Single days are added up as months of 30 days. "As full-time work" uses the hours a week; two part-time jobs together count at most as one full-time job. An employer or office may count differently.

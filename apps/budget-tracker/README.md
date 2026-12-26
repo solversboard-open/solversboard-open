@@ -14,6 +14,7 @@ Write down what you earn and spend, set limits, keep an eye on subscriptions and
 Under **Set up**, open a statement saved as CSV or Excel. The app finds the columns by itself; check them and the totals before you press **Add**. Payments with a date and amount that are already in the book are left out unless you choose otherwise. Change the category of one shop and the app offers to change the others too.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - "Left" is what you received, minus what you spent and put into savings in that month. Money from earlier months is not carried over.
 - "Safe to spend" also takes off the regular payments still to come this month. It is simple arithmetic, not financial advice.
 - Regular payments are written down when you open the app, also for the days you missed.

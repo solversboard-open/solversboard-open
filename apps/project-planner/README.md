@@ -14,6 +14,7 @@ Plan a project from building a house to a conference: tasks, people, deadlines, 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - You only give lengths and what waits for what. The app works out all the days again after every change, over weekends and your free days.
 - The thin line under a bar is the plan. The bar is how it looks today: a task that has not begun can't begin before today, and a task being done lasts at least until today.
 - "No spare time" means: if this task takes a day longer, the whole project ends a day later.

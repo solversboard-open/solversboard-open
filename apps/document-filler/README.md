@@ -17,6 +17,7 @@ Write one letter, or use your own Word file, and fill it in for everybody on a l
 - It works inside a sentence and over several paragraphs or tables. One can stand inside another.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Your own Word file** keeps its design: only the words in brackets change, also in tables, text boxes, headers and footers. Files made for Word’s own mail merge work too.
 - Lines and table rows that only have words without anything to fill in are left out. An address without a second line leaves no gap.
 - In one Word file for all, every letter is its own section with its own page numbers.

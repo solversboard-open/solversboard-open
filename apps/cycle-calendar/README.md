@@ -11,6 +11,8 @@ A private calendar for periods and for the weeks of a pregnancy. Everything stay
 4. **Pregnancy:** weeks and days as clinics count them, the date of birth, all weeks with their dates, the visits the WHO suggests, a counter for movements and a clock for contractions.
 5. **Visits** with notes and questions, and a calendar file for your phone’s reminders. By default it says only “Reminder”.
 
+While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own calendar starts empty.
+
 ## How it works out the dates
 - A cycle runs from the first day of one period to the day before the next. The most likely day comes from the **middle value of your last six cycles**; the range from the shortest and the longest of them. It grows with every month further ahead.
 - With fewer than three cycles it uses your own number, or 28 days, and says that this is a rough guess.

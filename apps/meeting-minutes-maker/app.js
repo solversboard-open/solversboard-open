@@ -1,4 +1,6 @@
 // The page: meetings, who came, notes typed line by line, actions over all meetings, and the papers. Everything that counts is in the other files.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { STATES, KINDS, RULES, PEOPLE, ITEMS, ENTRIES, fresh, newItem, newEntry, clean, readBackup, parseDay, addDays, entriesOf, came, quorum, outcome, clockOf, sorted, actionsOf, tick, due, names, byPerson, nextMeeting, find, takeIn, readPeople, toIcs, toCsv } from './logic.js';
 import { readEntry, readNotes, whoIs } from './read.js';
 import { PAPERSOF, canMake, compose, toMessage, forWord } from './content.js';
@@ -114,3 +116,4 @@ const TABS = { meetings: meetingsTab, meeting: meetingTab, notes: notesTab, acti
 function render() { for (const b of $('tabs').children) b.hidden = !doc && NEEDS.includes(b.dataset.v); if (!doc && NEEDS.includes(tab)) { go('meetings'); return; } TABS[tab](); } let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth !== wideNow) { wideNow = innerWidth; if (tab === 'papers' && pages && !$('page').hidden) drawPage(); } });
 fields(); go('meetings'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'papers') render(); }).catch(e => { console.warn(e?.message); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('m-list').closest('section'), () => startNew(sample(today(), newId), 'notes'), () => !meetings().length);

@@ -1,4 +1,6 @@
 // The page: people and families, whom to look after, groups, meetings, messages, printing, settings and password.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { KINDS, ROLES, CALLS, clean, dayOf, addDays, plain, readBorn, age, active, coming, todo, homes, find, sums, fillIn, full, readPeople, readVcf, writeVcf, byName } from './logic.js';
 import { drawDirectory, drawList, drawBirthdays, drawForm, drawSums } from './sheet.js';
 import { Safe } from './safe.js';
@@ -84,3 +86,4 @@ const lock = guard(db, tools, t, { app: 'members-book', wait: () => Me().wait, s
 
 const tabbed = tabs({ people: peopleTab, care: careTab, groups: groupsTab, meets: meetsTab, send: sendTab, print: printTab, more: moreTab }), view = { render: () => tabbed.render(), go: k => tabbed.go(k) };
 lock.open(); offline();
+peek($('p-list').closest('section'), () => put(sample(today(), newId)), () => !db.shut && !people().length);

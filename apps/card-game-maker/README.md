@@ -29,6 +29,7 @@ The first line has names: `Title`, `Text`, `Group`, `Corner`, `Sign`, `Count`. A
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - The numbers of the ready-made animals are usual or high values, rounded. They are for playing, not for school work.
 - Up to 300 different cards in a deck, each up to 20 times.
 - Emoji look a little different on each device, and are printed as your device shows them.

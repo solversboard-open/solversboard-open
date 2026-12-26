@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-checklist-maker-v0.1.2';
-const FILES = ['./', 'index.html', 'app.js', 'bytes.js', 'desk.js', 'font.js', 'ics.js', 'logic.js', 'money.js', 'paper.js', 'papers.js', 'photos.js', 'records.js', 'report.js', 'sheets.js', 'starters.js', 'type.js', 'words.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-checklist-maker-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'bytes.js', 'desk.js', 'font.js', 'ics.js', 'logic.js', 'money.js', 'paper.js', 'papers.js', 'photos.js', 'records.js', 'report.js', 'sheets.js', 'starters.js', 'type.js', 'words.js', 'xml.js', 'zip.js', 'vendor/noto-sans.js', 'peek.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

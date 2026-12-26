@@ -15,6 +15,7 @@ Pick names fairly, make balanced groups, draw prizes, keep time and count points
 Yes. The app uses the secure random numbers of your browser (`crypto.getRandomValues`) and leaves out the numbers that would favour some names. The result is chosen before the wheel turns; the wheel only shows it. Balanced groups are also made by chance: the app starts with random groups and swaps people while that makes them more even.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Lists, groups, draws and games stay in this browser. Save a backup under More when you change phones, or before you clear the browser.
 - Levels are never shown in groups, printed or copied. They are written into the Excel file of the list, because that is your own copy.
 - Two people with the same name need something to tell them apart, such as "Ada O." and "Ada B.".

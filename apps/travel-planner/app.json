@@ -5,7 +5,7 @@
   "description": "Plan a trip from the first idea to the locked door. A plan for every day, a warning when a night has no place to sleep or two things clash, a packing list made for your kind of trip with the weight of every bag, money in several currencies with what is left for each day, tasks before you go, and a check whether passports and other papers last long enough. Print the plan, copy it for your family or put it in your calendar.",
   "category": "everyday-utilities",
   "tags": ["travel", "trip", "packing", "luggage", "budget", "itinerary", "passport", "holiday", "checklist", "currency"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "beta",
   "runsIn": [

@@ -47,3 +47,16 @@ main:not([data-empty]) .sb-empty, main[data-empty] .sb-full { display: none !imp
 .sb-try button { min-height: 40px; padding: 0 14px; border: 1px solid var(--sb-border); border-radius: 10px; background: var(--sb-card); color: var(--sb-link); font: inherit; font-weight: 600; cursor: pointer; }
 main[data-empty] :is(select, input:not([type=file]), textarea, [role=slider]):not([data-free], [data-free] *, .sb-empty *) { pointer-events: none; }
 @media (max-width: 480px) { .sb-card { padding: 14px; } .sb-btn { width: 100%; } .sb-drop.sb-empty { min-height: 190px; padding: 20px 14px; } .sb-drop.sb-empty > .sb-btn { width: auto; } }
+
+/* the app at work with an example, under an empty start page (packages/page/peek.js) */
+.sb-peek[hidden] { display: none; }
+.sb-peek-top { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: baseline; }
+.sb-peek h2 { margin: 0; }
+.sb-peek-top a { color: var(--sb-link); font-weight: 600; }
+.sb-peek > p { margin: 4px 0 14px; font-size: .92rem; }
+.sb-peek iframe { display: block; width: 100%; height: clamp(440px, 78vh, 820px); border: 2px solid var(--sb-purple); border-radius: 14px; background: #fff; }
+.sb-inside .sb-header, .sb-inside #offline-note { display: none !important; }
+.sb-inside .sb-wrap { padding-top: 14px; }
+.sb-example-bar { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; margin: 0; padding: 8px 14px; background: #fff; border-bottom: 2px solid var(--sb-purple); font-weight: 600; }
+.sb-example-bar button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--sb-purple); color: #fff; font: inherit; cursor: pointer; }
+@media (max-width: 480px) { .sb-peek { padding-inline: 0; } .sb-peek > *:not(iframe) { margin-inline: 14px; } .sb-peek iframe { border-inline: 0; border-radius: 0; height: 74vh; } }

@@ -13,6 +13,7 @@ Private notes, a daily journal and habits, in one place, on your own device. No 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **A forgotten password can't be brought back, by nobody.** Write it down.
 - With a password, every note, day, habit and photo is encrypted with AES-256-GCM. The key is random and is itself encrypted with your password (PBKDF2-SHA-256, 600,000 rounds). Somebody with the browser's files can see how many entries there are, how long they are and when a photo was added, but not what is in them.
 - The password protects what lies in the browser and in backups. It can't protect against somebody who looks over your shoulder, or against bad programs or add-ons on the device while the notebook is open.

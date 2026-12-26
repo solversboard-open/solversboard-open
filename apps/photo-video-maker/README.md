@@ -12,6 +12,7 @@ Photos, words and music become a video: for a birthday, a wedding, a thanksgivin
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - There is no music inside the app. Use your own. Many songs belong to somebody: YouTube, TikTok or Instagram may mute or block a video with a well-known song.
 - Upright photos in a wide film are shown whole, with a soft blurred picture behind. "Fill the picture" cuts them instead.
 - The beat is found by counting how loud the song is. It works for songs with clear drums, at a steady speed. The app says when it finds none.

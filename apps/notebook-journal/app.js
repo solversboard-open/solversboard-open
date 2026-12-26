@@ -1,4 +1,6 @@
 // The page: notes, the journal, habits, password, backup.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { MOODS, BIN_DAYS, clean, addDays, mondayOf, tagsOf, blocks, flip, ticks, sweep, nextLine, signLines, plain, nameOf, preview, words, fold, find, around, hits, ordered, linked, markOf, setMark, streak, isWritten, earlier, monthDays, moodOver, joined as joinedRecords, fromKeep, fromDoc, toDoc, textFiles } from './logic.js';
 import { STARTERS, QUESTIONS } from './starters.js';
 import { Safe, openLock, loadKey, openRecord, openBlob, fromText } from './safe.js';
@@ -128,3 +130,4 @@ for (const b of $('tabs').children) { const go = b.onclick; b.onclick = async ()
 /** After opening, or after the right password. */
 function start() { $('locked').hidden = true; $('tabs').hidden = false; last = Date.now(); warn(); lockState(); view.render(); document.body.dataset.ready = '1'; const old = db.of('note').filter(n => n.bin && Date.now() - n.bin > BIN_DAYS * 86400000).map(n => n.id); (old.length ? db.change([], old) : Promise.resolve()).then(() => db.tidyPictures(new Set([...db.map.values()].flatMap(r => r.pics ?? [])))); }
 db.open().then(() => { if (!db.shut) { start(); return; } $('locked').hidden = false; $('tabs').hidden = true; for (const e of all('[data-in]')) e.hidden = true; $('x-pass').focus(); document.body.dataset.ready = '1'; }); offline();
+peek(document.querySelector('.book'), async () => { const l = sample(n => addDays(today(), n), newId); await db.change(l); await open(l[1].id); }, () => !db.shut && !notes().length);

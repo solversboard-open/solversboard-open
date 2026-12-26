@@ -15,6 +15,7 @@ Makes a week for every class, teacher and room without clashes. No account, noth
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Put `+` between classes that have a lesson together, and between teachers who teach together: `1A + 1B, Sports, Mr Kalu, 2`.
 - Before it starts, the app counts whether it can work: a class with more lessons than places, or a teacher with too little time.
 - **Fix here** keeps a lesson where it is when you make the timetable again.

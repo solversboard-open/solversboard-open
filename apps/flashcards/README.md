@@ -26,6 +26,7 @@ You see what was found before anything is added. Questions without an answer are
 These are simple, well-known rules, not a promise of a mark.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - Cards can have a picture for the question and for the answer, and can be asked the other way round too (on another day).
 - `x^2`, `H_2O` and `10^{-3}` are shown as x², H₂O and 10⁻³. There is no full formula editor.
 - Typed answers: capitals don't matter, small slips count as right and are pointed out, numbers must be exact. Write several right answers with ` / ` between them. After a test you can correct the marking yourself.

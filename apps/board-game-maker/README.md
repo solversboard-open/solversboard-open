@@ -22,6 +22,7 @@ Make your own board game: draw the board, write the cards, try it out, and print
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - If a field or a card moves you, what stands on the new field does not count. This keeps the rules simple.
 - In the screen version, the app does the usual cards by itself (`+3`, `-2`, `miss`, `again`, `start`, `to 12`). Anything else on a card is shown, and you do it yourselves.
 - The time of a game is a guess: 15 seconds for each throw.

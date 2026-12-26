@@ -1,4 +1,5 @@
 // The page: the drawing, people and their links, how two are related, paper and files.
+import { peek } from './peek.js';
 import { MOST, WAYS, SIZES, TONES, ENDS, KIDS, clean, family, find, years, alive, addParent, addPartner, addChild, addBrother, without, noParent, noPartner, topOf, odd, related, sums, byName } from './logic.js';
 import { draw, asSvg, onPaper, spreadOver } from './chart.js';
 import { decode, readGed, writeGed } from './gedcom.js';
@@ -127,3 +128,4 @@ picked('m-file', async ([f]) => { let z = null, r = null; try { z = openZip(awai
 
 const view = tabs({ tree: treeTab, people: peopleTab, kin: kinTab, print: printTab, more: moreTab }, { shown: k => k === 'tree' || k === 'more' || F.people.size > 0 });
 db.open().then(() => { load(); document.body.dataset.ready = '1'; offline(); db.tidyPictures(used()); });
+peek($('s-card'), () => $('s-example').click());

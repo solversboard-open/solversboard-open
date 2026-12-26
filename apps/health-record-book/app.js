@@ -1,4 +1,5 @@
 // The page. Counting is in logic.js, charts in chart.js, words for records in say.js, printed pages in sheet.js.
+import { peek } from './peek.js';
 import { PEOPLE, READS, MEDS, CARE, KINDS, LIST, WHEN, HOWS, parseDay, addDays, addMonths, readTimes, convert, digits, doubt, inside, readsOf, othersOf, sums, bmi, readReadings, addReads, newMed, onDay, doseKey, slots, tick, runsOut, kept, active, asNeeded, vaxState, readPlan, ahead, toIcs, newPerson, newUnits, unitOf, clean, cleanUnits, readBackup } from './logic.js';
 import { chartOf } from './chart.js';
 import { speaker } from './say.js';
@@ -130,3 +131,4 @@ const TABS = { today: todayView, reads: readsView, meds: medsView, care: careVie
 function draw() { $('start').hidden = !!people.length; $('book').hidden = !people.length; if (!people.length) return; if (!people.includes(p)) p = people.find(x => x.id === p?.id) ?? people[0]; who(); $('top').hidden = tab === 'today'; $('tabs').replaceChildren(...Object.keys(TABS).map(k => pressed(mini(t('tab_' + k), () => go(k), { className: 'chip' }), k === tab))); for (const e of document.querySelectorAll('[data-tab]')) e.hidden = e.dataset.tab !== tab; TABS[tab](); }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
 load(); draw(); $('s-born').max = today(); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print' && p) printView(); }).catch(e => { console.warn(e?.message); }); let wideNow = innerWidth, later = 0; addEventListener('resize', () => { if (innerWidth === wideNow) return; wideNow = innerWidth; clearTimeout(later); later = setTimeout(() => { if (p && ['print', 'reads'].includes(tab)) TABS[tab](); }, 150); });
+peek($('start'), () => $('example').click());

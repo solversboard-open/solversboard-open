@@ -1,4 +1,5 @@
 // The page: projects, how it is going, tasks, board, timeline, people, paper and files.
+import { peek } from './peek.js';
 import { STATES, MOST, clean, dayOf, addDays, reaches, plan, standing, clashes, setState, grouped, shift, again, readDay, readTasks, readRows, workDays } from './logic.js';
 import { COLOR, timeline, asSvg, onPaper } from './chart.js';
 import { STARTERS } from './starters.js';
@@ -108,3 +109,4 @@ function moreTab() { for (const e of all('[data-need]')) e.hidden = !P; $('m-pap
 
 const on = (k, f) => () => { now = k; $('bar').hidden = !P || k === 'all' || k === 'more'; $('bar-name').textContent = P?.name ?? ''; document.body.dataset.now = k; f(); }, tabbed = tabs({ all: on('all', allTab), now: on('now', nowTab), tasks: on('tasks', tasksTab), board: on('board', boardTab), time: on('time', timeTab), people: on('people', peopleTab), more: on('more', moreTab) }, { shown: k => k === 'all' || k === 'more' || !!P }), view = { render: () => tabbed.render(), go: k => tabbed.go(k) };
 db.open().then(() => { warn(); view.render(); document.body.dataset.ready = '1'; }); offline();
+peek($('a-ready').closest('section'), ['#a-ready button:nth-child(2)', '#d-save', '#tabs [data-v=time]'], () => !$('a-list').querySelector('.row'));

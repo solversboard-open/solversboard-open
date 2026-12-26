@@ -1,4 +1,5 @@
 // The page: today, vehicles, drivers, the book, reports and settings.
+import { peek } from './peek.js';
 import { KINDS, CATS, SORTS, UNITS, PERS, POINTS, MOST, clean, fresh, addDays, inOrder, wayOf, readings, kmNow, clash, fuelUse, average, account, dealOn, sums, earned, nextService, todo as lookAt, readEntries } from './logic.js';
 import { PAPERS, blocks, textOf, useText } from './papers.js';
 import { PAPERS as PAPER_NAMES, SERVICES, NAMES, example } from './starters.js';
@@ -124,3 +125,4 @@ picked('restore', async ([f]) => { let z = null, r = null; try { z = openZip(awa
 $('tabs').addEventListener('click', e => { if (e.target.dataset.v === 'cars') one = null; if (e.target.dataset.v === 'drivers') who = null; }, true);     // the tab itself always leads to the list
 const view = tabs({ now: nowTab, cars: carsTab, drivers: driversTab, book: bookTab, papers: papersTab, more: moreTab });
 db.open().then(() => { pick(); view.render(); db.tidyPictures(allPics()); document.body.dataset.ready = '1'; offline(); });
+peek($('n-start'), () => $('n-ex').click());

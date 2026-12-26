@@ -14,6 +14,7 @@ Write down every sale of a small shop in a few taps, and know at the end of the 
 
 ## Good to know
 
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **Save a backup often.** Everything is only in this browser on this device. If the phone is lost or the browser data is cleared, only a backup file brings your sales back. The Day page reminds you every week.
 - A cancelled sale stays in the list, crossed out, so nothing disappears quietly. It no longer counts.
 - Profit is counted only for goods with a cost price; the others are named under the figures. Discounts are taken off the profit.

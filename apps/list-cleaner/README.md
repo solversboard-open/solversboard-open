@@ -12,6 +12,7 @@ Repair lists from Excel, CSV or a paste, remove doubles, join many files, and co
 **The same steps again:** save what you did and use it on next month’s list.
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - **3/4/2026** can mean April or March. The app looks at the other dates in the column and says how it read them. Please check, or choose it yourself.
 - Phone numbers are checked by length for about 40 countries. The app can’t know whether a number is in use. What it can’t read stays as it is and is counted.
 - **Nearly the same** compares words and allows typing mistakes. Two people can have similar names, so look before you remove anything. Names that differ in the first two letters of most words are not found.

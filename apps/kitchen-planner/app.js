@@ -1,4 +1,6 @@
 // The page: lists, dialogs, the recipe view and the printed sheets. Everything that counts is in logic.js.
+import { peek } from './peek.js';
+import { sample } from './sample.js';
 import { SLOTS, KINDS, SPOTS, RECIPES, fresh, newRecipe, clean, readBackup, addDays, daysTo, monday, readLine, readLines, readSize, readRecipe, key, aisleOf, show, convert, amount, heat, recipeOf, state, stock, costOf, base, same, mealsIn, shopping, recipeCost, tick, spotOf, putAway, cook, cookable, suggest, copyWeek, toSmall, fromSmall } from './logic.js';
 import { AISLES } from './food.js';
 import { STARTERS } from './starters.js';
@@ -117,3 +119,4 @@ const TABS = { meals: mealsTab, recipes: recipesTab, shop: shopTab, home: homeTa
 function render() { TABS[tab](); } let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth !== wideNow) { wideNow = innerWidth; if (tab === 'print' && pages && !$('page').hidden) drawPage(); } });
 fields(); go('meals'); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; if (tab === 'print') render(); }).catch(e => { console.warn(e?.message); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
+peek($('m-days').closest('section'), () => { doc = sample(doc, STARTERS, week, today(), newId); changed(); fields(); }, () => !doc.recipes.length && !doc.meals.length);

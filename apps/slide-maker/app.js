@@ -1,4 +1,5 @@
 // The page: presentations, the editor, saving, the show.
+import { peek } from './peek.js';
 import { MOST, LISTS, CHARTS, HUES, FILLS, GROUNDS, clean, pictures, isEmpty, wordsOf, titleOf, newSlide, newDeck, relay, tidyLines, fromText, fromBlocks, toText, toLines, fromLines, snap, moved, again, newId as shortId } from './logic.js';
 import { LAYS, LOOKS, COLORS, FORMS, theme, placeOf } from './look.js';
 import { drawSlide, newPaper, newType, handout, stepsOf } from './draw.js';
@@ -175,3 +176,4 @@ function settings() { choices($('m-secs'), [0, 5, 8, 10, 15, 20, 30, 60].map(n =
 let now = 'decks'; const on = (k, f) => () => { document.body.dataset.now = k; if (now === 'edit' && k !== 'edit') flush().then(() => { if (now === 'decks') decks(); }); now = k; f(); }, tabbed = tabs({ decks: on('decks', decks), edit: on('edit', edit), more: on('more', settings) }, { shown: k => k !== 'edit' || !!D }), view = { render: () => tabbed.render(), go: k => tabbed.go(k), now: k => now === k };
 Promise.all([ready, db.open()]).then(() => { warn(); view.render(); document.body.dataset.ready = '1'; db.tidyPictures(new Set(db.of('deck').flatMap(pictures))); }); offline();
 }
+peek($('a-ready').closest('section'), ['#a-ready button:nth-child(3)', '#d-save'], () => !$('a-list').querySelector('.row'));

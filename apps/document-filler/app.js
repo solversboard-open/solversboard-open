@@ -1,4 +1,5 @@
 // The screen. Filling in is done in logic.js (words) and word.js (Word files), pages are drawn in sheet.js.
+import { peek } from './peek.js';
 import { SHOWS, HEADS, TALL, MOST, keyOf, newDoc, clean, filesOf, readBackup, prepare, fillBlocks, textsOf, wordsIn, oddities, check, sourceOf, gateFor, listFrom, listFromText, turnHead, addList, newList, nameCols, labelOf, colLike, PHONE, MAIL, longDay, fileNames, safeName, waNumber, mailOf, plain, fromText } from './logic.js';
 import { openWord } from './word.js';
 import { drawLetter, forWord, PAPERS } from './sheet.js';
@@ -191,3 +192,4 @@ function draw() {
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { $('offline-note').hidden = false; }).catch(() => {});
 load(); tidyFiles(new Set(docs.flatMap(filesOf))); draw(); document.body.dataset.ready = 1; openFonts(SB_FONT).then(f => { fonts = f; type = new Type(new Paper(f)); document.body.dataset.fonts = 1; show(); }).catch(e => { console.warn(e?.message); say(t('failed')); });
+peek($('start'), ['#ready button']);

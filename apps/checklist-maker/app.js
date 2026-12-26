@@ -1,4 +1,5 @@
 // The page: today, one check, the lists, finished checks, settings.
+import { peek } from './peek.js';
 import { HOWS, EVERY, MOST_ITEMS, clean, cleanItem, startRun, touched, stateOf, optionWord, inOrder, sums, answer, dueDay, fixes, before, often, addDays, readItems, copyPart, moveItem, readNumber } from './logic.js';
 import { drawReport, drawBlank, reportRows, reportText, answerWord } from './papers.js';
 import { LISTS } from './starters.js';
@@ -102,3 +103,4 @@ picked('m-file', async ([f]) => { let z = null, r = null; try { z = openZip(awai
 /* ---------- start ---------- */
 const view = tabs({ now, run: checking, lists: showLists, list: editing, done, more }, { shown: k => (k === 'run' ? !!run : k === 'list' ? !!list : true) });
 open0(); async function open0() { await db.open(); warn(); view.render(); db.tidyPictures(used()); document.body.dataset.ready = '1'; } offline();
+peek($('n-start'), ['#n-ready button']);

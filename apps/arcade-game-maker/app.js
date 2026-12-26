@@ -1,4 +1,5 @@
 // The page: games, drawing figures, building levels, playing, files.
+import { peek } from './peek.js';
 import { MODES, ROLES, MOBS, SKIES, clean, picOk, freeCode, dataOf, markOf, putCells, boxCells, floodCells, lineCells, resize, emptyLevel, flip, shift, fromPixels, figureOf, check, findWay } from './logic.js';
 import { PALETTE, PICTURES } from './pictures.js';
 import { world } from './world.js';
@@ -92,3 +93,4 @@ function more() { $('m-sound').checked = Me().sound; $('m-save').disabled = !db.
 
 const off = f => () => { quit(); f(); }, view = tabs({ games: off(showGames), edit: off(edit), level: off(level), figure: off(figure), play: playing, more: off(more) }, { shown: k => (k === 'edit' || k === 'level' ? !!G() : k === 'figure' ? !!G() && !!F() : true) });
 open0(); async function open0() { await db.open(); warn(); view.render(); document.body.dataset.ready = '1'; } offline();
+peek($('d1-ready').closest('section'), ['#d1-ready button', '#tabs [data-v=games]', '#d1-list .open', '#e-play'], () => !$('d1-list').querySelector('.row'));

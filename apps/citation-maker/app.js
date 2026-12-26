@@ -1,4 +1,5 @@
 // The page: lists of sources, citations for the text, comparing a text with the list, and backups.
+import { peek } from './peek.js';
 import { STYLES, NUMBERED, KINDS, HAS, reference, citation, plain } from './cite-style.js';
 import { newList, clean, html, listHtml, listText, listBlocks, LISTS, MOST } from './logic.js';
 import { lacks, alike, join, finished, together, TITLES } from './cite-list.js';
@@ -78,3 +79,4 @@ function bar() { choices($('now'), lists().map(l => [l.id, nameOf(l)]).concat(st
 $('now').onchange = () => { pick($('now').value); result = null; view.render(); }; choices($('style'), STYLES.map(s => [s, t('s_' + s)])); $('style').onchange = () => { const s = $('style').value; if (store.get(list.id)) edit(c => { c.style = s; }, null); else { list.style = s; rows = finished(list); view.render(); } };
 const view = tabs({ refs: () => { bar(); refsTab(); }, cite: () => { bar(); citeTab(); }, check: () => { bar(); checkTab(); }, lists: listsTab });
 store.open().then(() => { pick(); view.render(); document.body.dataset.ready = '1'; offline(); });
+peek($('example').closest('section'), () => $('example').click(), () => !$('r-start').hidden);

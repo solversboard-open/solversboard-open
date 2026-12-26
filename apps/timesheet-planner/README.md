@@ -25,6 +25,7 @@ For only your own hours, choose **My own hours** at the start.
 These are simple rules, not a promise of the best possible rota. Shifts you place yourself can break a rule; they are then marked under "Please check".
 
 ## Good to know
+- While nothing is saved yet, the start page shows the app at work with a made-up example. You can press anything in it: nothing is kept, and your own work starts empty.
 - A shift that ends before it begins ends the next day. All its hours count for the day it began. Same begin and end means 24 hours.
 - Overtime can begin after a number of hours a day, a week, or both. No hour is counted as overtime twice.
 - The clock keeps counting when the page is closed, because it only remembers when you started.

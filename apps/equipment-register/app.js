@@ -1,4 +1,5 @@
 // The page: things, what comes up, loans, counting, printing, and settings.
+import { peek } from './peek.js';
 import { STATES, GONE, PICS, MOST, clean, make as fresh, cash, uncash, whole, addDays, nextNo, pieceWorth, worth, away, nextService, due, byCode, counted, has, readItems } from './logic.js';
 import { KINDS, PLACES, example } from './starters.js';
 import { LABELS, drawList, drawPhotos, drawSums, drawLoans, drawSlip, drawCheck, drawResult, drawLabels } from './sheet.js';
@@ -115,3 +116,4 @@ $('backup').onclick = () => work(async () => { say(t('working')); await breathe(
 picked('restore', async ([f]) => { let z = null, r = null; try { z = openZip(await bytesOf(f)); const j = JSON.parse(await z.text('things.json')); if (j.app === 'equipment-register' && Array.isArray(j.records)) r = j.records; } catch { /* not a backup */ } if (!r) { say(t('restoreBad')); return; } for (const name of z.names) { const m = /^photos\/([\w-]{1,60})\.jpg$/.exec(name); if (m && !await db.picture(m[1]) && !await db.savePicture(m[1], new Blob([await z.read(name)], { type: 'image/jpeg' }))) say(t('noRoom')); } const n = await db.merge(r); pick(); view.render(); say(t('restored', { n: N(n) })); });
 const view = tabs({ things: thingsTab, due: dueTab, loans: loansTab, check: checkTab, print: printTab, more: moreTab });
 db.open().then(() => { pick(); view.render(); document.body.dataset.ready = '1'; offline(); db.tidyPictures(new Set(items.flatMap(x => x.pics))); });
+peek($('t-start'), () => $('t-ex').click());

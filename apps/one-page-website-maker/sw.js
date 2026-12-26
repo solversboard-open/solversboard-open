@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-one-page-website-maker-v0.1.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'page.js', 'sign.js', 'tongues.js', 'starters.js', 'words.js', 'store.js', 'keep.js', 'type.js', 'zip.js', 'qr.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-one-page-website-maker-v0.2.0';
+const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'page.js', 'sign.js', 'tongues.js', 'starters.js', 'words.js', 'store.js', 'keep.js', 'type.js', 'zip.js', 'qr.js', 'peek.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));
