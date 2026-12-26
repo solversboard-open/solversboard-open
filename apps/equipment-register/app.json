@@ -1,0 +1,25 @@
+{
+  "slug": "equipment-register",
+  "name": "Belongings and Equipment Register",
+  "tagline": "What you own, where it is and who borrowed it",
+  "description": "A list of what you own at home, at school, in a church or a workshop: photo, place, price, serial number and guarantee. Write down who borrowed what, when things need a service, count everything with your phone, print labels with QR codes, and make a list with photos for an insurance.",
+  "category": "everyday-utilities",
+  "tags": [
+    "inventory",
+    "assets",
+    "equipment",
+    "insurance",
+    "home",
+    "school",
+    "labels",
+    "lending"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
