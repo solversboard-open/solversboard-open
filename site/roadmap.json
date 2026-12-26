@@ -1,5 +1,4 @@
 [
-  {"slug": "stock-book", "name": "Stock and Supplier Book", "tagline": "Goods, places, best-before dates, orders and suppliers", "category": "business"},
   {"slug": "lesson-planner", "name": "Lesson Plan and Scheme Maker", "tagline": "Schemes of work and lesson notes you can use again", "category": "education"},
   {"slug": "maths-kit", "name": "Maths Kit", "tagline": "Calculator, graphs, equations with steps, and units", "category": "education"},
   {"slug": "chart-maker", "name": "Chart Maker", "tagline": "Turn a table into a clear chart for your report", "category": "data-science"},

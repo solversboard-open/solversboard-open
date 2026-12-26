@@ -84,6 +84,7 @@ const byApp = {
   'name-picker': '<circle cx="11" cy="12.500" r="8"/><path d="M11 12.500V4.500M11 12.500l6.900 4M11 12.500l-6.900 4"/><circle cx="11" cy="12.500" r="1.500"/><path d="M19 12.500l3-1.800v3.600z"/>',
   'backup-and-move': '<path d="M4 8.500l8-4.500 8 4.500v8l-8 4.500-8-4.500z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v8"/><path d="M8 6.250l8 4.500"/>',
   'accounts-book': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 9h16"/><path d="M6.500 12.500h3M6.500 16h3M14.500 12.500h3M14.500 16h3"/>',
+  'stock-book': '<path d="M4 10l8-5.500 8 5.500v10H4z"/><path d="M8 20v-3.500h3.500V20M12.500 20v-3.500H16V20M10.250 16.500V13h3.500v3.500"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',

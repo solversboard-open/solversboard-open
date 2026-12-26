@@ -1,0 +1,27 @@
+{
+  "slug": "stock-book",
+  "name": "Stock and Supplier Book",
+  "tagline": "Goods, places, best-before dates, orders and suppliers",
+  "description": "A stock book for a small shop, store, kitchen, clinic or workshop. Goods in one or several places, received, moved, sold, damaged and counted. It shows what is left, what ends soon, what to order and from whom, what each supplier is still owed, and what was gained. Orders, count sheets and shelf labels with QR codes as PDF. Reads lists from Excel and sales from our Sales Register.",
+  "category": "business",
+  "tags": [
+    "stock",
+    "inventory",
+    "suppliers",
+    "orders",
+    "expiry-dates",
+    "warehouse",
+    "shop",
+    "stocktaking",
+    "reorder",
+    "qr-labels"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
