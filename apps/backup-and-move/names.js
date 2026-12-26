@@ -51,6 +51,7 @@ export const APPS = [
   ["name-picker","Name Picker, Groups and Scoreboard"],
   ["noise-remover","Audio and Video Background Noise Remover"],
   ["one-page-website-maker","One-Page Website Maker"],
+  ["party-games","Party Games"],
   ["passport-photo-generator","Passport Photo Generator"],
   ["payroll-maker","Payroll and Payslip Maker"],
   ["pdf-form-filler","PDF Form Filler and Signer"],

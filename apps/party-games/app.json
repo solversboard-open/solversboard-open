@@ -1,0 +1,23 @@
+{
+  "slug": "party-games",
+  "name": "Party Games",
+  "tagline": "Charades, forbidden words, who am I, find the spy",
+  "description": "Six games for a party, a class or a journey with one phone: charades, forbidden words, who am I, find the spy, would you rather, and good questions. Ready-made cards, your own cards in any language, teams, timer and points.",
+  "category": "games",
+  "tags": [
+    "charades",
+    "party",
+    "word-game",
+    "icebreaker",
+    "spy",
+    "questions"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
