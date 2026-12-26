@@ -1,0 +1,20 @@
+// The printed plan: the drawing at a scale, the list of things, the walls, and pieces of paper to cut out.
+import { Report } from './report.js';
+import { GROUPS } from './things.js';
+import { house, thing, layers, onPaper, colorOf } from './draw.js';
+import { wall, letter, showLen, showArea, sums, counted, pieces } from './logic.js';
+const CM = 72 / 2.54, SOFT = '#5b5468';
+/** All shapes of a plan. o: { type or wide, unit, label, letters }, k: points for each cm */
+export function plan(p, k, o) { const z = 8.5 / k, w = { z, thin: 0.6 / k, unit: o.unit, sizes: true, letters: o.letters, wide: (s, y) => o.type.wide(s, 'bold') * y, label: o.label }, h = house(p, w); return { box: h.box, ops: [...h.ops, ...layers(p.items).flatMap(i => thing(i, { ...w, fill: colorOf(i, GROUPS) }))] }; }
+/** How much paper one real cm gets: scale 50 means 1:50; 0 fits the page. Returns { k, size, fits }. */
+export function fitting(p, scale, size, o) { const sides = [size, [size[1], size[0]]], room = ([w, h]) => [w - 60, h - 110], best = s => { let k = 0.5; for (let n = 0; n < 6; n++) { const b = plan(p, k, o).box, [w, h] = room(s); k = Math.min(w / (b[2] - b[0]), h / (b[3] - b[1]), CM / 10); } return { k, size: s }; }; const [a, b] = sides.map(best), m = a.k >= b.k ? a : b; if (!scale) return { ...m, fits: true }; return { k: CM / scale, size: m.size, fits: CM / scale <= m.k * 1.001 }; }
+export function drawPlan(p, d, o) {
+  const f = fitting(d, o.scale, o.size, o), k = o.scale && !f.fits ? f.k : f.k, q = plan(d, k, o), [W, H] = f.size, w = (q.box[2] - q.box[0]) * k, h = (q.box[3] - q.box[1]) * k; p.page(f.size); const page = p.pages.length - 1; p.text(d.name, 30, 40, { size: 16, bold: true, color: '#6d28d9', page }); const real = Math.round(CM / k); p.text([showArea(sums(d).all, o.unit), o.scale ? `1:${o.scale}` : o.t('about', { n: real }), o.day].join('  ·  '), 30, 55, { size: 9, color: SOFT, page });
+  const ox = (W - w) / 2 - q.box[0] * k, oy = 66 + Math.max(0, (H - 110 - h) / 2) - q.box[1] * k; onPaper(p, q.ops, { ox, oy, k, page }); const step = o.unit === 'ft' ? 30.48 * (k * 30.48 * 5 > 200 ? 1 : 5) : k * 100 > 150 ? 50 : 100, x = 30, y = H - 24; p.path(`M${x} ${y - 4}L${x} ${y}L${x + step * k} ${y}L${x + step * k} ${y - 4}`, '#17121f', { line: 1, page }); p.text(showLen(step, o.unit === 'ft' ? 'ft' : step === 100 ? 'm' : 'cm'), x + step * k + 6, y, { size: 8.5, color: SOFT, page }); return f.fits;
+}
+export function drawList(p, d, o) {
+  const { t } = o, s = sums(d), r = new Report(p, o.type, { paper: o.paper }).title(d.name, d.note), L = v => showLen(v, o.unit), R = 'right'; r.facts([[t('floor'), showArea(s.all, o.unit)], [t('around'), L(s.round)], [t('high'), L(d.high)], [t('covered'), `${Math.round(s.used / s.all * 100)} %`]]); r.heading(t('things')); r.grid([{ word: t('name'), w: 0 }, { word: t('count'), w: 50, align: R }, { word: t('w'), w: 80, align: R }, { word: t('d'), w: 80, align: R }, { word: t('h'), w: 80, align: R }], counted(d, o.nameOf).map(({ n, item: i }) => [o.nameOf(i), String(n), L(i.w), L(i.d), L(i.h)]));
+  r.heading(t('walls')); r.grid([{ word: t('wall'), w: 50 }, { word: t('long'), w: 90 }, { word: t('inWall'), w: 0 }], d.room.map((_, k) => [letter(k), L(wall(d.room, k).len), d.opens.filter(q => q.wall === k).sort((a, b) => a.at - b.at).map(q => o.openSay(q)).join('; ')])); r.done(o.day);
+}
+/** Things as paper pieces at the scale of the plan. */
+export function drawPieces(p, d, o) { const f = fitting(d, o.scale, o.size, o), [W, H] = o.size, k = f.k, M = 30, one = { z: 8 / k, thin: 0.6 / k, wide: (s, y) => o.type.wide(s, 'bold') * y, label: o.label }; for (const l of pieces(d.items, (W - 2 * M) / k, (H - 2 * M - 30) / k, 8 / k)) { p.page(o.size); const page = p.pages.length - 1; p.text(`${o.t('pieces')} · ${o.scale ? '1:' + o.scale : o.t('about', { n: Math.round(CM / k) })}`, M, 34, { size: 10, color: SOFT, page }); for (const { i } of l) onPaper(p, thing(i, { ...one, fill: colorOf(i, GROUPS) }), { ox: M, oy: M + 18, k, page }); } }

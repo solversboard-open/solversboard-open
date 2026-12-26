@@ -74,6 +74,7 @@ export const APPS = [
   ["quiz-show-maker","Quiz Show Maker"],
   ["report-card-maker","School Report Card Maker"],
   ["report-writer","Report and Project Writer"],
+  ["room-layout-planner","Room Layout Planner"],
   ["sales-register","Sales Register"],
   ["savings-group-manager","Savings Group Manager"],
   ["school-timetable-maker","School Timetable Maker"],
