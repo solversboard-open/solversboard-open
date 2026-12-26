@@ -1,0 +1,27 @@
+{
+  "slug": "citation-maker",
+  "name": "Reference and Citation Maker",
+  "tagline": "Reference lists and in-text citations in APA, MLA, Chicago, Harvard and more",
+  "description": "Type the details of a book, article, web page or thesis, or paste them from Google Scholar, and get the reference and the citation in APA, MLA, Chicago, Harvard, Vancouver or IEEE style. Copy the finished list, save it for Word, and check whether every citation in your essay is in the list.",
+  "category": "academic-research",
+  "tags": [
+    "citation",
+    "reference",
+    "bibliography",
+    "apa",
+    "mla",
+    "chicago",
+    "harvard",
+    "bibtex",
+    "ris",
+    "thesis"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
