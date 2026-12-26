@@ -1,0 +1,24 @@
+{
+  "slug": "project-planner",
+  "name": "Project Planner",
+  "tagline": "Tasks, people, deadlines and a timeline",
+  "description": "Plan a project from building a house to a conference: tasks, people, deadlines, a board and a timeline. Shows what is late, what holds up others and when it will really be finished.",
+  "category": "productivity",
+  "tags": [
+    "project",
+    "tasks",
+    "gantt",
+    "timeline",
+    "board",
+    "deadlines",
+    "team"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

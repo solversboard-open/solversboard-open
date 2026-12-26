@@ -1,5 +1,4 @@
 [
-  {"slug": "project-planner", "name": "Project Planner", "tagline": "Tasks, people, deadlines and a timeline", "category": "productivity"},
   {"slug": "library-book", "name": "Library Book", "tagline": "Books, readers, lending and returns", "category": "education"},
   {"slug": "members-book", "name": "Members Book", "tagline": "People, families, groups and birthdays", "category": "productivity"},
   {"slug": "family-tree-maker", "name": "Family Tree Maker", "tagline": "Your family as a chart or a small book", "category": "creative-design"},
