@@ -1,0 +1,14 @@
+{
+  "slug": "payroll-maker",
+  "name": "Payroll and Payslip Maker",
+  "tagline": "Pay, deductions and payslips for a small team",
+  "description": "Work out the pay of a small team each month, week or fortnight. Enter staff with a salary, a daily or an hourly rate, then allowances, overtime, bonuses, absences, tax, pension and loans with rates you can change. The app checks for slips, then makes payslips, a pay sheet, a bank list, a cash list with the banknotes you need, and lists for the tax office and pension fund. It never pays anybody.",
+  "category": "business",
+  "tags": ["payroll", "payslip", "salary", "wages", "paye", "pension", "overtime", "staff", "small-business"],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": ["browser"],
+  "offline": true,
+  "network": "none"
+}

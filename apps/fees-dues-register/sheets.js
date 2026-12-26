@@ -61,9 +61,10 @@ export async function readXlsx(bytes) {
   return out;
 }
 const file = (name, s) => ({ name, data: new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s) }), M = 'http://schemas.openxmlformats.org/', O = M + 'officeDocument/2006/relationships';
+/** sheets: [{ name, rows }]. Texts that are numbers become numbers; { text: '0123' } stays a text, for account numbers. */
 export async function writeXlsx(sheets) {
   const seen = new Set(), name = (s, i) => { const base = s.replace(/[\\/?*[\]:]/g, ' ').replace(/^'+|'+$/g, '').trim().slice(0, 28) || 'Sheet' + (i + 1); let n = base; for (let k = 2; seen.has(n.toLowerCase()); k++) n = base + ' ' + k; seen.add(n.toLowerCase()); return n; };
-  const cell = (v, x, y) => { v = asNumber(v); const r = `r="${letters(x)}${y + 1}"`; return v === null || v === undefined || v === '' ? '' : typeof v === 'number' && Number.isFinite(v) ? `<c ${r}><v>${v}</v></c>` : typeof v === 'boolean' ? `<c ${r} t="b"><v>${+v}</v></c>` : `<c ${r} t="inlineStr"><is><t xml:space="preserve">${escape(String(v).slice(0, 32767))}</t></is></c>`; };
+  const cell = (v, x, y) => { v = v?.text ?? asNumber(v); const r = `r="${letters(x)}${y + 1}"`; return v === null || v === undefined || v === '' ? '' : typeof v === 'number' && Number.isFinite(v) ? `<c ${r}><v>${v}</v></c>` : typeof v === 'boolean' ? `<c ${r} t="b"><v>${+v}</v></c>` : `<c ${r} t="inlineStr"><is><t xml:space="preserve">${escape(String(v).slice(0, 32767))}</t></is></c>`; };
   const list = sheets.map((s, i) => ({ name: name(s.name, i), rows: s.rows.slice(0, 1048576) }));
   return makeZip([
     file('[Content_Types].xml', `<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${list.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`),

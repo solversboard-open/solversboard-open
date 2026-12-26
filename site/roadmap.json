@@ -1,5 +1,4 @@
 [
-  {"slug": "payroll-maker", "name": "Payroll and Payslip Maker", "tagline": "Pay, deductions and payslips for a small team", "category": "business"},
   {"slug": "song-presenter", "name": "Song and Slide Presenter", "tagline": "Song words and announcements on a big screen", "category": "creative-design"},
   {"slug": "survey-kit", "name": "Survey and Statistics Kit", "tagline": "Questionnaires, tables, charts and tests in plain words", "category": "data-science"},
   {"slug": "list-cleaner", "name": "List and Spreadsheet Cleaner", "tagline": "Join, compare and repair lists and Excel files", "category": "data-science"},

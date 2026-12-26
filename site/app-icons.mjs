@@ -74,6 +74,7 @@ const byApp = {
   'gpa-calculator': '<path d="M2.5 9 12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c3 2.5 8 2.5 11 0v-5M21.500 9v5"/>',
   'cv-builder': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8.500" r="1.800"/><path d="M13 7.500h4M13 10h4M7.500 14h9M7.500 17h6"/>',
   'invoice-maker': '<path d="M5 3h14v18l-2.300-1.500L14.300 21 12 19.500 9.700 21l-2.400-1.500L5 21z"/><path d="M9 8h6M9 12h6"/>',
+  'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
   'screen-recorder': '<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M8 21h8"/>',
