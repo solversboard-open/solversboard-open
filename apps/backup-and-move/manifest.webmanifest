@@ -1,0 +1,13 @@
+{
+  "name": "Backup and Move",
+  "short_name": "Backup and Move",
+  "description": "One backup for all your apps, ready for a new phone",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

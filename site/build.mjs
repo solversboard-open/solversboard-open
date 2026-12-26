@@ -98,6 +98,7 @@ export function build() {
   const about = `<h1>About SolversBoard Open</h1>
 <p>SolversBoard Open is an open-source collection of small, practical apps that solve everyday problems. The goal is 1,000+ apps, all free to use, with public source code.</p>
 <h2>Our promises</h2><ul><li>No registration, ads, usage limits or subscriptions.</li><li>Private by default: your files are processed on your device.</li><li>Works offline wherever possible.</li><li>No AI: every app is plain, functional software that does its job by itself.</li><li>Plain, lightweight code you can read, change and share (MIT licence).</li></ul>
+<h2>Keep your work safe</h2><p>Because nothing is sent to us, your saved work is only in your browser. <a href="/a/backup-and-move/">Backup and Move</a> saves the data of all apps in one file and brings it back on another device.</p>
 <h2>Take part</h2><p><a href="${REPO}/issues/new?template=app-request.yml">Request an app</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="${REPO}">Source on GitHub</a></p>
 <div class="card"><img src="../icons/solversboard-wordmark.webp" alt="SolversBoard" width="156" height="48"><p style="margin-bottom:0">SolversBoard Open shares a brand and a mission with <a href="${MAIN}">SolversBoard</a>, an AI whiteboard and tutor for students, families and schools. They run on separate, independent infrastructure: nothing here depends on, or sends data to, the main product. <a href="${MAIN}">Visit SolversBoard ↗</a></p></div>`;
   mkdirSync(join(DIST, 'about'), { recursive: true });

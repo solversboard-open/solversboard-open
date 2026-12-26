@@ -44,4 +44,4 @@ A page holds the same data in base64, in the element `locked`. A message is `SBL
 
 ## Development
 
-`locker.js` locks and opens, `page.js` makes the pages, `logic.js` holds passwords, names and messages. All have tests in `app.test.mjs`. `words.js` holds every word shown. `zip.js` is a copy from `packages/office`; edit it there.
+`locker.js` locks and opens, `page.js` makes the pages, `logic.js` holds passwords, names and messages. All have tests in `app.test.mjs`. `words.js` holds every word shown. `locker.js` is a copy from `packages/lock` and `zip.js` from `packages/office`; edit them there.

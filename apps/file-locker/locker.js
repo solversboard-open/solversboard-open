@@ -1,4 +1,5 @@
-// The lock itself: AES-256-GCM with a key made from the password by PBKDF2-SHA-256, from the browser's own WebCrypto. The format is described in README.md.
+// The lock itself: AES-256-GCM with a key made from the password by PBKDF2-SHA-256, from the browser's own WebCrypto. The format is described in apps/file-locker/README.md: never change it.
+// Shared: edit only packages/lock/locker.js.
 export const ROUNDS = 600000;
 const PIECE = 1048576, b64 = b => btoa(String.fromCharCode(...b));
 /** files: [{ name, blob }]. kind: 'files' or 'text'. onStep(0..1) may throw to stop. Returns a Blob. */

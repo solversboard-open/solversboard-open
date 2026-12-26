@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 6 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. **Wave 7 (61 to 70) is a proposal and waits for the owner's approval; nothing of it is on the public roadmap.** Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 7 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. **Wave 7 (61 to 70) is approved;** app 61 is built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -108,13 +108,13 @@ Effort: S small, M medium, L large.
 | 59 | **Cycle and Pregnancy Calendar** | extra idea | Private period and pregnancy calendar: past cycles, likely next dates, symptoms, weeks, visits. Stays on the device. Dates are estimates: not for preventing pregnancy and no medical advice. | M | saved data, calendar file |
 | 60 | **Name Picker, Groups and Scoreboard** | 095 Random Name Picker, 060 Random Group Generator | Fair random picks, balanced groups, prize draws, timer and scoreboard for classes, games and meetings. | S | lists |
 
-## Wave 7 (proposed, not approved yet)
+## Wave 7
 
 "Extra idea" means it was not on the owner's lists.
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
-| 61 | **Backup and Move** | extra idea | Saves the data of all our apps in one file, with a password if wanted, and opens it on another phone or computer. Shows how much room each app uses. Works for the apps on the website; a downloaded portable copy keeps its data apart. All apps on the site share the browser's room (about 5 MB for simple records), so this app also warns before it is full. | M | saved data, file locking |
+| 61 | **Backup and Move** | extra idea | Saves the data of all our apps in one file, with a password if wanted, and opens it on another phone or computer. Shows how much room each app uses. Works for the apps on the website; downloaded portable copies keep their data apart from it. All apps on the site share the browser's room (about 5 MB for simple records), so this app also warns before it is full. | M | saved data, file locking |
 | 62 | **Accounts Book** | extra idea | Money in and out by cash and bank for a small business, church, school or association: funds, what is owed, bank check, yearly report. Takes over totals from Sales Register, Fees Register and Payroll files. Keeps books; gives no tax advice and files nothing. | L | money, lists, saved data, PDF pages |
 | 63 | **Stock and Supplier Book** | extra idea | Goods in one or several places: received, moved, damaged, best-before dates, suppliers and what they are owed, order lists, counts. For shops, pharmacies, kitchens and stores. | M | money, goods lists, QR codes, saved data, PDF pages |
 | 64 | **Lesson Plan and Scheme Maker** | extra idea | Schemes of work by week and term, lesson notes with own headings, copied to other classes and terms, as Word or PDF. Teachers type or paste their own curriculum. | M | Word, saved data, PDF pages |

@@ -1,0 +1,36 @@
+// Reads and writes what all apps keep in this browser: small texts (localStorage) and records with pictures (IndexedDB).
+import { OWN, baseNames, choice, countIn, joinTexts, mark, newer, owner, pack } from './logic.js';
+const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), done = x => new Promise((ok, no) => { x.oncomplete = ok; x.onabort = x.onerror = () => no(x.error ?? new Error('not saved')); });
+/** Opens a database that is there already; null when it isn't. A new empty one is never left behind, or the app would find no place for its records. */
+export async function openBase(name) { const r = indexedDB.open(name); let fresh = false; r.onupgradeneeded = () => { fresh = true; r.transaction.abort(); }; try { const db = await wait(r); db.onversionchange = () => db.close(); return db; } catch (e) { if (fresh) return null; throw e; } }
+/** Opens a database, and makes it as described when it isn't there. */
+async function makeBase(b) { const now = await openBase(b.name); if (now) return now; const r = indexedDB.open(b.name, b.version); r.onupgradeneeded = () => { for (const s of b.stores) { const o = r.result.createObjectStore(s.name, { ...(s.key === null ? {} : { keyPath: s.key }), autoIncrement: s.auto }); for (const i of s.indexes) o.createIndex(i.name, i.key, { unique: i.unique === true, multiEntry: i.multi === true }); } }; const db = await wait(r); db.onversionchange = () => db.close(); return db; }
+/** The names of our databases in this browser. */
+async function ourBases() { try { if (indexedDB.databases) return (await indexedDB.databases()).map(d => d.name).filter(n => owner(n)); } catch { /* ask one by one */ } const out = []; for (const n of baseNames()) { const db = await openBase(n).catch(() => null); if (db) { db.close(); out.push(n); } } return out; }
+const ourTexts = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (owner(k)) out.push(k); } } catch { /* nothing is kept */ } return out.sort(); };
+/** Goes through a store, row by row, in one stretch. */
+const each = (store, job) => new Promise((ok, no) => { const r = store.openCursor(); r.onerror = () => no(r.error); r.onsuccess = () => { const c = r.result; if (!c) return ok(); try { job(c.key, c.value); } catch (e) { return no(e); } c.continue(); }; });
+
+/** Everything one app keeps: { texts, bases }. files.add(blob) takes the pictures. */
+export async function readApp(texts, bases, files) {
+  const out = { texts: Object.fromEntries(texts.map(k => [k, localStorage.getItem(k)]).filter(x => x[1] !== null)), bases: [] };
+  for (const name of bases) { const db = await openBase(name); if (!db) continue; try { const b = { name, version: db.version, stores: [] }, all = [...db.objectStoreNames]; if (all.length) { const x = db.transaction(all); await Promise.all(all.map(n => { const s = x.objectStore(n), o = { name: n, key: s.keyPath, auto: s.autoIncrement, indexes: [...s.indexNames].map(i => { const d = s.index(i); return { name: i, key: d.keyPath, unique: d.unique, multi: d.multiEntry }; }), rows: [] }; b.stores.push(o); return each(s, (k, v) => o.rows.push([s.keyPath === null ? pack(k, files) : 0, pack(v, files)])); })); } out.bases.push(b); } finally { db.close(); } } return out;
+}
+/** Every app that keeps something: Map slug -> { slug, texts, bases, letters, bytes, things, files, mark, real }. real: more than small choices such as the last open tab. */
+export async function look() {
+  const apps = new Map(), of = k => { const slug = owner(k); if (!apps.has(slug)) apps.set(slug, { slug, texts: [], bases: [], letters: 0, bytes: 0, things: 0, files: 0, mark: 0, real: false }); return apps.get(slug); };
+  for (const k of ourTexts()) { const a = of(k), v = localStorage.getItem(k) ?? ''; a.texts.push(k); a.letters += k.length + v.length; a.things += countIn(v); if (countIn(v) || !choice(k)) { a.mark = mark(k + v, a.mark || undefined); if (v !== '{"docs":[]}') a.real = true; } }
+  for (const n of await ourBases().catch(() => [])) { try { const seen = { n: 0, bytes: 0 }, files = { add: b => { seen.n++; seen.bytes += b.size; return `${b.size} ${b.type}`; } }, data = await readApp([], [n], files), rows = data.bases[0]?.stores.reduce((s, x) => s + x.rows.length, 0) ?? 0; if (!rows) continue; const a = of(n), text = JSON.stringify(data.bases[0]); a.bases.push(n); a.real = true; a.files += seen.n; a.bytes += text.length + seen.bytes; a.things += data.bases[0].stores.reduce((s, x) => s + (x.rows.length && !/^(files|pictures|pieces)$/.test(x.name) ? x.rows.length : 0), 0); a.mark = mark(text, a.mark || undefined); } catch (e) { console.warn(n, e?.message); } } return apps;
+}
+/** Writes an app's texts and records. way: 'put', 'join' or 'replace'. Records are given ready to save (not packed). Each database changes completely or not at all. */
+export async function writeApp(data, way, here = null) {
+  if (way === 'replace') await clearApp(here, new Set(data.bases.map(b => b.name)));
+  for (const b of data.bases) { const db = await makeBase(b); try { const stores = b.stores.filter(s => db.objectStoreNames.contains(s.name)); if (!stores.length) continue; const x = db.transaction(stores.map(s => s.name), 'readwrite'), end = done(x); end.catch(() => {}); for (const s of stores) { const o = x.objectStore(s.name); if (way === 'replace' && !s.lost) o.clear(); for (const [k, v] of s.rows) { const put = () => (o.keyPath === null ? o.put(v, k) : o.put(v)); if (way !== 'join') { put(); continue; } const key = o.keyPath === null ? k : Array.isArray(o.keyPath) ? o.keyPath.map(p => v[p]) : v[o.keyPath], g = o.get(key); g.onsuccess = () => { if (g.result === undefined || newer(g.result, v) !== g.result) put(); }; } } await end; } finally { db.close(); } tell(b.name); }
+  const was = new Map(); try { for (const [k, v] of Object.entries(data.texts)) { const old = localStorage.getItem(k), now = way === 'join' ? joinTexts(old, v) : v; if (now === old) continue; was.set(k, old); localStorage.setItem(k, now); } } catch (e) { for (const [k, v] of was) try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* the newest failure is reported */ } throw new Error('room', { cause: e }); }
+}
+/** Empties what an app keeps. The databases themselves stay, because the app may be open in another tab. */
+export async function clearApp(a, except = new Set()) { if (!a) return; for (const n of a.bases) { if (except.has(n)) continue; const db = await openBase(n); if (!db) continue; try { const l = [...db.objectStoreNames]; if (l.length) { const x = db.transaction(l, 'readwrite'); for (const s of l) x.objectStore(s).clear(); await done(x); } } finally { db.close(); } tell(n); } for (const k of a.texts) localStorage.removeItem(k); }
+/** Other open tabs of the app read again. */
+function tell(name) { try { const c = new BroadcastChannel(name); c.postMessage(1); setTimeout(() => c.close(), 500); } catch { /* old browser */ } }
+/** This app's own notes: when the last backup was made and what it held. */
+export const notes = { read() { try { return JSON.parse(localStorage.getItem(OWN)) ?? {}; } catch { return {}; } }, write(v) { try { localStorage.setItem(OWN, JSON.stringify(v)); return true; } catch { return false; } } };
