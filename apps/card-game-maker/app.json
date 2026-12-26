@@ -1,0 +1,24 @@
+{
+  "slug": "card-game-maker",
+  "name": "Card Game Maker",
+  "tagline": "Your own playing cards, ready to print and cut",
+  "description": "Make your own playing cards from a list or one by one: free cards, cards to compare, four of a kind, pairs and numbered sets, with pictures, groups and backs. Print them at real size with a small box, or use them as a shuffled pile on the screen.",
+  "category": "games",
+  "tags": [
+    "cards",
+    "card-game",
+    "print",
+    "quartet",
+    "memory",
+    "classroom",
+    "deck"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { KINDS, SIZES, LOOKS, COLORS, clean, printed, valueOf, readStats, statLines, readCards, readRows, readCorners, makeSet, matchFiles, check, shuffled } from './logic.js';
+import { DECKS, deckOf } from './starters.js';
+import { t } from './words.js';
+const here1 = f => readFileSync(new URL(f, import.meta.url), 'utf8'); let n = 0; const id = () => 'c' + ++n, made = x => clean(deckOf(x, t(x.k), id, { readCards, readStats, readCorners, makeSet }));
+
+test('lists of cards are read for each kind', () => {
+  assert.deepEqual(readCards('🌟 Lucky day | Take two. | Luck\n3 x Wait\n# Bad\n- Rain = Go home', 'free').map(c => [c.emo, c.title, c.text, c.group, c.n]), [['🌟', 'Lucky day', 'Take two.', 'Luck', 1], ['', 'Wait', '', '', 3], ['', 'Rain', 'Go home', 'Bad', 1]]); assert.deepEqual(readCards('👩🏾‍🌾 Farmer | 6,000 | 40', 'trumps').map(c => [c.emo, c.title, ...c.vals]), [['👩🏾‍🌾', 'Farmer', '6,000', '40']]); assert.deepEqual(readCards('# Fruit:\n🥭 Mango\nBanana', 'quartet').map(c => [c.group, c.title]), [['Fruit', 'Mango'], ['Fruit', 'Banana']]); assert.equal(readCards('7 x 8 | 56', 'pairs')[0].title, '7 x 8');
+  assert.deepEqual(['6,000 kg', '3.5', '3,5', '1.234,5', '12 000', '-4 °C', 'about', '40.'].map(valueOf), [6000, 3.5, 3.5, 1234.5, 12000, -4, null, 40]); assert.deepEqual(readCorners('1-3, Skip, A'), ['1', '2', '3', 'Skip', 'A']); const s = 'Weight | kg\nTime | s | low\nAge\nPrice |  | low'; assert.deepEqual(readStats(statLines(readStats(s))), readStats(s)); assert.equal(readStats(s)[3].low, true);
+  const r = readRows([['My deck'], ['No', 'Name', 'Group', 'Weight (kg)', 'Speed', 'Note'], [1, 'Lion', 'Cats', 190, 80, 'x'], [2, 'Dog', 'Dogs', 30, 45, '']], 'trumps'); assert.deepEqual(r.stats.map(x => [x.name, x.unit]), [['Weight', 'kg'], ['Speed', '']]); assert.deepEqual(r.cards[0].vals, ['190', '80']); assert.equal(r.cards[1].group, 'Dogs'); assert.equal(readRows([['a', 'b'], ['c', 'd']], 'pairs').cards.length, 2);
+  assert.deepEqual(matchFiles([{ name: 'LION 1.jpg' }, { name: 'Élan.png' }, { name: 'other.png' }], [{ title: 'Lion 1' }, { title: 'elan' }]).map(m => m[1]?.title ?? null), ['Lion 1', 'elan', null]);
+});
+
+test('ready-made decks are complete, and gaps are found', () => {
+  const count = { x_colors: 52, x_animals: 16, x_quartet: 32, x_pairs: 24, x_classic: 52 }; for (const x of DECKS) { const d = made(x); assert.equal(printed(d).length, count[x.k], x.k); assert.deepEqual(check(d), [], x.k + JSON.stringify(check(d).map(c => [d.cards.find(q => q.id === c[0])?.title, c[1]]))); assert.deepEqual(clean(d), d); }
+  const q = made(DECKS[2]); q.cards.pop(); q.cards.push({ ...q.cards[0], id: 'z', group: '' }); assert.deepEqual(check(clean(q)).map(c => c[1]).sort(), ['c_noGroup', 'c_notFour', 'c_twice']); const a = made(DECKS[1]); a.cards[5].vals = ['1', '0', '1']; assert.equal(check(a).filter(c => c[1] === 'c_loses').length, 1); a.cards[5].vals = ['', '0', '1']; assert.ok(check(a).some(c => c[1] === 'c_noValue')); const p = clean({ id: 'p', type: 'deck', name: 'n', kind: 'pairs', cards: [{ id: 'a', title: 'x' }, { id: 'b' }] }); assert.equal(p.cards.length, 1); assert.equal(check(p)[0][1], 'c_noSecond');
+  const l = Array.from({ length: 50 }, (_, i) => i), m = shuffled(l); assert.deepEqual([...m].sort((x, y) => x - y), l); assert.notDeepEqual(m, l); const g = clean({ ...made(DECKS[4]), cards: made(DECKS[4]).cards }); assert.equal(g.groups[1].color, '#c62828'); assert.equal(g.groups[1].sign, '♥');
+});
+
+test('every word used exists once, and every module is saved for offline use', () => {
+  const src = here1('words.js').replace(/^\s*\/\/.*$/gm, ''), list = [...src.matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]), known = new Set(list); assert.equal(known.size, list.length, 'twice: ' + list.filter((k, i) => list.indexOf(k) !== i)); const js = ['app.js', 'logic.js', 'sheet.js', 'starters.js', 'desk.js', 'photos.js'].map(here1).join('\n'), html = here1('index.html'); for (const m of [...html.matchAll(/data-(?:t|label|hint)="(\w+)"/g), ...js.matchAll(/\bt\('(\w+)'[),]/g), ...js.matchAll(/(?:label|hint|word): '(\w+)'/g), ...js.matchAll(/nothing\('(\w+)'\)/g), ...js.matchAll(/return \['(\w+)', /g)]) for (const k of m.slice(1).filter(Boolean)) assert.ok(known.has(k), k);
+  const pre = (k, l) => l.map(x => k + x), made = ['noRoom', 'noKeep', ...KINDS.flatMap(k => ['k_' + k, 'p_' + k]), ...LOOKS.map(k => 'l_' + k), ...Object.keys(SIZES).map(k => 'z_' + k), ...COLORS.map((_, i) => 'color_' + i), ...pre('tab_', ['decks', 'edit', 'use', 'more']), ...pre('s_', ['cards', 'box', 'rules']), ...pre('thick_', [1, 2, 3])]; for (const k of made) assert.ok(known.has(k), k); assert.deepEqual([...known].filter(k => !made.includes(k) && !new RegExp(`['"]${k}['"]`).test(js + html)), [], 'not used');
+  const ids = [...html.matchAll(/ id="([\w-]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length); const sw = here1('sw.js'), { version } = JSON.parse(here1('app.json')); assert.ok(sw.includes(`-v${version}'`)); for (const f of readdirSync(new URL('.', import.meta.url))) if (f.endsWith('.js') && f !== 'sw.js') assert.ok(sw.includes(`'${f}'`), f);
+});

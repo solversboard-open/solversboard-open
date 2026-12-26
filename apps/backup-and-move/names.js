@@ -11,6 +11,7 @@ export const APPS = [
   ["building-materials-calculator","Building Materials Calculator"],
   ["bulk-image-resizer","Bulk Image Resizer and Compressor"],
   ["calendar-maker","Calendar Maker"],
+  ["card-game-maker","Card Game Maker"],
   ["certificate-maker","Certificate Maker"],
   ["chart-maker","Chart Maker"],
   ["checklist-maker","Checklist and Inspection Maker"],
