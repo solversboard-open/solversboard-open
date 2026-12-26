@@ -87,6 +87,7 @@ const byApp = {
   'stock-book': '<path d="M4 10l8-5.500 8 5.500v10H4z"/><path d="M8 20v-3.500h3.500V20M12.500 20v-3.500H16V20M10.250 16.500V13h3.500v3.500"/>',
   'lesson-planner': '<path d="M5 4h11l3 3v13H5z"/><path d="M8.500 9h7M8.500 12.500h3M8.500 16h3"/><path d="M14 14.500l1.500 1.500 2.500-3"/>',
   'maths-kit': '<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M7.5 6.5h9v3h-9zM8 13.5h2M9 12.5v2M14 13.5h2M8 17.7l2 0M14 17h2M14 18.6h2"/>',
+  'chart-maker': '<path d="M4 4v16h16"/><path d="M8 16.500v-4M12 16.500v-8M16 16.500v-5.500"/><path d="M8 8.500l4-4 4 3 3.500-3.500"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',

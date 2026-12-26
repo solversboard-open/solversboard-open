@@ -11,6 +11,7 @@ export const APPS = [
   ["bulk-image-resizer","Bulk Image Resizer and Compressor"],
   ["calendar-maker","Calendar Maker"],
   ["certificate-maker","Certificate Maker"],
+  ["chart-maker","Chart Maker"],
   ["citation-maker","Reference and Citation Maker"],
   ["customer-order-book","Customer Order Book"],
   ["cv-builder","CV Builder"],

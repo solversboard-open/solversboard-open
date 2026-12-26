@@ -1,0 +1,24 @@
+{
+  "slug": "chart-maker",
+  "name": "Chart Maker",
+  "tagline": "Turn a table into a clear chart for your report",
+  "description": "Paste a table or open an Excel file and get a clear chart: bars, columns, lines, areas, parts, pie, before and after, points or spread. It proposes the kind that fits, warns about charts that mislead, describes the chart in words, and saves a picture, PDF or SVG.",
+  "category": "data-science",
+  "tags": [
+    "chart",
+    "graph",
+    "excel",
+    "bar-chart",
+    "pie-chart",
+    "statistics",
+    "report"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
