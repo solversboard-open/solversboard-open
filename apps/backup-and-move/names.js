@@ -44,6 +44,7 @@ export const APPS = [
   ["kitchen-planner","Kitchen Planner"],
   ["label-maker","Label and Envelope Maker"],
   ["lesson-planner","Lesson Plan and Scheme Maker"],
+  ["library-book","Library Book"],
   ["list-cleaner","List and Spreadsheet Cleaner"],
   ["loan-calculator","Loan, Rent and Salary Calculator"],
   ["maths-kit","Maths Kit"],

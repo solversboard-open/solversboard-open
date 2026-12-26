@@ -108,6 +108,7 @@ const byApp = {
   'photo-video-maker': '<rect x="3" y="3" width="18" height="12.5" rx="2"/><path d="M3.5 13l5-5 4 4 2-2 6 4"/><path d="M3 20h4M12 20h9"/><circle cx="9.5" cy="20" r="1.6"/>',
   'notebook-journal': '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M9.5 3v18M3.5 7.5H6M3.5 12H6M3.5 16.5H6"/><path d="M12.5 11.5l1.5 1.5 2.5-3"/>',
   'project-planner': '<path d="M3 3v18h18"/><path d="M7 7h7M10 12h7M14 17h6" stroke-width="3"/>',
+  'library-book': '<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z"/><path d="M12 6.5v14"/><path d="M15.5 10.5l1.5 1.5 2.5-3"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',

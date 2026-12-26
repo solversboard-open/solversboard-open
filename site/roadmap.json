@@ -1,5 +1,4 @@
 [
-  {"slug": "library-book", "name": "Library Book", "tagline": "Books, readers, lending and returns", "category": "education"},
   {"slug": "members-book", "name": "Members Book", "tagline": "People, families, groups and birthdays", "category": "productivity"},
   {"slug": "family-tree-maker", "name": "Family Tree Maker", "tagline": "Your family as a chart or a small book", "category": "creative-design"},
   {"slug": "room-layout-planner", "name": "Room Layout Planner", "tagline": "Furniture on a plan with real sizes", "category": "everyday-utilities"},

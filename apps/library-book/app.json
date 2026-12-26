@@ -1,0 +1,24 @@
+{
+  "slug": "library-book",
+  "name": "Library Book",
+  "tagline": "Books, readers, lending and returns",
+  "description": "Run a small library or school book room: books with numbered copies, readers, lending and returns by number or QR code, late books, waiting lists, checks of the shelves, labels and reader cards.",
+  "category": "education",
+  "tags": [
+    "library",
+    "school",
+    "books",
+    "lending",
+    "textbooks",
+    "labels",
+    "qr"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
