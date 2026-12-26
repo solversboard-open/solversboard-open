@@ -1,0 +1,25 @@
+{
+  "slug": "checklist-maker",
+  "name": "Checklist and Inspection Maker",
+  "tagline": "Lists to use again, with photos, signatures and a report",
+  "description": "Make a list once and use it again and again: cleaning, moving, handing over a flat, vehicles, shops, safety. Tick or judge each point, add photos, notes and tasks, compare with last time, let people sign, and save a report as PDF, Excel or text.",
+  "category": "productivity",
+  "tags": [
+    "checklist",
+    "inspection",
+    "audit",
+    "safety",
+    "handover",
+    "signature",
+    "photo-report",
+    "tasks"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
