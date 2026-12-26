@@ -17,7 +17,7 @@ const db = new Records('sb-open-checklist-maker', clean, () => view.render()), p
 let run = null, list = null, filter = 'all', fonts = null; const copy = x => structuredClone(x), stamp = () => { const d = new Date(); return `${isoDay(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }, moment = s => `${showDay(s)}, ${new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(Date.parse(s + ':00Z'))}`, percent = v => new Intl.NumberFormat(locale, { style: 'percent' }).format(v);
 const lists = () => db.of('list').sort((a, b) => a.name.localeCompare(b.name, locale)), runs = () => db.of('run'), Me = () => db.get('me') ?? clean({ id: 'me', type: 'me', paper: ['US', 'CA', 'MX', 'PH', 'CO', 'CL'].includes(region) ? 'letter' : 'a4' }), O = () => ({ t, number: v => N(v, 6), percent, day: showDay, moment });
 const warn = () => { $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; }, save = async (put, drop) => { const was = await db.change(put.map(clean), drop); warn(); return was; };
-const back = was => async () => { await db.undo(was); warn(); view.render(); say(t('undone')); }, change = async (put, word, drop) => { const was = await save(put, drop); view.render(); if (word) say(word, back(was)); return was; };
+const back = was => async () => { await db.undo(was); warn(); view.render(); say(t('undone')); }, change = async (put, word, drop) => { const was = await save(put, drop); view.render(); if (word) say(word, back(was)); else $('toast').hidden = true; return was; };
 const placeOf = r => r.info.map(x => x.value).filter(Boolean).slice(0, 2).join(', ');
 
 /* ---------- today ---------- */

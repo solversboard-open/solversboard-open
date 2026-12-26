@@ -76,6 +76,7 @@ export const APPS = [
   ["timesheet-planner","Timesheet and Shift Planner"],
   ["tournament-maker","Tournament Maker"],
   ["travel-planner","Travel Planner"],
+  ["treasure-hunt-maker","Treasure Hunt and Escape Room Maker"],
   ["typing-trainer","Typing Trainer"],
   ["vehicle-log","Vehicle and Driver Log"],
   ["video-compressor","Universal Video Compressor"],

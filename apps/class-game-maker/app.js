@@ -13,7 +13,7 @@ import { t } from './words.js';
 const { say, give, work, row, many, ask, tabs, offline } = page(t), db = new Records('sb-open-class-game-maker', clean, () => { if (!running) view.render(); }), pics = photos(db, t, { say, ask }, 1);
 let running = null, list = null; const copy = x => structuredClone(x), Me = () => db.get('me') ?? clean({ id: 'me', type: 'me' }), lists = () => db.of('list').sort((a, b) => a.name.localeCompare(b.name)), L = () => db.get(list), playable = l => GAMES.filter(g => !fits(l.items)[g] && !l.off.includes(g));
 document.head.append(make('style', { textContent: LOOK }));
-const warn = () => { $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; }, save = async (put, drop) => { const was = await db.change(put.map(clean), drop); warn(); return was; }, back = was => async () => { await db.undo(was); warn(); view.render(); say(t('undone')); }, change = async (put, word, drop) => { const was = await save(put, drop); view.render(); if (word) say(word, back(was)); return was; };
+const warn = () => { $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; }, save = async (put, drop) => { const was = await db.change(put.map(clean), drop); warn(); return was; }, back = was => async () => { await db.undo(was); warn(); view.render(); say(t('undone')); }, change = async (put, word, drop) => { const was = await save(put, drop); view.render(); if (word) say(word, back(was)); else $('toast').hidden = true; return was; };
 
 /* ---------- playing ---------- */
 async function start(l) {

@@ -1,0 +1,24 @@
+{
+  "slug": "treasure-hunt-maker",
+  "name": "Treasure Hunt and Escape Room Maker",
+  "tagline": "Clues, codes and locks for a hunt or a room",
+  "description": "Make a treasure hunt or an escape room for home, class or a party: riddles that lead from one place to the next, seven kinds of lock, secret writing, hints and a clock. Play on a phone, send one file to other teams, or print the clue cards.",
+  "category": "games",
+  "tags": [
+    "treasure-hunt",
+    "escape-room",
+    "scavenger-hunt",
+    "riddles",
+    "party",
+    "classroom",
+    "secret-codes"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
