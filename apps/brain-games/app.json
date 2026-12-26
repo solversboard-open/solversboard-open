@@ -1,0 +1,23 @@
+{
+  "slug": "brain-games",
+  "name": "Brain Games",
+  "tagline": "Word, number and logic puzzles for every day",
+  "description": "Five new puzzles every day and seven games to play as often as you like: find the word, sudoku, reach the number, minefield without guessing, sliding numbers, double the numbers, and pairs. Your records stay on your device.",
+  "category": "games",
+  "tags": [
+    "sudoku",
+    "word-puzzle",
+    "minesweeper",
+    "memory",
+    "logic",
+    "daily"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
