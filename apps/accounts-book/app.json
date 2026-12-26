@@ -1,0 +1,27 @@
+{
+  "slug": "accounts-book",
+  "name": "Accounts Book",
+  "tagline": "Cash, bank, funds and a yearly report for small organisations",
+  "description": "Bookkeeping in plain words for a small business, church, school or association. Write down what comes in and goes out of cash and bank, keep money for one purpose apart in funds, follow what is owed, tick the bank statement, and print a report where every number adds up. Reads statements and old cash books from Excel, and totals from our sales, fees and payroll apps. No tax advice, and it files nothing.",
+  "category": "business",
+  "tags": [
+    "accounts",
+    "bookkeeping",
+    "cash-book",
+    "treasurer",
+    "church",
+    "association",
+    "school",
+    "funds",
+    "annual-report",
+    "bank-reconciliation"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
