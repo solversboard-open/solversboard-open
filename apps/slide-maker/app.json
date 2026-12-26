@@ -1,0 +1,23 @@
+{
+  "slug": "slide-maker",
+  "name": "Slide Maker",
+  "tagline": "Presentations as PowerPoint or PDF, or shown full screen",
+  "description": "Make presentations in the browser: ready-made looks and layouts, tables, charts, pictures and shapes. Save them as PowerPoint, PDF or handouts, or show them full screen while you see your notes.",
+  "category": "productivity",
+  "tags": [
+    "slides",
+    "presentation",
+    "powerpoint",
+    "pptx",
+    "school",
+    "pitch"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

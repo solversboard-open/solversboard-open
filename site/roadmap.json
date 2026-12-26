@@ -1,2 +1,11 @@
 [
+  {"slug": "report-writer", "name": "Report and Project Writer", "tagline": "Long reports and school projects as Word or PDF", "category": "education"},
+  {"slug": "photo-video-maker", "name": "Photo Video Maker", "tagline": "Photos, words and music become a video", "category": "video-processing"},
+  {"slug": "notebook-journal", "name": "Notebook and Journal", "tagline": "Private notes, a daily journal and habits", "category": "productivity"},
+  {"slug": "project-planner", "name": "Project Planner", "tagline": "Tasks, people, deadlines and a timeline", "category": "productivity"},
+  {"slug": "library-book", "name": "Library Book", "tagline": "Books, readers, lending and returns", "category": "education"},
+  {"slug": "members-book", "name": "Members Book", "tagline": "People, families, groups and birthdays", "category": "productivity"},
+  {"slug": "family-tree-maker", "name": "Family Tree Maker", "tagline": "Your family as a chart or a small book", "category": "creative-design"},
+  {"slug": "room-layout-planner", "name": "Room Layout Planner", "tagline": "Furniture on a plan with real sizes", "category": "everyday-utilities"},
+  {"slug": "file-renamer", "name": "File Renamer and Double Finder", "tagline": "Rename many files and find files you have twice", "category": "file-management"}
 ]

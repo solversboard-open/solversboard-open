@@ -71,6 +71,7 @@ export const APPS = [
   ["savings-group-manager","Savings Group Manager"],
   ["school-timetable-maker","School Timetable Maker"],
   ["screen-recorder","Screen Recorder and Screenshot Editor"],
+  ["slide-maker","Slide Maker"],
   ["song-presenter","Song and Slide Presenter"],
   ["speaking-board","Speaking Board and Reading Helper"],
   ["stock-book","Stock and Supplier Book"],

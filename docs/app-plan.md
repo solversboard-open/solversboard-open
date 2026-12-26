@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 8 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. Wave 8 (71 to 80, games) is finished too: all 80 apps are built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 9 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. Wave 8 (71 to 80, games) is finished too: all 80 apps are built. **Wave 9 (81 to 90) is approved;** app 81 is built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -142,20 +142,34 @@ All are extra ideas, asked for by the owner. No online play (no server), no AI m
 | 79 | **Party Games** | Games for one phone that is passed around, with own words. | S | saved data |
 | 80 | **Brain Games** | A daily word puzzle, sudoku, number and sliding puzzles, minesweeper and memory, with own records. | M | saved data |
 
+## Wave 9
+
+"Extra idea" means it was not on the owner's lists.
+
+| # | App | Ideas it covers | What it does | Effort | Shared parts |
+|---|---|---|---|---|---|
+| 81 | **Slide Maker** | extra idea | Presentations with ready-made looks, pictures, tables, charts and speaker notes. Shown full screen or saved as PowerPoint or PDF. Doesn't open existing PowerPoint files at first. | L | PDF pages, saved data |
+| 82 | **Report and Project Writer** | extra idea | School projects, theses and business reports: chapters, automatic contents page, numbered tables and figures, references. Word or PDF. | L | Word, PDF pages, saved data |
+| 83 | **Photo Video Maker** | extra idea | Photos, words and own music become a video for birthdays, weddings, memorials or adverts. No music included. | M | video engine, saved data |
+| 84 | **Notebook and Journal** | extra idea | Private notes, lists and a daily journal with search, photos and an optional password, plus habits to tick each day. A forgotten password can't be recovered. | M | saved data, password |
+| 85 | **Project Planner** | extra idea | Tasks, who does what, deadlines, a board and a timeline. Shows what is late and what holds other work up. | M | saved data, PDF pages, calendar file |
+| 86 | **Library Book** | extra idea | For schools, churches and small libraries: books, readers, lending, returns, late books, labels and cards. | M | codes, lists, saved data, PDF pages |
+| 87 | **Members Book** | extra idea | For churches, clubs and associations: people, families, groups, birthdays, visitors to follow up, a printed directory. | M | lists, saved data, PDF pages |
+| 88 | **Family Tree Maker** | extra idea | Families with photos, dates and stories, printed as a chart or a small family book. | L | saved data, PDF pages |
+| 89 | **Room Layout Planner** | 016 Room Layout Planner | A room at its real size; furniture, desks or shelves moved around before lifting anything. | L | saved data, PDF pages |
+| 90 | **File Renamer and Double Finder** | extra idea | Renames many files by a pattern and finds the same file twice. Directly in a folder only in Chrome or Edge on a computer, elsewhere as a zip. | M | - |
+
 ## Later
 
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
-| 81 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 82 | **Room Layout Planner** | 016 Room Layout Planner | Furniture on a plan with real sizes. | L | - |
-| 83 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
-| 84 | **Family Tree Maker** | extra idea | Families with photos and dates, printed as a chart. | L | PDF pages, saved data |
-| 85 | **File Renamer and Double Finder** | extra idea | Renames many files by a pattern and finds the same file twice. | M | - |
-| 86 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
-| 87 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
-| 88 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
-| 89 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
-| 90 | **Flowchart and Organisation Chart Maker** | extra idea | Boxes and arrows, organisation charts. Close to the main SolversBoard whiteboard, so the owner decides whether to build it. | L | PDF pages |
+| 91 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
+| 92 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
+| 93 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
+| 94 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
+| 95 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
+| 96 | **Laundry Symbol Guide** | 019 Laundry Symbol Decoder | Meanings of care labels. The official symbols are trademarks, so the drawings need checking first. | S | - |
+| 97 | **Flowchart and Organisation Chart Maker** | extra idea | Boxes and arrows, organisation charts. Close to the main SolversBoard whiteboard, so the owner decides whether to build it. | L | PDF pages |
 
 ## Improve apps we already have
 
