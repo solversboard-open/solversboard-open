@@ -1,0 +1,26 @@
+{
+  "slug": "music-practice-kit",
+  "name": "Music Practice Kit",
+  "tagline": "Tuner, metronome, chords, and songs in any key",
+  "description": "A tuner for guitar, bass, ukulele, violin and any other instrument or voice, a metronome with rhythms and training, songs with chords that move to another key with one press, chord pictures for guitar, ukulele and piano, and a book of practice time.",
+  "category": "audio-processing",
+  "tags": [
+    "music",
+    "tuner",
+    "metronome",
+    "chords",
+    "transpose",
+    "guitar",
+    "piano",
+    "worship",
+    "songbook"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

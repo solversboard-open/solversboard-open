@@ -54,6 +54,7 @@ export const APPS = [
   ["meeting-minutes-maker","Meeting Minutes Maker"],
   ["members-book","Members Book"],
   ["menu-maker","Menu and Catalogue Maker"],
+  ["music-practice-kit","Music Practice Kit"],
   ["name-picker","Name Picker, Groups and Scoreboard"],
   ["noise-remover","Audio and Video Background Noise Remover"],
   ["notebook-journal","Notebook and Journal"],

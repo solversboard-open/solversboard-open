@@ -114,6 +114,7 @@ const byApp = {
   'room-layout-planner': '<path d="M3 3h18v18h-7M8 21H3V3"/><path d="M14 21a6 6 0 0 0-6-6v6"/><rect x="6" y="6" width="8" height="4" rx="1"/><rect x="16" y="11" width="3" height="5" rx=".8"/>',
   'file-renamer': '<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/><rect x="3" y="3" width="5" height="5" rx="1"/><path d="M14 20h7M17 17h4"/>',
   'language-keyboard': '<rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M6 11h.01M9.5 11h.01M14.5 11h.01M18 11h.01M8 16.5h8"/><path d="M12 4.5V2.5M9 4l-1-1.5M15 4l1-1.5"/>',
+  'music-practice-kit': '<path d="M5 21h14L15.5 4h-7z"/><path d="M6.2 15.5h11.6M12 15.5L19 6"/>',
   'payroll-maker': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9.5" r="2"/><path d="M5.5 15.5c.3-1.6 1.2-2.4 2.5-2.4s2.2.8 2.5 2.4M13.5 9H18M13.5 12.2H18M13.5 15.5l1.3 1.3 2.7-2.8"/>',
   'document-filler': '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"/><path d="M10 12c-1.2 0-.8 2-2 2.5 1.2.5.8 2.5 2 2.5M14 12c1.2 0 .8 2 2 2.5-1.2.5-.8 2.5-2 2.5"/>',
   'file-converter': '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
