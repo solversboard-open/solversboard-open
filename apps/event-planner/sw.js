@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-event-planner-v0.1.1';
+const CACHE = 'sb-open-event-planner-v0.1.2';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'seat.js', 'room.js', 'sheet.js', 'starters.js', 'words.js', 'keep.js', 'money.js', 'paper.js', 'type.js', 'font.js', 'bytes.js', 'sheets.js', 'zip.js', 'xml.js', 'vendor/noto-sans.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
