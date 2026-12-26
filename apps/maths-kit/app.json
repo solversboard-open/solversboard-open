@@ -1,0 +1,27 @@
+{
+  "slug": "maths-kit",
+  "name": "Maths Kit",
+  "tagline": "Calculator, graphs, equations with steps, and units",
+  "description": "A scientific calculator that gives exact answers, equations and inequalities solved step by step, graphs of up to six lines with their important points, and tools for fractions, factors, percentages, averages, sequences, shapes, triangles and units. Every tool shows how the answer is found, so it helps with learning and with checking homework.",
+  "category": "education",
+  "tags": [
+    "calculator",
+    "scientific-calculator",
+    "graph",
+    "equations",
+    "algebra",
+    "fractions",
+    "geometry",
+    "trigonometry",
+    "unit-converter",
+    "school"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

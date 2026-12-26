@@ -1,5 +1,4 @@
 [
-  {"slug": "maths-kit", "name": "Maths Kit", "tagline": "Calculator, graphs, equations with steps, and units", "category": "education"},
   {"slug": "chart-maker", "name": "Chart Maker", "tagline": "Turn a table into a clear chart for your report", "category": "data-science"},
   {"slug": "vehicle-log", "name": "Vehicle and Driver Log", "tagline": "Trips, fuel, repairs, papers and real profit", "category": "business"},
   {"slug": "puzzle-maker", "name": "Puzzle and Bingo Maker", "tagline": "Crosswords, word searches, bingo and sudoku to print", "category": "education"},

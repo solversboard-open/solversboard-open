@@ -38,6 +38,7 @@ export const APPS = [
   ["lesson-planner","Lesson Plan and Scheme Maker"],
   ["list-cleaner","List and Spreadsheet Cleaner"],
   ["loan-calculator","Loan, Rent and Salary Calculator"],
+  ["maths-kit","Maths Kit"],
   ["meeting-minutes-maker","Meeting Minutes Maker"],
   ["menu-maker","Menu and Catalogue Maker"],
   ["name-picker","Name Picker, Groups and Scoreboard"],
