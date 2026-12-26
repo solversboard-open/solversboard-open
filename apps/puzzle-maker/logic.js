@@ -1,0 +1,28 @@
+// A puzzle as plain data, and what is made from it. The same list of words works for every kind.
+import { readList, forGrid, boxes } from './lists.js';
+import { another } from './chance.js';
+import { crossword } from './cross.js';
+import { wordSearch, WAYS } from './search.js';
+import { bingo } from './bingo.js';
+import { sudoku } from './sudoku.js';
+import { match, jumble, code, maze, MAZES } from './small.js';
+export const KINDS = ['cross', 'search', 'bingo', 'sudoku', 'match', 'jumble', 'code', 'maze'];
+export const LEVELS = ['easy', 'medium', 'hard'];
+export const NOWORDS = k => k === 'sudoku' || k === 'maze';
+const whole = (v, a, b, or) => { const n = Math.round(Number(v)); return Number.isFinite(n) && v !== '' && v !== null ? Math.min(b, Math.max(a, n)) : or; }, one = (v, l, or = l[0]) => (l.includes(v) ? v : or), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+export function clean(d) { if (!d || typeof d !== 'object' || typeof d.id !== 'string' || !/^[\w-]{1,40}$/.test(d.id)) return null; const s = d.set ?? {}; return { id: d.id, kind: one(d.kind, KINDS), title: str(d.title, 120), say: str(d.say, 300), words: str(d.words, 30000), text: str(d.text, 1500), seed: whole(d.seed, 1, 999999, 1), called: whole(d.called, 0, 200, 0), changed: Number.isFinite(d.changed) ? d.changed : 0, set: { page: one(s.page, ['a4', 'letter']), name: s.name !== false, answers: s.answers !== false, sheets: whole(s.sheets, 1, 40, 1), marks: s.marks !== false, bank: s.bank === true, help: one(String(s.help), ['0', '10', '25']), level: one(s.level, LEVELS, 'medium'), size: whole(s.size, 0, 30, 0) && Math.max(6, whole(s.size, 0, 30, 0)), list: one(s.list, ['words', 'clues', 'none']), message: str(s.message, 80), mode: one(s.mode, ['words', '75', '90']), n: one(String(s.n), ['3', '4', '5']), free: s.free !== false, cards: whole(s.cards, 1, 200, 12), per: one(String(s.per), ['1', '2', '4', '6'], '2'), calls: s.calls !== false, cut: s.cut === true, sud: one(String(s.sud), ['9', '6', '4']), sudlevel: one(s.sudlevel, LEVELS), sudper: one(String(s.sudper), ['1', '2', '4', '6'], '2'), jumble: one(s.jumble, ['mix', 'vowels', 'some']), given: whole(s.given, 0, 26, 3), maze: one(s.maze, LEVELS, 'medium') } }; }
+export const fresh = (id, more = {}) => clean({ id, seed: 1 + Math.floor(Math.random() * 99999), ...more });
+/** Everything on the sheets: { sheets: [{ no, … }], notes: [[word, values]] }. rest() lets the page breathe between two hard ones. */
+export async function make(d, rest = async () => {}) {
+  const s = d.set, items = readList(d.words), notes = [], sheets = [], many = d.kind === 'bingo' ? 1 : d.kind === 'sudoku' ? s.sheets * Number(s.sudper) : s.sheets, note = (k, v = {}) => { if (!notes.some(n => n[0] === k)) notes.push([k, v]); }, seed = i => (i ? another(d.seed, i) : d.seed); if (!NOWORDS(d.kind) && d.kind !== 'code' && !items.length && !(d.kind === 'bingo' && s.mode !== 'words')) return { sheets, notes: [['noWords', {}]] };
+  if (d.kind === 'cross' || d.kind === 'search') { const g = forGrid(items, s.marks, 24); if (g.left.length) note('tooLong', { list: g.left.slice(0, 6).join(', ') }); if (g.list.length < (d.kind === 'cross' ? 2 : 1)) return { sheets, notes: [['fewWords', {}]] }; const list = g.list.slice(0, d.kind === 'cross' ? 60 : 80); if (g.list.length > list.length) note('mostWords', { n: list.length }); if (d.kind === 'cross' && !s.bank && list.some(w => !w.clue)) note('noClue', { list: list.filter(w => !w.clue).slice(0, 5).map(w => w.word).join(', ') });
+    for (let i = 0; i < many; i++) { await rest(); if (d.kind === 'cross') { const c = crossword(list, seed(i), { tries: list.length > 35 ? 30 : 60 }); if (c.left.length) note('leftOut', { list: c.left.slice(0, 6).join(', ') }); sheets.push({ no: i + 1, ...c }); } else { const c = wordSearch(list, seed(i), { level: s.level, size: s.size, message: boxes(s.message, s.marks) }); if (c.left.length) note('leftSmall', { list: c.left.slice(0, 6).join(', ') }); if (c.message < boxes(s.message, s.marks).length) note('shortMessage'); sheets.push({ no: i + 1, ...c }); } } }
+  else if (d.kind === 'bingo') { const b = bingo(items, d.seed, { mode: s.mode, n: Number(s.n), free: s.free, cards: s.cards }); if (b.wrong) return { sheets, notes: [[b.wrong, { need: b.need, have: b.have }]] }; if (b.cards.length < s.cards) note('fewCards', { n: b.cards.length }); if (b.same) note('sameWords'); sheets.push({ no: 1, ...b }); }
+  else if (d.kind === 'sudoku') for (let i = 0; i < many; i++) { await rest(); sheets.push({ no: i + 1, ...sudoku(seed(i), Number(s.sud), s.sudlevel) }); }
+  else if (d.kind === 'maze') for (let i = 0; i < many; i++) sheets.push({ no: i + 1, ...maze(seed(i), s.maze) });
+  else if (d.kind === 'match') { if (!items.some(x => x.clue)) return { sheets, notes: [['needPairs', {}]] }; if (items.some(x => !x.clue)) note('noPair', { list: items.filter(x => !x.clue).slice(0, 5).map(x => x.word).join(', ') }); for (let i = 0; i < many; i++) sheets.push({ no: i + 1, blocks: match(items, seed(i)) }); }
+  else if (d.kind === 'jumble') { for (let i = 0; i < many; i++) sheets.push({ no: i + 1, list: jumble(items, seed(i), { mode: s.jumble }) }); if (!sheets[0].list.length) return { sheets: [], notes: [['fewWords', {}]] }; }
+  else { const text = d.text.trim() || items.map(x => x.word).join(' '); if (!boxes(text).length) return { sheets, notes: [['noText', {}]] }; for (let i = 0; i < many; i++) sheets.push({ no: i + 1, ...code(text, seed(i), s.given) }); }
+  return { sheets, notes };
+}
+export const levels = { search: Object.keys(WAYS), maze: Object.keys(MAZES) };

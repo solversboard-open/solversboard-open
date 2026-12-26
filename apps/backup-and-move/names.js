@@ -55,6 +55,7 @@ export const APPS = [
   ["poster-maker","Letterhead and Poster Maker"],
   ["practice-sheets","Practice Sheet and Graph Paper Maker"],
   ["price-calculator","Price and Profit Calculator"],
+  ["puzzle-maker","Puzzle and Bingo Maker"],
   ["qr-code-maker","QR Code Maker and Scanner"],
   ["report-card-maker","School Report Card Maker"],
   ["sales-register","Sales Register"],

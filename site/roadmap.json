@@ -1,5 +1,4 @@
 [
-  {"slug": "puzzle-maker", "name": "Puzzle and Bingo Maker", "tagline": "Crosswords, word searches, bingo and sudoku to print", "category": "education"},
   {"slug": "speaking-board", "name": "Speaking Board and Reading Helper", "tagline": "Words and pictures to press, and a calmer way to read", "category": "accessibility"},
   {"slug": "checklist-maker", "name": "Checklist and Inspection Maker", "tagline": "Lists to use again, with photos, signatures and a report", "category": "productivity"}
 ]
