@@ -1,5 +1,4 @@
 [
-  {"slug": "family-tree-maker", "name": "Family Tree Maker", "tagline": "Your family as a chart or a small book", "category": "creative-design"},
   {"slug": "room-layout-planner", "name": "Room Layout Planner", "tagline": "Furniture on a plan with real sizes", "category": "everyday-utilities"},
   {"slug": "file-renamer", "name": "File Renamer and Double Finder", "tagline": "Rename many files and find files you have twice", "category": "file-management"}
 ]

@@ -30,6 +30,7 @@ export const APPS = [
   ["event-planner","Event Planner"],
   ["event-ticket-maker","Event Ticket Maker"],
   ["exam-maker","Exam Maker and Marker"],
+  ["family-tree-maker","Family Tree Maker"],
   ["farm-record-book","Farm Record Book"],
   ["fees-dues-register","Fees, Dues and Rent Register"],
   ["file-converter","Universal File Converter"],

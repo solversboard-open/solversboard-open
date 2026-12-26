@@ -1,0 +1,23 @@
+{
+  "slug": "family-tree-maker",
+  "name": "Family Tree Maker",
+  "tagline": "Your family as a chart or a small book",
+  "description": "Draw your family tree with photos, dates and stories: descendants, ancestors or close family. Find out how two people are related, print it on one page or several sheets, and make a family book. Opens and saves GEDCOM files.",
+  "category": "creative-design",
+  "tags": [
+    "family-tree",
+    "genealogy",
+    "ancestors",
+    "gedcom",
+    "family",
+    "history"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
