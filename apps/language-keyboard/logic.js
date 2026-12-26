@@ -6,6 +6,7 @@ export const CHANGERS = ['`', '\\', '#', '~', ''], MOST = 6000;
 export function clean(r) {
   const id = str(r.id, 60); if (r.type === 'text') return { id, type: 'text', text: str(r.text, 200000), lang: langOf(r.lang).id, at: Number(r.at) || 0 };
   if (r.type === 'words') return { id: 'w-' + langOf(r.lang).id, type: 'words', lang: langOf(r.lang).id, list: (Array.isArray(r.list) ? r.list : []).filter(x => Array.isArray(x) && x[0]).map(x => [str(x[0], 60).normalize('NFC'), Math.max(1, Math.round(Number(x[1])) || 1)]).slice(0, MOST) };
+  if (r.type === 'clip') return { id, type: 'clip', lang: langOf(r.lang).id, word: str(r.word, 80).normalize('NFC'), sound: str(r.sound, 60) };
   return { id, type: 'me', lang: langOf(r.lang).id, last: (Array.isArray(r.last) ? r.last : []).filter(x => LANGS.some(l => l.id === x)).slice(0, 5), text: str(r.text, 200000), changer: r.changer === undefined ? '`' : one(r.changer, CHANGERS), keys: r.keys !== false, learn: r.learn !== false, large: one(r.large, ['m', 's', 'l', 'x']), own: (Array.isArray(r.own) ? r.own : []).map(x => str(x, 80)).filter(Boolean).slice(0, 60) };
 }
 const list = s => (s ? s.split(' ') : []);
@@ -54,4 +55,11 @@ export function learned(old, text) { const m = new Map(old); let fresh = 0; for 
 export function wordAt(text, at) { const m = /[\p{L}\p{M}'’ʼ-]*$/u.exec(text.slice(0, at)), s = m[0].replace(/^['’ʼ-]+/, ''); return [at - s.length, s]; }
 /** Known words that fit what was typed without marks, whole words first. */
 export function suggest(known, typed, most = 6) { if (typed.length < 2) return []; const t = bare(typed).toLowerCase(), cap = typed[0] !== typed[0].toLowerCase(), all = typed.length > 1 && typed === typed.toUpperCase(), out = []; for (const [w, n] of known) { const b = bare(w).toLowerCase(); if (!b.startsWith(t) || w.normalize('NFC') === typed.normalize('NFC')) continue; out.push([b === t ? 0 : 1, -n, b.length, w]); } out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); return [...new Set(out.map(x => (all ? x[3].toUpperCase() : cap ? x[3][0].toUpperCase() + x[3].slice(1) : x[3]).normalize('NFC')))].slice(0, most); }
+/** The same word for looking up recordings: small letters, one way of writing. */
+export const sameWord = (s, l) => uniform(s.trim(), l).toLowerCase().replace(/[ʼʻ’]/g, "'");
+/** Cuts a text for reading aloud: words with a recording on their own, the rest sentence by sentence. known(word) gives the recording. */
+export function toSay(text, known) {
+  const whole = known(text); if (whole) return [{ clip: whole }]; const out = []; let from = 0; const rest = s => { for (const x of s.match(/[^.!?…\n]+[.!?…\n]*/gu) ?? []) if (/[\p{L}\p{N}]/u.test(x)) for (let i = 0; i < x.length; i += 300) out.push({ text: x.slice(i, i + 300).trim() }); };
+  for (const m of text.matchAll(WORD)) { const clip = known(m[0]); if (!clip) continue; rest(text.slice(from, m.index)); out.push({ clip }); from = m.index + m[0].length; } rest(text.slice(from)); return out;
+}
 export const count = s => ({ signs: [...s.normalize('NFC').matchAll(/\P{M}\p{M}*/gu)].length, words: (s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’ʼ-]*/gu) ?? []).length });

@@ -1,6 +1,9 @@
 // The page: text box, keys, words that fit, kept texts, settings.
 import { LANGS, MARKS, SIGNS } from './langs.js';
-import { clean, langOf, board, upper, keyAt, before, stampOn, turns, nextLetter, uniform, simple, learned, wordAt, suggest, count, bare, CHANGERS } from './logic.js';
+import { clean, langOf, board, upper, keyAt, before, stampOn, turns, nextLetter, uniform, simple, sameWord, toSay, learned, wordAt, suggest, count, bare, CHANGERS } from './logic.js';
+import { HINTS, voiceNames } from './sounds.js';
+import { readOut, canRead, READ_RATE } from './robot.js';
+import { voiceFor, onVoices, playParts, hush, record, canRecord } from './voice.js';
 import { Records, newId } from './records.js';
 import { $, make, button, option, choices, picked, joined, showNumber as N, showDay, isoDay, fileName, page } from './desk.js';
 import { t } from './words.js';
@@ -77,7 +80,7 @@ $('own-edit').onclick = () => ask({ title: t('own'), fields: [{ k: 'own', label:
 /* ---------- languages ---------- */
 const nameOf = l => (l.own && l.own !== l.name ? `${l.name} (${l.own})` : l.name);
 function drawLangs() { const set = (word, l) => make('optgroup', { label: t(word) }, ...l.map(x => option(x.id, nameOf(x)))), last = me.last.map(langOf), sort = l => [...l].sort((a, b) => a.name.localeCompare(b.name)); $('lang').replaceChildren(...(last.length > 1 ? [set('used', last)] : []), ...['africa', 'europe', 'other', 'script'].map(k => set('at_' + k, sort(LANGS.filter(l => l.at === k))))); $('lang').value = lang.id; $('w-lang').replaceChildren(...sort(LANGS).map(l => option(l.id, nameOf(l)))); $('w-lang').value = lang.id; }
-async function toLang(id) { lang = langOf(id); await saveMe({ lang: id, last: [id, ...me.last.filter(x => x !== id)] }); drawLangs(); drawKeys(); around(); }
+async function toLang(id) { hush(); playing = ''; lang = langOf(id); await saveMe({ lang: id, last: [id, ...me.last.filter(x => x !== id)] }); drawLangs(); drawKeys(); around(); }
 $('lang').onchange = e => toLang(e.target.value);
 function writeTab() { me = Me(); drawLangs(); drawKeys(); drawSigns(); if (!fresh && document.activeElement !== box && box.value !== me.text) box.value = me.text; box.className = 'z-' + me.large; around(); }
 
@@ -94,13 +97,45 @@ async function addWords(text) { const id = $('w-lang').value, { list, fresh: n }
 $('w-add').onclick = () => ask({ title: t('addWords'), fields: [{ k: 'text', label: 'words', type: 'area', rows: 8, hint: 'addHint' }], save: v => { if (v.text.trim()) addWords(v.text); } });
 picked('w-open', files => work(async () => addWords((await Promise.all(files.map(f => f.text()))).join('\n')))); $('w-out').onclick = () => { const id = $('w-lang').value; give(`${fileName(langOf(id).name)}.txt`, new Blob([known(id).map(x => x[0]).join('\n')], { type: 'text/plain;charset=utf-8' })); }; $('w-forget').onclick = () => again([], ['w-' + $('w-lang').value], 'gone');
 
+/* ---------- hearing it ---------- */
+let playing = '', tape = null; const clips = id => db.of('clip').filter(x => x.lang === id), clipOf = w => { const k = sameWord(w, lang); return k ? clips(lang.id).find(x => sameWord(x.word, lang) === k) : null; };
+/** Reads a text aloud with what there is: recordings, a voice of the device, or the app's own reader. */
+const aloud = (text, slow, id) => work(async () => {
+  if (playing) { const same = playing === id; hush(); playing = ''; marks(); if (same) return; } const voice = voiceFor(voiceNames(lang.id)), robot = canRead(lang.id), parts = []; let lost = false;
+  for (const p of toSay(text, clipOf)) { if (p.clip) { const blob = await db.picture(p.clip.sound); if (blob) parts.push({ blob }); } else if (voice) parts.push({ text: p.text, voice, rate: slow ? 0.55 : 0.9 }); else if (robot) parts.push({ make: () => readOut(p.text, lang.id, { slow: slow ? 1.9 : 1.15 }), rate: READ_RATE }); else lost = true; }
+  if (lost) say(t('noVoice')); if (!parts.length) return; playing = id; marks(); try { await playParts(parts); } finally { if (playing === id) { playing = ''; marks(); } }
+});
+const marks = () => { for (const b of document.querySelectorAll('[data-play]')) { const on = playing === b.dataset.play; b.ariaPressed = String(on); if (b.dataset.word) b.textContent = t(on ? 'stop' : b.dataset.word); } };
+const player = (word, id, text, slow) => { const b = button(t(word), () => aloud(text, slow, id)); b.dataset.play = id; b.dataset.word = word; return b; };
+/** Records one word; pressing again ends it. */
+const tapeIt = (word, b, idle) => work(async () => {
+  if (tape) { const x = tape; tape = null; clearTimeout(x.end); x.b.textContent = t(x.idle); x.b.ariaPressed = 'false'; const blob = await x.r.stop(); if (!blob) { say(t('nothingHeard')); return; } const old = clipOf(x.word), id = newId(); await db.savePicture(id, blob); const was = await db.change([{ type: 'clip', id: old?.id ?? newId(), lang: x.lang, word: x.word.trim(), sound: id }], []); sayTab(); say(t('recorded', { word: x.word.trim() }), async () => { await db.undo(was); sayTab(); }); return; }
+  let r; try { if (!canRecord()) throw new Error('none'); r = await record(); } catch { say(t('noMic')); return; } tape = { r, word, b, idle, lang: lang.id, end: setTimeout(() => { if (tape?.r === r) tapeIt(); }, 15000) }; b.textContent = t('stopRecord'); b.ariaPressed = 'true'; say(t('recording'));
+});
+const dropTape = () => { if (tape) { clearTimeout(tape.end); tape.r.drop(); tape = null; } };
+function sayTab() {
+  dropTape(); choices($('y-lang'), [...LANGS].sort((a, b) => a.name.localeCompare(b.name)).map(l => [l.id, nameOf(l)]), lang.id); $('y-lang').value = lang.id; const v = voiceFor(voiceNames(lang.id)), robot = !v && canRead(lang.id); $('y-by').textContent = [v ? t('by_voice', { name: v.name }) : t(robot ? 'by_robot' : 'by_none'), robot && lang.id !== 'yo' && t('noTones')].filter(Boolean).join(' '); $('y-slow').hidden = $('y-hear').hidden = !v && !robot && !clips(lang.id).length; $('y-rec').textContent = t('recordIt'); $('y-rec').ariaPressed = 'false';
+  const hints = Object.entries(HINTS[lang.id] ?? {}); many($('y-letters'), hints, ([c, s]) => { const vowel = /^[aeiouɛɔẹọịụ]$/.test(bare(c).toLowerCase()) || /^[aeiou]n$/.test(c) || /\u0301|\u0300/.test(c.normalize('NFD')), text = robot && !vowel ? c + 'a' : c, rec = button(t('record'), () => tapeIt(c, rec, 'record'), { ariaLabel: `${t('record')}: ${c}` }), hear = player('hear', 'l-' + c, clipOf(c) ? c : text); hear.ariaLabel = `${t('hear')}: ${c}`; return row(c, s, null, { after: [...(v || robot || clipOf(c) ? [hear] : []), rec] }); }, 'lettersNone', 40);
+  const list = clips(lang.id).sort((a, b) => a.word.localeCompare(b.word)); many($('y-clips'), list, x => { const hear = player('hear', x.id, x.word); hear.ariaLabel = `${t('hear')}: ${x.word}`; return row(x.word, '', null, { after: [hear, button('✕', async () => { const was = await db.change([], [x.id]); sayTab(); say(t('gone'), async () => { await db.undo(was); sayTab(); }); }, { className: 'mini icon', ariaLabel: `${t('remove')}: ${x.word}` })] }); }, 'clipsNone', 40); $('y-save').disabled = !list.length; marks();
+}
+$('y-lang').onchange = async e => { await toLang(e.target.value); sayTab(); }; for (const [id, slow] of [['y-hear', false], ['y-slow', true]]) $(id).onclick = () => { const s = $('y-word').value.trim(); if (s) aloud(s, slow, id); else { say(t('writeWord')); $('y-word').focus(); } }; $('y-rec').onclick = () => { const s = $('y-word').value.trim(); if (s || tape) tapeIt(s, $('y-rec'), 'recordIt'); else { say(t('writeWord')); $('y-word').focus(); } };
+$('hear').onclick = () => { const s = box.value.slice(box.selectionStart, box.selectionEnd).trim() || some().trim(); if (s) aloud(s, false, 'hear'); }; onVoices(() => { if (view.now() === 'say' && !tape) sayTab(); });
+$('tabs').addEventListener('click', () => { hush(); playing = ''; marks(); if (view.now() !== 'say') dropTape(); else if (!$('y-word').value) { const s = box.value.slice(box.selectionStart, box.selectionEnd).trim() || box.value.trim(); if (s.length <= 200) $('y-word').value = s.replace(/\s+/g, ' '); } });
+const toText64 = async blob => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); }, fromText64 = s => new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))], { type: 'audio/wav' });
+/** A file with records and the sounds they need. */
+async function pack(records) { const sounds = {}; for (const r of records) if (r.type === 'clip') { const b = await db.picture(r.sound); if (b) sounds[r.sound] = await toText64(b); } return new Blob([JSON.stringify({ app: 'language-keyboard', version: 1, records, sounds })], { type: 'application/json' }); }
+const readPack = async f => { try { const x = JSON.parse(await f.text()); return x?.app === 'language-keyboard' && Array.isArray(x.records) ? x : null; } catch { return null; } };
+/** Recordings from a file; a word that is there already gets the new sound. */
+async function takeClips(x) { const list = []; for (const r of x.records.filter(y => y?.type === 'clip').map(clean)) { const s = x.sounds?.[r.sound]; if (typeof s !== 'string' || !r.word) continue; let blob; try { blob = fromText64(s); } catch { continue; } const id = newId(), old = clips(r.lang).find(y => sameWord(y.word, langOf(r.lang)) === sameWord(r.word, langOf(r.lang))); await db.savePicture(id, blob); list.push({ ...r, id: old?.id ?? newId(), sound: id }); } if (list.length) await db.change(list, []); return list.length; }
+$('y-save').onclick = () => work(async () => give(`${fileName(langOf(lang.id).name)}-sounds.json`, await pack(clips(lang.id)))); picked('y-open', ([f]) => work(async () => { const x = await readPack(f), n = x ? await takeClips(x) : 0; sayTab(); say(n ? t('clipsIn', { n: N(n) }) : t('notClips')); }));
+
 /* ---------- settings ---------- */
 const CH = { '`': 'c_back', '\\': 'c_slash', '#': 'c_hash', '~': 'c_tilde', '': 'c_none' };
 function helpTab() { choices($('large'), ['s', 'm', 'l', 'x'].map(k => [k, t('z_' + k)]), me.large); choices($('changer'), CHANGERS.map(k => [k, t(CH[k])]), me.changer); $('large').value = me.large; $('changer').value = me.changer; $('map').checked = me.keys; $('learn').checked = me.learn; }
 $('large').onchange = e => saveMe({ large: e.target.value }); $('changer').onchange = e => saveMe({ changer: e.target.value }); $('map').onchange = e => saveMe({ keys: e.target.checked }); $('learn').onchange = e => saveMe({ learn: e.target.checked });
-$('b-save').onclick = () => { keep(); give(`language-keyboard-${isoDay(new Date())}.json`, new Blob([JSON.stringify({ app: 'language-keyboard', version: 1, records: [...db.map.values()] })], { type: 'application/json' })); };
-picked('b-open', ([f]) => work(async () => { let x = null; try { x = JSON.parse(await f.text()); } catch { /* said below */ } if (x?.app !== 'language-keyboard' || !Array.isArray(x.records)) { say(t('notBackup')); return; }
+$('b-save').onclick = () => work(async () => { await keep(); give(`language-keyboard-${isoDay(new Date())}.json`, await pack([...db.map.values()])); });
+picked('b-open', ([f]) => work(async () => { const x = await readPack(f); if (!x) { say(t('notBackup')); return; } await takeClips(x);
   const list = x.records.map(clean), now = me, joinedWords = list.filter(r => r.type === 'words').map(r => ({ ...r, list: [...new Map([...r.list, ...known(r.lang)]).entries()] })), back = list.find(r => r.type === 'me'); await db.change([...list.filter(r => r.type === 'text' && r.id), ...joinedWords, ...(back ? [clean({ ...now, own: [...new Set([...now.own, ...back.own])], text: now.text || back.text, lang: now.text ? now.lang : back.lang, last: [...new Set([...now.last, ...back.last])] })] : [])], []); me = Me(); lang = langOf(me.lang); box.value = me.text; view.render(); say(t('backupIn')); }));
 
-const view = tabs({ write: writeTab, mine: mineTab, help: helpTab }, {});
-db.open().then(() => { me = Me(); lang = langOf(me.lang); box.value = me.text; $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; view.render(); document.body.dataset.ready = '1'; offline(); });
+const view = tabs({ write: writeTab, say: sayTab, mine: mineTab, help: helpTab }, {});
+db.open().then(() => { me = Me(); lang = langOf(me.lang); box.value = me.text; $('full').hidden = !db.failed; $('full').textContent = db.failed ? t(db.failed) : ''; view.render(); document.body.dataset.ready = '1'; offline(); db.tidyPictures(new Set(db.of('clip').map(x => x.sound))); });

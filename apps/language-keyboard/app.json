@@ -2,7 +2,7 @@
   "slug": "language-keyboard",
   "name": "Language Keyboard",
   "tagline": "Type the letters your keyboard doesn't have",
-  "description": "An on-screen keyboard for more than 60 languages and scripts: the letters and tone marks an ordinary keyboard lacks (Yoruba, Igbo, Hausa, Twi, Ewe and many more), whole boards for Arabic, Amharic, Hindi, Russian and others, and signs for money, maths and phonetics. Write, then copy or send the text. It remembers words with special letters on your device.",
+  "description": "An on-screen keyboard for more than 60 languages and scripts: the letters and tone marks an ordinary keyboard lacks (Yoruba, Igbo, Hausa, Twi, Ewe and many more), whole boards for Arabic, Amharic, Hindi, Russian and others, and signs for money and maths. Hear how words and letters sound, or record them yourself. Write, then copy or send the text.",
   "category": "communication",
   "tags": [
     "keyboard",
@@ -12,9 +12,10 @@
     "hausa",
     "tone-marks",
     "special-characters",
+    "pronunciation",
     "typing"
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "status": "beta",
   "runsIn": [
