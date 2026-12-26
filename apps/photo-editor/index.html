@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="open.css">
 <style>
 .sb-wrap{max-width:1240px}.sb-header{padding-inline:max(16px,calc((100% - 1208px)/2))}h2{font-size:1.05rem;margin:0 0 10px}h3{font-size:.92rem;margin:18px 0 8px}[hidden]{display:none!important}
-.chips{display:flex;flex-wrap:wrap;gap:8px}#modes{margin-top:16px}.chip,.mini{min-height:44px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.chip[aria-pressed=true],.mini[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.mini:disabled{opacity:.4;cursor:default}.icon{min-width:44px;padding:0 8px;font-size:1.1rem}.chip:hover,.mini:hover:enabled{border-color:var(--sb-purple)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.mini{min-height:44px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.chip[aria-pressed=true],.mini[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.mini:disabled{opacity:.4;cursor:default}.icon{min-width:44px;padding:0 8px;font-size:1.1rem}.chip:hover,.mini:hover:enabled{border-color:var(--sb-purple)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
 body.over #drop,body.over #stage{outline:3px dashed var(--sb-purple)}
 #work{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 18px;align-items:start}#left{position:sticky;top:8px}#stage-card{padding:12px}#stage{position:relative;margin:0 auto;line-height:0;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px var(--sb-border);background:conic-gradient(#f1edfb 25%,#fff 0 50%,#f1edfb 0 75%,#fff 0) 0 0/20px 20px}#stage canvas{position:absolute;inset:0;width:100%;height:100%}#over{touch-action:none}#over.still{touch-action:pan-y}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spread{justify-content:space-between}.spread h2{margin:0}#bar{justify-content:center;margin-top:12px}#zoomed{min-width:48px;text-align:center;font-weight:600;font-size:.88rem}.hint{font-size:.85rem;color:var(--sb-muted);margin:8px 0 0;line-height:1.45}.note{background:var(--sb-purple-soft);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:12px 0 0}
@@ -27,16 +27,16 @@ body.over #drop,body.over #stage{outline:3px dashed var(--sb-purple)}
 .pair{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.88rem}.pair i{width:34px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.14)}
 .big{width:100%;margin-top:14px}#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);width:max-content;padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--sb-purple);box-shadow:0 8px 30px rgba(76,29,149,.22);font-size:.92rem;z-index:5}
 @media(max-width:900px){#work{grid-template-columns:minmax(0,1fr)}#left{top:0;z-index:3;margin-inline:-6px}#stage-card{padding:8px 8px 6px;margin-bottom:10px;box-shadow:0 6px 18px rgba(76,29,149,.12)}#bar{margin-top:6px;gap:5px}#bar .mini{min-height:40px;padding:0 10px;font-size:.84rem}#bar .icon{min-width:40px}#strip-card{order:3}}
-@media(max-width:480px){#modes{display:grid;grid-template-columns:1fr 1fr}}
 textarea{padding:8px 10px;border:1px solid var(--sb-border);border-radius:10px;resize:vertical}.row+div>.slide:first-child,#c-sliders .slide:first-child{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sb-link)}
 </style>
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Photo Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Photo Editor"><a href="index.html" aria-current="page">Edit</a><a href="background/index.html">Remove background</a><a href="resize/index.html">Resize many</a><a href="clean/index.html">Hide and clean</a><a href="index.html#colors">Colours</a><a href="index.html#compare">Compare</a><a href="index.html#blind">Colour-blind view</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="sb-banner" id="full" data-t="full" hidden></p>
   <input type="file" id="files" accept="image/*,.heic,.heif,.avif" multiple class="sb-sr" tabindex="-1" aria-hidden="true"><input type="file" id="logo" accept="image/*" class="sb-sr" tabindex="-1" aria-hidden="true">
-  <div id="modes" class="chips" role="group" data-label="modes"></div><p class="sb-muted" id="about"></p>
+  <p class="sb-muted" id="about"></p>
 <p id="busy" class="sb-banner" role="status" hidden></p>
   <div id="work">
     <div id="left">

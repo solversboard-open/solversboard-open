@@ -15,7 +15,7 @@ Make correctly sized passport, visa and ID photos at home. Your photo never leav
 - Printed sizes are 300 dpi and the file records its real print size.
 - Print at 100% / "actual size", then cut along the grey lines.
 - The face guide is a helper only. Rules (background colour, glasses, expression, size) differ by country and change. Check your passport office's current requirements.
-- It does not remove or change your background. Use a plain wall, or change it to white first with the Image Background Remover app.
+- It does not remove or change your background. Use a plain wall, or change it to white first with “Remove background” in the Photo Editor app.
 
 ## Develop
 Plain HTML, CSS and JavaScript, no dependencies. Logic (sizes, cropping, sheet layout, JPEG print size, file-size fitting) is in `logic.js`, unit tested in `app.test.mjs`. Interface in `app.js`.

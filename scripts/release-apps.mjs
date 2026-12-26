@@ -18,7 +18,7 @@ for (const slug of listApps()) {
   const src = join(APPS_DIR, slug);
   const m = JSON.parse(readFileSync(join(src, 'app.json'), 'utf8'));
   const tag = `${slug}-v${m.version}`;
-  const files = localizeIcons(bundleClassic(walk(src).filter(f => !f.endsWith('.test.mjs')).sort().map(f => ({ name: relative(src, f), data: readFileSync(f) }))), n => readFileSync(join(ROOT, 'site/assets/icons', n))).map(f => ({ ...f, name: `${slug}/${f.name}` }));
+  const files = localizeIcons(bundleClassic(walk(src).filter(f => !f.endsWith('.test.mjs') && !f.endsWith('.old.md')).sort().map(f => ({ name: relative(src, f), data: readFileSync(f) }))), n => readFileSync(join(ROOT, 'site/assets/icons', n))).map(f => ({ ...f, name: `${slug}/${f.name}` }));
   const zip = makeZip(files), zipName = `${slug}-${m.version}-portable.zip`;
   const sum = createHash('sha256').update(zip).digest('hex');
   writeFileSync(join(outDir, zipName), zip);

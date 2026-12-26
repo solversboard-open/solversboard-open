@@ -60,3 +60,10 @@ main[data-empty] :is(select, input:not([type=file]), textarea, [role=slider]):no
 .sb-example-bar { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; margin: 0; padding: 8px 14px; background: #fff; border-bottom: 2px solid var(--sb-purple); font-weight: 600; }
 .sb-example-bar button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--sb-purple); color: #fff; font: inherit; cursor: pointer; }
 @media (max-width: 480px) { .sb-peek { padding-inline: 0; } .sb-peek > *:not(iframe) { margin-inline: 14px; } .sb-peek iframe { border-inline: 0; border-radius: 0; height: 74vh; } }
+
+/* The bar with the tools of an app that has several pages (packages/page/tools.js). */
+.sb-tools{display:flex;flex-wrap:wrap;gap:6px;max-width:var(--tools,1240px);margin:0 auto;padding:12px 16px 0}
+.sb-tools a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font-weight:600;font-size:.92rem;text-decoration:none}
+.sb-tools a:hover{border-color:var(--sb-purple)}.sb-tools a[aria-current]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.sb-tools a:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
+.sb-tools[aria-busy=true]{opacity:.6;pointer-events:none}.sb-carried{margin:0 0 12px}
+@media(max-width:480px){.sb-tools a{padding:0 11px;font-size:.86rem;flex:1 0 auto;justify-content:center}}

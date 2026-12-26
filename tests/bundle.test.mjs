@@ -33,7 +33,7 @@ test('rejects names that would silently go missing', () => {
 });
 
 test('every app in the repository can be bundled', () => {
-  for (const slug of listApps()) { const dir = join(APPS_DIR, slug); assert.ok(bundleClassic(readdirSync(dir).filter(n => /\.(js|html)$/.test(n)).map(n => ({ name: n, data: readFileSync(join(dir, n)) }))).length, slug); }
+  for (const slug of listApps()) { const dir = join(APPS_DIR, slug); assert.ok(bundleClassic(readdirSync(dir, { recursive: true }).map(String).filter(n => /\.(js|html)$/.test(n)).map(n => ({ name: n, data: readFileSync(join(dir, n)) }))).length, slug); }
 });
 
 test('leaves apps without module scripts alone', () => {
@@ -46,4 +46,12 @@ test('portable zip carries the shared icons it uses', () => {
   const out = localizeIcons(files, n => Buffer.from('icon ' + n));
   assert.equal(out[0].data.toString(), '<img src="icons/a.webp"><link href="icons/b.png">');
   assert.deepEqual(out.map(f => f.name), ['index.html', 'app.js', 'icons/a.webp', 'icons/b.png']);
+});
+
+test('an app with several pages gets a script for each of them', () => {
+  const f = (name, s) => ({ name, data: Buffer.from(s) }), page = '<script type="module" src="app.js"></script><img src="/icons/a.png">';
+  const out = localizeIcons(bundleClassic([f('index.html', page), f('app.js', "import { a } from './both.js';\nglobalThis.one = a;"), f('both.js', 'export const a = 7;'), f('x/index.html', page), f('x/app.js', "import { a } from '../both.js';\nimport { b } from './own.js';\nglobalThis.two = a + b;"), f('x/own.js', 'export const b = 1;'), f('sw.js', "const FILES = ['./', 'index.html', 'x/', 'app.js', 'both.js', 'x/app.js', 'x/index.html', 'x/own.js'];")]), () => Buffer.from('i'));
+  const get = n => out.find(x => x.name === n)?.data.toString(); assert.deepEqual(out.map(x => x.name).sort(), ['app.bundle.js', 'icons/a.png', 'index.html', 'sw.js', 'x/app.bundle.js', 'x/index.html']);
+  (0, eval)(get('app.bundle.js')); (0, eval)(get('x/app.bundle.js')); assert.equal(globalThis.one, 7); assert.equal(globalThis.two, 8); assert.match(get('x/index.html'), /src="\.\.\/icons\/a\.png"/); assert.match(get('x/index.html'), /src="app\.bundle\.js"/);
+  const files = (0, eval)(get('sw.js').replace('const FILES = ', '')); assert.deepEqual([...files].sort(), ['./', 'app.bundle.js', 'index.html', 'x/', 'x/app.bundle.js', 'x/index.html']);
 });

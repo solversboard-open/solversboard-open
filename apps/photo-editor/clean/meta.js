@@ -1,6 +1,6 @@
 // Reads and removes the hidden data in picture files, without touching the picture itself. Only the parts needed to show the picture are copied; everything else is left behind, known or not.
 // No browser features, so it can be tested in Node.
-import { crc32 } from './zip.js';
+import { crc32 } from '../zip.js';
 
 const utf8 = new TextDecoder(), latin = b => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return s; }, bytes = s => Uint8Array.from(s, c => c.charCodeAt(0)), starts = (b, s, at = 0) => { for (let i = 0; i < s.length; i++) if (b[at + i] !== s.charCodeAt(i)) return false; return true; };
 const join = list => { const out = new Uint8Array(list.reduce((n, x) => n + x.length, 0)); let at = 0; for (const x of list) { out.set(x, at); at += x.length; } return out; }, be32 = n => [n >>> 24, n >>> 16 & 255, n >>> 8 & 255, n & 255], le32 = n => be32(n).reverse(), tidy = s => String(s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400);

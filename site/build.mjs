@@ -2,7 +2,7 @@
 // Usage: node site/build.mjs [--base=https://open.solversboard.com]
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { ROOT, APPS_DIR, listApps, validateApp } from '../scripts/lib.mjs';
+import { ROOT, APPS_DIR, listApps, validateApp, wereApps } from '../scripts/lib.mjs';
 import { md } from './markdown.mjs';
 import { iconFor } from './app-icons.mjs';
 
@@ -30,6 +30,15 @@ ${hero}<main class="main">${body}</main>
 <p class="fine">SolversBoard Open · MIT licensed · No accounts, no ads, no tracking.<br>A project of the <a href="${MAIN}">SolversBoard</a> family, on separate infrastructure.</p></div></footer>
 </body></html>`;
 }
+
+/** The page at the address of an app that became a tool of another one. */
+const moved = (to, hash, name, app, old) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)} · SolversBoard Open</title>
+<link rel="canonical" href="${to}"><script>
+// Takes the old offline copy away first (never anything people saved), then goes on.
+var go = function () { go = function () {}; location.replace(${JSON.stringify(to)} + location.search + (location.hash || ${JSON.stringify(hash)})); };
+var sw = navigator.serviceWorker; if (sw && sw.controller) { setTimeout(function () { go(); }, 1500); sw.getRegistration().then(function (r) { return r && r.unregister(); }).then(function () { return caches.keys(); }).then(function (l) { return Promise.all(l.filter(function (k) { return k.indexOf('sb-open-${old}-v') === 0; }).map(function (k) { return caches.delete(k); })); }).then(function () { go(); }, function () { go(); }); } else go();
+</script><noscript><meta http-equiv="refresh" content="0;url=${to}${hash}"></noscript></head>
+<body style="font-family:system-ui,sans-serif;padding:24px"><p>${esc(name)} is now part of ${esc(app)}. <a href="${to}${hash}">Open it</a></p></body></html>`;
 
 export function build() {
   rmSync(DIST, { recursive: true, force: true });
@@ -74,8 +83,28 @@ export function build() {
   for (const r of roadmap) if (!apps.some(a => a.slug === r.slug)) apps.push({ ...r, description: '', tags: [], status: 'planned', offline: false, planned: true });
 
   for (const a of apps) a.icon = iconFor(a.slug, a.category);
+  // Tools that were apps of their own: a page about each (people look for "background remover"), and the old address opens the tool.
+  const tools = wereApps().map(t => ({ slug: t.was, name: t.title, tagline: t.tagline, description: t.description, category: t.m.category, tags: t.m.tags, app: t.app, appName: t.appName, page: `${t.app}/${t.path && !t.path.startsWith('#') ? t.path + '/' : ''}`, hash: t.path.startsWith('#') ? t.path : '', icon: iconFor(t.was, t.m.category) }));
+  for (const t of tools) {
+    const open = `launch/${t.page}${t.hash}`;
+    if (t.slug !== t.app) {
+      const body = `<p><a href="../../">← All apps</a></p>
+<span class="cat">${esc(categories[t.category])}</span><h1 style="margin:4px 0">${esc(t.name)}</h1><p class="muted" style="font-size:1.1rem">${esc(t.tagline)}</p>
+<p class="badges">${['works offline', 'runs in browser', 'no network use'].map(x => `<b class="b">${x}</b>`).join('')}</p>
+<div class="actions"><a class="sb-btn" href="../../${open}">Launch online</a><a class="sb-btn sb-secondary" href="../${t.app}/">All of ${esc(t.appName)}</a></div>
+<div class="card"><p style="margin-top:0">${esc(t.description)}</p><p style="margin-bottom:0">It is one of the tools in <a href="../${t.app}/">${esc(t.appName)}</a>. There you also find the download, the documentation and the source.</p></div>`;
+      mkdirSync(join(DIST, 'a', t.slug), { recursive: true });
+      writeFileSync(join(DIST, 'a', t.slug, 'index.html'), shell({ title: `${t.name} · SolversBoard Open`, desc: t.tagline, root: '../../', body }));
+      mkdirSync(join(DIST, 'launch', t.slug), { recursive: true });
+      writeFileSync(join(DIST, 'launch', t.slug, 'index.html'), moved(`../${t.page}`, t.hash, t.name, t.appName, t.slug));
+      writeFileSync(join(DIST, 'launch', t.slug, 'sw.js'), `// This app moved to ../${t.page}: the old offline copy takes itself away. What people saved is not touched.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sb-open-${t.slug}-v')).map(k => caches.delete(k)))).then(() => self.registration.unregister())));
+`);
+    }
+  }
 
-  writeFileSync(join(DIST, 'index.json'), JSON.stringify({ categories, apps }));
+  writeFileSync(join(DIST, 'index.json'), JSON.stringify({ categories, apps, tools: tools.filter(t => t.slug !== t.app).map(({ page, hash, ...t }) => ({ ...t, open: page + hash })) }));
   const built = apps.filter(a => !a.planned).length;
   const planned = apps.length - built;
   // The wall: one block per real app, then planned apps, then open slots. It fills from the bottom as apps ship.

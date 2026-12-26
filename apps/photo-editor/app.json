@@ -1,14 +1,77 @@
 {
   "slug": "photo-editor",
   "name": "Photo Editor",
-  "tagline": "Crop, improve, write on, repair and compare photos",
-  "description": "Crop, turn and straighten photos, set light and colour, add text, a logo or the date, draw arrows, hide a face or number plate, and repair small spots. Do the same for up to 60 photos at once. Also reads colour codes, finds the differences between two pictures and shows how colour-blind people see them.",
+  "tagline": "Edit photos, remove backgrounds, resize many, hide faces",
+  "description": "Everything for photos in one place, all on your own device. Crop, turn, light and colour, text, a logo or the date, arrows and small repairs. Remove the background. Resize and compress hundreds of photos at once. Cover faces and number plates, and see and remove the hidden place and camera details. Read colour codes, compare two pictures, and see them as colour-blind people do.",
   "category": "image-processing",
-  "tags": ["photo-editor", "crop", "date-stamp", "watermark", "color-picker", "palette", "compare", "color-blind", "retouch", "filters"],
-  "version": "0.2.0",
+  "tags": [
+    "photo-editor",
+    "crop",
+    "background-remover",
+    "image-resizer",
+    "compress",
+    "privacy",
+    "metadata",
+    "exif",
+    "watermark",
+    "date-stamp",
+    "color-picker",
+    "compare",
+    "color-blind",
+    "cutout"
+  ],
+  "version": "1.0.0",
   "license": "MIT",
   "status": "beta",
-  "runsIn": ["browser"],
+  "runsIn": [
+    "browser"
+  ],
   "offline": true,
-  "network": "none"
+  "network": "none",
+  "tools": [
+    {
+      "path": "",
+      "name": "Edit",
+      "was": "photo-editor",
+      "title": "Photo Editor",
+      "tagline": "Crop, improve, write on, repair and compare photos",
+      "description": "Crop, turn and straighten photos, set light and colour, add text, a logo or the date, draw arrows and repair small spots, for up to 60 photos at once."
+    },
+    {
+      "path": "background",
+      "name": "Remove background",
+      "was": "background-remover",
+      "title": "Image Background Remover",
+      "tagline": "Cut the subject out of a photo and put it on any background",
+      "description": "The first cut-out comes by itself; scribble roughly where something is missing or left over. Then choose a transparent, white, coloured or blurred background or your own picture, and save as PNG, JPEG or WebP. Your photo never leaves your device."
+    },
+    {
+      "path": "resize",
+      "name": "Resize many",
+      "was": "bulk-image-resizer",
+      "title": "Bulk Image Resizer and Compressor",
+      "tagline": "Resize and compress hundreds of photos in one go",
+      "description": "Set a largest width and height, a percentage or a largest file size, choose JPEG, WebP or PNG, and save all photos as one zip. Nothing is uploaded."
+    },
+    {
+      "path": "clean",
+      "name": "Hide and clean",
+      "was": "photo-privacy-cleaner",
+      "title": "Photo Privacy Cleaner",
+      "tagline": "See and remove hidden photo details, cover faces and plates",
+      "description": "Photos can carry the place, date, phone and owner inside the file. See what yours reveal and remove it without losing quality. Cover faces, number plates and names with squares, blur or a solid colour before you share."
+    },
+    {
+      "path": "#colors",
+      "name": "Colours"
+    },
+    {
+      "path": "#compare",
+      "name": "Compare"
+    },
+    {
+      "path": "#blind",
+      "name": "Colour-blind view"
+    }
+  ]
 }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize many photos · Photo Editor · SolversBoard Open</title>
+<meta name="description" content="Resize and compress hundreds of images in one go">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="/icons/icon-96.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
+<style>
+.sb-wrap{max-width:1180px}.sb-tools{--tools:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}h2{margin:0 0 12px;font-size:1.1rem}[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}#set{position:sticky;top:12px;display:grid;gap:12px}#set h2,#set p{margin:0}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sb-field input,.sb-field select{width:100%;box-sizing:border-box;min-width:0}.wide{width:100%}
+#list{list-style:none;margin:0;padding:0}#list li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--sb-border)}#list img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#f4f2f8;grid-row:span 2}#list b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:end}#list small{grid-column:2;align-self:start;color:var(--sb-muted)}#list a{grid-column:3;grid-row:1/span 2}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}#set{position:static}}
+</style>
+</head>
+<body>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Photo Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Photo Editor"><a href="../index.html">Edit</a><a href="../background/index.html">Remove background</a><a href="index.html" aria-current="page">Resize many</a><a href="../clean/index.html">Hide and clean</a><a href="../index.html#colors">Colours</a><a href="../index.html#compare">Compare</a><a href="../index.html#blind">Colour-blind view</a></nav>
+<main class="sb-wrap">
+  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
+  <div class="two">
+    <section class="sb-card" aria-labelledby="h-add">
+      <h2 id="h-add">Your photos</h2>
+      <label class="sb-drop" id="drop">
+        <input type="file" id="file" accept="image/*" multiple>
+        <strong>Drop photos here</strong> or tap to choose<br>
+        <span class="sb-muted">As many as you like: JPEG, PNG, WebP and more. Nothing is uploaded.</span>
+      </label>
+      <p class="sb-row" id="try"><button class="sb-btn sb-secondary" id="example" type="button">Try an example</button></p>
+      <div id="go-area" hidden>
+        <div class="sb-progress" aria-hidden="true"><i id="bar"></i></div>
+        <p id="status" class="sb-muted" role="status"></p>
+        <ul id="list"></ul>
+      </div>
+    </section>
+    <section class="sb-card" id="set" aria-labelledby="h-set">
+      <h2 id="h-set">New size</h2>
+      <label class="sb-field">Resize by
+        <select id="mode"><option value="fit">Largest size (pixels)</option><option value="percent">Percentage</option></select>
+      </label>
+      <span id="fitFields" class="pair">
+        <label class="sb-field">Max width <input type="number" id="maxW" min="1" value="1920" inputmode="numeric"></label>
+        <label class="sb-field">Max height <input type="number" id="maxH" min="1" placeholder="any" inputmode="numeric"></label>
+      </span>
+      <label class="sb-field" id="pctField" hidden>Scale to % <input type="number" id="percent" min="1" max="100" value="50" inputmode="numeric"></label>
+      <span class="pair">
+        <label class="sb-field">Save as
+          <select id="format"><option value="same">Same as original</option><option value="jpeg">JPEG</option><option value="webp">WebP (smallest)</option><option value="png">PNG</option></select>
+        </label>
+        <label class="sb-field">File at most (KB) <input type="number" id="most" min="5" placeholder="any" inputmode="numeric"></label>
+      </span>
+      <label class="sb-field" id="qField">Quality <span id="qVal">80%</span>
+        <input type="range" id="quality" min="30" max="100" value="80">
+      </label>
+      <p class="sb-muted">Change anything, and all photos are done again. They are never enlarged, and place and camera details are left out.</p>
+      <button class="sb-btn wide" id="zipBtn" type="button" disabled>Download all</button>
+      <button class="sb-btn sb-secondary wide" id="clearBtn" type="button" disabled>Start over</button>
+    </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

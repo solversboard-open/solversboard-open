@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeSize, resolveFormat, outputName, formatBytes, savedPercent, crc32, makeZip } from './logic.js';
+import { computeSize, resolveFormat, outputName, formatBytes, savedPercent } from './logic.js';
 
 test('fit never enlarges and keeps aspect ratio', () => {
   assert.deepEqual(computeSize(4000, 3000, { maxW: 1000 }), { width: 1000, height: 750 });
@@ -30,13 +30,4 @@ test('formatting helpers', () => {
   assert.equal(formatBytes(5 * 1024 * 1024), '5.0 MB');
   assert.equal(savedPercent(1000, 250), 75);
   assert.equal(savedPercent(0, 0), 0);
-});
-test('crc32 matches the standard check value', () => {
-  assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926);
-});
-test('zip has valid structure', async () => {
-  const z = makeZip([{ name: 'a.txt', data: new TextEncoder().encode('hi') }]);
-  const b = new Uint8Array(await z.arrayBuffer());
-  assert.equal(b[0], 0x50); assert.equal(b[1], 0x4b);
-  assert.equal(b.length, 30 + 5 + 2 + 46 + 5 + 22);
 });

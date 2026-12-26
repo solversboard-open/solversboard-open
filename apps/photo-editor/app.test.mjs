@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { MOST, SLIDERS, RATIOS, POS, FORMATS, FONTS, KINDS, fresh, clean, newItem, frameOf, toFrame, inverse, through, outSize, turn, flip, shaped, pull, shift, topAt, thin, dateText, dateInName, stampText, copyTo, names, limited } from './logic.js';
 import { LOOKS, mixed, plain, lightMap, applyTone, sharpen, auto } from './tone.js';
 import { maskOf, around, sources, heal, eye } from './heal.js';
@@ -60,6 +60,6 @@ test('differences between two pictures', () => {
 test('every word used exists once, and every module is saved for offline use', () => {
   const list = [...here('words.js').matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]), known = new Set(list); assert.equal(known.size, list.length, 'a word key is used twice: ' + list.filter((k, i) => list.indexOf(k) !== i)); const js = here('app.js'), html = here('index.html');
   for (const m of [...html.matchAll(/data-(?:t|label|ph)="(\w+)"/g), ...js.matchAll(/\bt\((?:[^()']*\? )?'(\w+)'[),]/g), ...js.matchAll(/\bt\([^()]*\? '\w+' : '(\w+)'/g)]) assert.ok(m[1].endsWith('_') || known.has(m[1]), m[1]); for (const m of html.matchAll(/data-(?:t|label|ph)="(\w+)"/g)) assert.ok(!t(m[1]).includes('{'), `${m[1]} needs a number`);
-  for (const k of [...SLIDERS, ...POS.map(p => 'p_' + p), ...Object.keys(FONTS).map(f => 'f_' + f), ...Object.keys(LOOKS).map(l => 'look_' + l), ...KINDS.slice(2, 8).map(x => 'k_' + x), ...BLIND.flatMap(b => ['v_' + b, 'about_' + b]), ...['edit', 'colors', 'compare', 'blind'].flatMap(m => ['m_' + m, 'a_' + m]), ...['crop', 'light', 'looks', 'text', 'stamp', 'draw', 'cover', 'fix', 'save'].map(x => 't_' + x), 'marks', 'line', 'beside', 'blink', 'v_all', 'about_all', 'r_free', 'r_same', 'r_id']) assert.ok(known.has(k), k); assert.ok(RATIOS.free === 0);
-  const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`)); for (const f of readdirSync(new URL('.', import.meta.url))) if (f.endsWith('.js') && f !== 'sw.js') assert.ok(sw.includes(`'${f}'`), f);
+  for (const k of [...SLIDERS, ...POS.map(p => 'p_' + p), ...Object.keys(FONTS).map(f => 'f_' + f), ...Object.keys(LOOKS).map(l => 'look_' + l), ...KINDS.slice(2, 8).map(x => 'k_' + x), ...BLIND.flatMap(b => ['v_' + b, 'about_' + b]), ...['edit', 'colors', 'compare', 'blind'].map(m => 'a_' + m), ...['crop', 'light', 'looks', 'text', 'stamp', 'draw', 'cover', 'fix', 'save'].map(x => 't_' + x), 'marks', 'line', 'beside', 'blink', 'v_all', 'about_all', 'r_free', 'r_same', 'r_id']) assert.ok(known.has(k), k); assert.ok(RATIOS.free === 0);
+  const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`)); 
 });

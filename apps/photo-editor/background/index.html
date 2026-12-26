@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image Background Remover · SolversBoard Open</title>
+<title>Remove the background · Photo Editor · SolversBoard Open</title>
 <meta name="description" content="Cut out the subject of a photo and give it a new background">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="open.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
 <style>
- .sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
+ .sb-wrap{max-width:1180px}.sb-tools{--tools:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}
  #editor{display:grid;gap:20px}@media (min-width:940px){#editor{grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}#editor .cols{grid-template-columns:1fr}.tools{margin-top:0}}
  .stage{position:relative;display:grid;place-items:center;min-height:180px}
  #view{display:block;max-width:100%;border:1px solid var(--sb-border);border-radius:12px;touch-action:none;background:repeating-conic-gradient(#e9e4f5 0 25%,#fff 0 50%) 0 0/20px 20px}
@@ -35,7 +35,8 @@
 </style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Image Background Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Photo Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Photo Editor"><a href="../index.html">Edit</a><a href="index.html" aria-current="page">Remove background</a><a href="../resize/index.html">Resize many</a><a href="../clean/index.html">Hide and clean</a><a href="../index.html#colors">Colours</a><a href="../index.html#compare">Compare</a><a href="../index.html#blind">Colour-blind view</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
 

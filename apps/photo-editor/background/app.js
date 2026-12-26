@@ -1,7 +1,8 @@
 import { WORK_SIDE, fitPixels, centreGuess, buildMarks, holdMap, acceptChanges, tidy, looksRight, resizeMask, boxMean, toGray, edgeCoefficients, applyCutout, visibleBounds, blurBackdrop, coverRect, clampView, saveSize, formatBytes, outputName } from './logic.js';
 import { splitInBackground } from './engine.js';
-import { setEmpty, isEmpty, askFirst } from './empty.js';
-import { examplePhoto } from './example.js';
+import { setEmpty, isEmpty, askFirst } from '../empty.js';
+import { tools } from '../tools.js';
+import { examplePhoto } from '../example.js';
 
 const $ = id => document.getElementById(id);
 const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -292,8 +293,10 @@ function wire() {
   v.addEventListener('wheel', e => { if (!e.ctrlKey && st.view.zoom === 1 && e.deltaY > 0) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, at(e)); }, { passive: false });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
     navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; });   // shown once everything is saved
   }
 }
-if (typeof document !== 'undefined') wire();
+/** The cut-out goes along to the next tool. */
+const along = async () => { if (!st.cut || st.busy) return []; const c = finished('png'), b = c && encode(c, 'image/png'); return b ? [new File([b], outputName(st.name, 'png'), { type: 'image/png' })] : []; };
+if (typeof document !== 'undefined') { wire(); tools({ app: 'photo-editor', give: along, take: l => open(l[0]) }).then(() => { document.body.dataset.ready = 1; }); }

@@ -39,6 +39,11 @@ export function validate(value, sch, path = '$') {
   return errs;
 }
 
+/** Every page of an app: '' and the folders of its other tools. */
+export const pagesOf = m => ['', ...new Set((m.tools ?? []).map(t => t.path).filter(p => p && !p.startsWith('#')).map(p => p + '/'))];
+/** Tools with a page of their own on the website: they were apps before. */
+export const wereApps = (dir = APPS_DIR) => listApps(dir).flatMap(slug => { let m; try { m = JSON.parse(readFileSync(join(dir, slug, 'app.json'), 'utf8')); } catch { return []; } return (m.tools ?? []).filter(t => t.was).map(t => ({ ...t, app: slug, appName: m.name, m })); });
+
 export const REQUIRED_FILES = ['index.html', 'app.js', 'app.json', 'README.md', 'manifest.webmanifest', 'sw.js', 'open.css', 'app.test.mjs'];
 
 export function validateApp(dir, slug) {
@@ -50,6 +55,10 @@ export function validateApp(dir, slug) {
   try { m = JSON.parse(readFileSync(join(base, 'app.json'), 'utf8')); } catch (e) { return [...errs, `app.json is not valid JSON: ${e.message}`]; }
   errs.push(...validate(m, schema));
   if (m.slug !== slug) errs.push(`slug "${m.slug}" must equal folder name "${slug}"`);
+  // Several tools: each has its page, and everything is kept for offline use.
+  for (const p of pagesOf(m).slice(1)) for (const f of ['index.html', 'app.js']) if (!existsSync(join(base, p, f))) errs.push(`missing file: ${p}${f}`);
+  for (const t of m.tools ?? []) if (t.was && (!t.title || !t.tagline || !t.description)) errs.push(`tool "${t.name}" needs title, tagline and description`); else if (t.was && t.was !== slug && existsSync(join(dir, t.was))) errs.push(`${t.was} is still an app of its own`);
+  if (m.tools && existsSync(join(base, 'sw.js'))) { const sw = readFileSync(join(base, 'sw.js'), 'utf8'); for (const f of readdirSync(base, { recursive: true }).map(String).filter(f => /\.(html|js|css|webmanifest)$/.test(f) && f !== 'sw.js')) if (!sw.includes(`'${f}'`)) errs.push(`sw.js does not keep ${f}`); for (const p of pagesOf(m).slice(1)) if (!sw.includes(`'${p}'`)) errs.push(`sw.js does not keep ${p}`); }
   // Project rule: no AI. Apps are plain, functional software, so model files are refused.
   const all = readdirSync(base, { recursive: true }).map(String);
   for (const f of all.filter(n => /\.(onnx|ort|tflite|gguf|ggml|safetensors|pt|pth|pb|mlmodel)$/i.test(n))) errs.push(`${f}: AI model files are not allowed`);

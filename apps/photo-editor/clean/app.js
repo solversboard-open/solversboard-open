@@ -1,9 +1,10 @@
 import { readHidden, strip as withoutHidden, makeExif } from './meta.js';
 import { bounds, cellSize, coarse, hit, moved, sized, between, tellsDate, cleanNames } from './hide.js';
-import { makeZip } from './zip.js';
+import { makeZip } from '../zip.js';
 import { t } from './words.js';
-import { setEmpty, askFirst } from './empty.js';
-import { examplePhoto } from './example.js';
+import { setEmpty, askFirst } from '../empty.js';
+import { tools } from '../tools.js';
+import { examplePhoto } from '../example.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, canvas = (w, h) => make('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }), rest = () => new Promise(r => setTimeout(r)), pen = c => c.getContext('2d', { willReadFrequently: true });
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); if (e.matches('.icon')) e.title = e.ariaLabel; } $('draw').setAttribute('role', 'img');
@@ -15,7 +16,7 @@ const sizeText = n => (n < 1e6 ? `${Math.max(1, Math.round(n / 1000))} KB` : `${
 // A photo: { file, name, hidden, w, h, thumb, edits, past, next, saved }. The file itself is never changed.
 let photos = [], now = null, busy = false, halt = false, view = null; const EXT = { jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' }, TYPE = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
 async function picture(file) { const url = URL.createObjectURL(file); try { return await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('cannot open')); i.src = url; }); } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); } }
-function shrunk(i, most) { const w = i.naturalWidth, h = i.naturalHeight, k = Math.min(1, most / Math.max(w, h)), c = canvas(w * k, h * k), x = pen(c); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c; }
+function shrunk(i, most) { const w = i.naturalWidth, h = i.naturalHeight, k = Math.min(1, most / Math.max(w, h)), c = canvas(w * k, h * k), x = pen(c); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c; }
 async function addFiles(files) {
   const list = [...files].filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif|bmp|gif|avif)$/i.test(f.name)); if (busy) return; if (!list.length) { say(t('noPhotos')); return; } busy = true; lock(); const bad = [], heic = []; let first = null; $('busy').hidden = false;
   for (const [i, file] of list.entries()) { $('busy').textContent = t('reading', { n: i + 1, all: list.length }); await rest(); let kind = ''; try { const hidden = readHidden(await bytesOf(file)); kind = hidden.kind; const img = await picture(file); if (!img.naturalWidth) throw new Error('no size'); const p = { file, name: file.name, hidden, w: img.naturalWidth, h: img.naturalHeight, thumb: shrunk(img, 200).toDataURL('image/jpeg', 0.7), edits: [], past: [], next: [], saved: false }; photos.push(p); first ??= p; strip(); } catch (e) { console.warn(e?.message); (kind === 'heif' ? heic : bad).push(file.name); } }
@@ -95,4 +96,7 @@ const give = async files => (files.length === 1 ? download(files[0].name, new Bl
 let can = false; try { can = !!navigator.canShare?.({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] }); } catch { /* sharing is not available */ } $('share').hidden = !can; $('share').onclick = () => work([...photos], files => navigator.share({ files: files.map(f => new File([f.data], f.name, { type: f.type })) }));
 
 strip(); show();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }
+/** Clean photos go along; those that came from Edit and were not covered here do not go back there a second time. */
+const came = new Set(); async function along(to) { const out = [], l = photos.filter(p => to || p.edits.length || !came.has(p.file)); for (const [i, p] of l.entries()) { $('busy').hidden = false; $('busy').textContent = t('cleaning', { n: i + 1, all: l.length }); await rest(); try { const data = await cleaned(p), { ext } = outcome(p); out.push(new File([data], p.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: TYPE[ext] })); } catch (e) { console.warn(e?.message); } } $('busy').hidden = true; return out; }
+tools({ app: 'photo-editor', give: along, take: (l, from) => { if (!from) for (const f of l) came.add(f); return addFiles(l); } }).then(() => { document.body.dataset.ready = 1; });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('../sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }

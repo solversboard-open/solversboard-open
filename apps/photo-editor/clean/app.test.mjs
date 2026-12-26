@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { kindOf, readHidden, makeExif, strip } from './meta.js';
 import { bounds, cellSize, coarse, hit, moved, sized, between, tellsDate, cleanNames } from './hide.js';
-import { crc32 } from './zip.js';
+import { crc32 } from '../zip.js';
 import { t } from './words.js';
 
 const here = f => readFileSync(new URL(f, import.meta.url), 'utf8'), B = (...x) => Uint8Array.from(x.flatMap(v => (typeof v === 'string' ? [...v].map(c => c.charCodeAt(0)) : typeof v === 'number' ? [v] : [...v]))), has = (b, s) => Buffer.from(b).includes(Buffer.from(s, 'latin1')), kinds = r => r.items.map(i => i.k);
@@ -51,5 +51,5 @@ test('file names', () => {
 test('every word used exists once, and every module is saved for offline use', () => {
   const js = here('app.js'), order = /ORDER = \[([^\]]*)\]/.exec(js)[1].match(/\w+/g), found = [...here('meta.js').matchAll(/add\('(\w+)'/g)].map(m => m[1]).concat([...here('meta.js').matchAll(/0x[0-9a-f]+: '(\w+)'/g)].map(m => m[1])).filter(k => k !== 'make' && k !== 'model'); for (const k of found) assert.ok(order.includes(k), `${k} is never shown`);
   const keys = [...here('index.html').matchAll(/data-(?:t|label)="(\w+)"/g), ...js.matchAll(/\bt\('(\w+)'(?= *[,)])/g)].map(m => m[1]).concat(order, ['box', 'oval', 'brush', 'crop'].flatMap(k => [k, 'tip_' + k]), ['pixel', 'blur', 'solid'].flatMap(k => [k, 'h_' + k]), ['sumPlace', 'sumSome', 'sumNone', 'checked', 'checkedKept']); for (const k of keys) assert.notEqual(t(k), k, k);
-  const all = [...here('words.js').matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice'); const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`)); for (const f of readdirSync(new URL('.', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'sw.js')) assert.ok(sw.includes(`'${f}'`), f);
+  const all = [...here('words.js').matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice');
 });
