@@ -1,6 +1,7 @@
 // Made by scripts/sync-ui.mjs from every app.json: slug and name.
 export const APPS = [
   ["accounts-book","Accounts Book"],
+  ["arcade-game-maker","Arcade Game Maker"],
   ["attendance-register","Attendance Register"],
   ["audio-cutter","Audio Cutter and Joiner"],
   ["background-remover","Image Background Remover"],

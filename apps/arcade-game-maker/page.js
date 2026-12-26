@@ -1,0 +1,8 @@
+// The file for players: one web page with everything inside, which loads nothing.
+import { play, LOOK, WORDS } from './play.js';
+import { world } from './world.js';
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), safe = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'), code = f => f.toString().replace(/<\/script/gi, '<\\/script');
+export const wordsOf = t => Object.fromEntries(WORDS.map(k => [k, t(k, new Proxy({}, { get: (_, n) => `{${String(n)}}` }))]));
+export function playerFile(id, data, t, lang = 'en') {
+  return `<!doctype html>\n<html lang="${esc(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">\n<title>${esc(data.title)}</title>\n<style>body{margin:0;background:#fff;font:16px/1.5 system-ui,sans-serif}main{padding:10px}footer{max-width:760px;margin:16px auto 0;padding:10px;color:#5b5468;font-size:.85rem}${LOOK}</style>\n</head>\n<body>\n<main><div id="game" class="ag"></div></main>\n<footer>${esc(t('fileFoot'))}</footer>\n<script>\nconst world = ${code(world)};\nconst place = 'arcade-' + ${safe(id)};\n(${code(play)})(document.getElementById('game'), ${safe(data)}, ${safe(wordsOf(t))}, { world, load() { try { return JSON.parse(localStorage.getItem(place)) ?? {}; } catch { return {}; } }, save(s) { try { localStorage.setItem(place, JSON.stringify(s)); } catch { /* the game goes on without it */ } } });\n</script>\n</body>\n</html>\n`;
+}

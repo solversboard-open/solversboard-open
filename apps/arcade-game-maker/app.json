@@ -1,0 +1,23 @@
+{
+  "slug": "arcade-game-maker",
+  "name": "Arcade Game Maker",
+  "tagline": "Draw your own figures and levels, then play",
+  "description": "Make your own arcade game without programming: draw figures with 16 by 16 squares, build levels, choose what everything does, then play it. Jumping games, mazes seen from above, and running games, saved as one file that opens in any browser.",
+  "category": "games",
+  "tags": [
+    "game-maker",
+    "pixel-art",
+    "platformer",
+    "maze",
+    "levels",
+    "kids"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
