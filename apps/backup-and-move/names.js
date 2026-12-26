@@ -60,6 +60,7 @@ export const APPS = [
   ["photo-collage-maker","Photo Print and Collage Maker"],
   ["photo-editor","Photo Editor"],
   ["photo-privacy-cleaner","Photo Privacy Cleaner"],
+  ["photo-video-maker","Photo Video Maker"],
   ["poster-maker","Letterhead and Poster Maker"],
   ["practice-sheets","Practice Sheet and Graph Paper Maker"],
   ["price-calculator","Price and Profit Calculator"],
