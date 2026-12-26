@@ -1,0 +1,23 @@
+{
+  "slug": "story-game-maker",
+  "name": "Story Game Maker",
+  "tagline": "Stories where the reader decides what happens",
+  "description": "Write stories where the reader decides what happens next: pages with choices, pictures, things to collect, luck and several endings. The app tests every way through the story, and saves it as one file to read in any browser or as a printed book with numbers.",
+  "category": "games",
+  "tags": [
+    "story",
+    "interactive-fiction",
+    "choices",
+    "gamebook",
+    "writing",
+    "classroom"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

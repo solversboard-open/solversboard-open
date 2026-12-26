@@ -70,6 +70,7 @@ export const APPS = [
   ["song-presenter","Song and Slide Presenter"],
   ["speaking-board","Speaking Board and Reading Helper"],
   ["stock-book","Stock and Supplier Book"],
+  ["story-game-maker","Story Game Maker"],
   ["study-planner","Study and Exam Planner"],
   ["subtitle-maker","Subtitle Maker and Fixer"],
   ["survey-kit","Survey and Statistics Kit"],
