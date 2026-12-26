@@ -1,4 +1,5 @@
 // Small parts of a reference: names, days, pages, editions, capital letters.
+// Shared: edit only packages/cite/cite-parts.js.
 const ORG = /\b(organi[sz]ation|universit(y|ies)|college|ministry|bank|commission|government|department|association|institut(e|ion)|ltd|limited|inc|plc|corporation|company|nations|council|agency|office|bureau|group|committee|cent(re|er)|foundation|society|union|authority|federation|service|board|team|network|school|hospital|library|museum|press|programme|program|project|fund|trust|parliament|congress|senate|party|church|unicef|unesco|statistics|assembly|initiative|consortium|academy|forum)\b/i, SMALL = /^(van|von|der|den|de|du|da|dos|del|della|di|la|le|bin|ibn|al|el|ter|ten)$/i, AFTER = /^(jr|sr|ii|iii|iv)\.?$/i;
 /** One name: "Obi, Ada N.", "Ada N. Obi", or an organisation (also in quotes or braces). */
 export function person(s) {

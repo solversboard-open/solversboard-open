@@ -1,6 +1,6 @@
 // Compares the citations in a text with the list of references.
-import { people, when } from './parts.js';
-import { NUMBERED } from './style.js';
+import { people, when } from './cite-parts.js';
+import { NUMBERED } from './cite-style.js';
 const fold = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’'.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), YEAR = '((?:1[4-9]|20)\\d\\d(?:[a-z])?|n\\.d\\.(?:-[a-z])?|no date|in press|forthcoming)', NAME = "\\p{Lu}[\\p{L}’'‐-]+";
 const body = s => { const m = [...s.matchAll(/^\s*(?:\d+\.?\s*)?(references|reference list|bibliography|works cited|list of references)\s*:?\s*$/gim)].at(-1); return m && m.index > s.length * 0.2 ? s.slice(0, m.index) : s; };
 /** Citations with a year: [{ who, year, text }]. */

@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { person, people, typed, initials, when, range, shorten, edition, doi, headline, sentence, shortTitle } from './parts.js';
-import { STYLES, KINDS, reference, citation, arrange, plain } from './style.js';
-import { readBib, readRis, readPubmed, readEndnote, readCsl, readAny, readLine, latex, blank, toBib, toRis } from './read.js';
+import { person, people, typed, initials, when, range, shorten, edition, doi, headline, sentence, shortTitle } from './cite-parts.js';
+import { STYLES, KINDS, reference, citation, arrange, plain } from './cite-style.js';
+import { readBib, readRis, readPubmed, readEndnote, readCsl, readAny, readLine, latex, blank, toBib, toRis } from './cite-read.js';
 import { checkText, citedByYear } from './essay.js';
-import { newList, clean, lacks, alike, join, finished, together, listHtml, listText, listBlocks } from './logic.js';
+import { newList, clean, listHtml, listText, listBlocks } from './logic.js';
+import { lacks, alike, join, finished, together } from './cite-list.js';
 import { writeDocx, readDocx, plainText } from './docs.js';
 import { EXAMPLE } from './starters.js';
 import { t } from './words.js';

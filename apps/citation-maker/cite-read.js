@@ -1,5 +1,6 @@
 // References from other programs and from a paste, and back: BibTeX, RIS, PubMed, EndNote, CSL JSON, plain lines.
-import { people, typed, when, doi, range } from './parts.js';
+// Shared: edit only packages/cite/cite-read.js.
+import { people, typed, when, doi, range } from './cite-parts.js';
 export const FIELDS = ['authors', 'editors', 'date', 'title', 'inside', 'short', 'volume', 'issue', 'pages', 'edition', 'publisher', 'place', 'number', 'degree', 'doi', 'url', 'seen', 'keep', 'note'];
 const KIND = { article: 'article', book: 'book', booklet: 'book', manual: 'book', inbook: 'chapter', incollection: 'chapter', inproceedings: 'paper', conference: 'paper', proceedings: 'book', phdthesis: 'thesis', mastersthesis: 'thesis', thesis: 'thesis', techreport: 'report', report: 'report', misc: 'book', online: 'web', electronic: 'web', www: 'web', video: 'video', newspaper: 'news' };
 /** A reference with every field as text. */

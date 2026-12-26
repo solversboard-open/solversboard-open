@@ -1,5 +1,4 @@
 [
-  {"slug": "report-writer", "name": "Report and Project Writer", "tagline": "Long reports and school projects as Word or PDF", "category": "education"},
   {"slug": "photo-video-maker", "name": "Photo Video Maker", "tagline": "Photos, words and music become a video", "category": "video-processing"},
   {"slug": "notebook-journal", "name": "Notebook and Journal", "tagline": "Private notes, a daily journal and habits", "category": "productivity"},
   {"slug": "project-planner", "name": "Project Planner", "tagline": "Tasks, people, deadlines and a timeline", "category": "productivity"},

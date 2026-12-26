@@ -1,0 +1,20 @@
+{
+  "files": {
+    "serif-fonts.js": {
+      "name": "Tinos (selected letters)",
+      "version": "@expo-google-fonts/tinos 0.4.2",
+      "license": "OFL-1.1",
+      "source": "https://www.npmjs.com/package/@expo-google-fonts/tinos",
+      "sha256": "7adf98d4de240a8bd8d1b2bc96adfd8b575a1d19f09118e7040beac4183a0f7b",
+      "why": "PDFs must carry their own font. This one has exactly the widths of Times New Roman, which schools ask for, so the PDF and the Word file break at the same places"
+    },
+    "sans-fonts.js": {
+      "name": "Arimo (selected letters)",
+      "version": "@expo-google-fonts/arimo 0.4.3",
+      "license": "OFL-1.1",
+      "source": "https://www.npmjs.com/package/@expo-google-fonts/arimo",
+      "sha256": "a55ae90a36060198d49033ba76873986cae44cf41e959aeb104f0a423fda0d54",
+      "why": "PDFs must carry their own font. This one has exactly the widths of Arial, which schools ask for, so the PDF and the Word file break at the same places"
+    }
+  }
+}

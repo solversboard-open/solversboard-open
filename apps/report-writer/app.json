@@ -1,0 +1,24 @@
+{
+  "slug": "report-writer",
+  "name": "Report and Project Writer",
+  "tagline": "Long reports and school projects as Word or PDF",
+  "description": "Write a thesis, final year project or report: chapters, contents page, numbered tables and pictures, footnotes, citations and the list of references are done for you. Save as Word or PDF.",
+  "category": "education",
+  "tags": [
+    "report",
+    "thesis",
+    "project",
+    "references",
+    "table-of-contents",
+    "word",
+    "siwes"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

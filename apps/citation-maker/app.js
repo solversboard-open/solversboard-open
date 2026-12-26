@@ -1,7 +1,8 @@
 // The page: lists of sources, citations for the text, comparing a text with the list, and backups.
-import { STYLES, NUMBERED, KINDS, HAS, reference, citation, plain } from './style.js';
-import { newList, clean, lacks, alike, join, finished, together, html, listHtml, listText, listBlocks, TITLES, LISTS, MOST } from './logic.js';
-import { readAny, blank, toBib, toRis } from './read.js';
+import { STYLES, NUMBERED, KINDS, HAS, reference, citation, plain } from './cite-style.js';
+import { newList, clean, html, listHtml, listText, listBlocks, LISTS, MOST } from './logic.js';
+import { lacks, alike, join, finished, together, TITLES } from './cite-list.js';
+import { readAny, blank, toBib, toRis } from './cite-read.js';
 import { checkText } from './essay.js';
 import { EXAMPLE } from './starters.js';
 import { readDocx, writeDocx, plainText } from './docs.js';

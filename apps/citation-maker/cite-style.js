@@ -1,5 +1,6 @@
 // The rules of the styles. A reference comes out as pieces [{ text, i }], i: italic. The words in here (edited by, Retrieved …) belong to the English styles and are not translated.
-import { people, initials, when, monthName, range, several, shorten, edition, doi, headline, sentence, shortTitle } from './parts.js';
+// Shared: edit only packages/cite/cite-style.js.
+import { people, initials, when, monthName, range, several, shorten, edition, doi, headline, sentence, shortTitle } from './cite-parts.js';
 export const STYLES = ['apa', 'mla', 'notes', 'chicago', 'harvard', 'vancouver', 'ieee'];
 export const NUMBERED = ['vancouver', 'ieee'];
 export const KINDS = ['article', 'book', 'chapter', 'web', 'news', 'thesis', 'report', 'paper', 'video'];

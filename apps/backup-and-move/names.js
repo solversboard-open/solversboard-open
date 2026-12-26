@@ -67,6 +67,7 @@ export const APPS = [
   ["qr-code-maker","QR Code Maker and Scanner"],
   ["quiz-show-maker","Quiz Show Maker"],
   ["report-card-maker","School Report Card Maker"],
+  ["report-writer","Report and Project Writer"],
   ["sales-register","Sales Register"],
   ["savings-group-manager","Savings Group Manager"],
   ["school-timetable-maker","School Timetable Maker"],
