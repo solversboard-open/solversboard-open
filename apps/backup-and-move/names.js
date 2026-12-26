@@ -51,6 +51,7 @@ export const APPS = [
   ["menu-maker","Menu and Catalogue Maker"],
   ["name-picker","Name Picker, Groups and Scoreboard"],
   ["noise-remover","Audio and Video Background Noise Remover"],
+  ["notebook-journal","Notebook and Journal"],
   ["one-page-website-maker","One-Page Website Maker"],
   ["party-games","Party Games"],
   ["passport-photo-generator","Passport Photo Generator"],

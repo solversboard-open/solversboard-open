@@ -4,7 +4,7 @@ export const OWN = 'sb-open-backup-and-move';
 /** Storage names that don't follow the rule "sb-open-" and the name of the app's folder. */
 const ODD = { 'sb-practice-sheets': 'practice-sheets', 'sb-open-savings-group': 'savings-group-manager' };
 /** Apps that hold one piece of work, or one book in a single text: two copies can't be joined, only one of them can stay. */
-export const WHOLE = new Set(['cycle-calendar', 'audio-cutter', 'document-scanner', 'photo-collage-maker', 'photo-editor', 'list-cleaner', 'pdf-form-filler', 'text-tools', 'practice-sheets', 'photo-privacy-cleaner']);
+export const WHOLE = new Set(['notebook-journal', 'cycle-calendar', 'audio-cutter', 'document-scanner', 'photo-collage-maker', 'photo-editor', 'list-cleaner', 'pdf-form-filler', 'text-tools', 'practice-sheets', 'photo-privacy-cleaner']);
 /** About how many letters the browser keeps in its small store for all apps together. Large records and pictures go to another, much larger one. */
 export const ROOM = 5000000;
 const SLUGS = APPS.map(a => a[0]).sort((a, b) => b.length - a.length), names = new Map(APPS);
