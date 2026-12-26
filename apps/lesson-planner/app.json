@@ -1,0 +1,26 @@
+{
+  "slug": "lesson-planner",
+  "name": "Lesson Plan and Scheme Maker",
+  "tagline": "Schemes of work and lesson notes you can use again",
+  "description": "For teachers: type your scheme of work or read it from Word, Excel or a paste, then make a lesson note for every week with your own headings. See what to teach this week, tick what was taught, and copy everything to another class or term with new dates. Print or save as PDF or Word. It does not write lessons for you and has no curriculum inside.",
+  "category": "education",
+  "tags": [
+    "lesson-plan",
+    "lesson-notes",
+    "scheme-of-work",
+    "teachers",
+    "school",
+    "curriculum",
+    "word",
+    "pdf",
+    "5e"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}

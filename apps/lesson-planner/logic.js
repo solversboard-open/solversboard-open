@@ -1,0 +1,94 @@
+// Schemes of work and lesson notes as plain records, dates of weeks, copying to other classes and terms, reading old schemes and notes. No page here.
+export const MOST = 6000;
+export const WEEKS = ['teach', 'revision', 'exam', 'break'];
+export const KINDS = ['text', 'list', 'steps'];
+export const STATES = ['draft', 'ready', 'taught'];
+const ID = /^[\w-]{1,60}$/, DAY = /^(19|2[01])\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, str = (v, n = 200) => (typeof v === 'string' ? v : '').replace(/\r\n?/g, '\n').slice(0, n), day = v => (DAY.test(v) ? v : ''), id = v => (ID.test(v ?? '') ? v : ''), one = (v, l) => (l.includes(v) ? v : l[0]), arr = (v, n) => (Array.isArray(v) ? v.slice(0, n) : []);
+export const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
+export const between = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+const step = s => ({ name: str(s?.name), mins: Number.isInteger(s?.mins) && s.mins > 0 && s.mins < 1000 ? s.mins : 0, me: str(s?.me, 6000), they: str(s?.they, 6000) });
+const part = p => ({ name: str(p?.name, 120), kind: one(p?.kind, KINDS), text: str(p?.text, 20000), steps: arr(p?.steps, 60).map(step) }), facts = l => arr(l, 20).map(f => ({ name: str(f?.name, 80), value: str(f?.value, 500) })).filter(f => f.name.trim());
+const SHAPES = {
+  me: r => ({ school: str(r.school), teacher: str(r.teacher), layout: str(r.layout, 60) || 'full', paper: one(r.paper, ['a4', 'letter']), sign: r.sign !== false, mins: Math.min(600, Math.max(1, Math.round(+r.mins) || 40)) }),
+  layout: r => ({ name: str(r.name, 120), facts: facts(r.facts).map(f => ({ ...f, value: '' })), parts: arr(r.parts, 40).map(p => ({ name: str(p?.name, 120), kind: one(p?.kind, KINDS) })) }),
+  scheme: r => ({ subject: str(r.subject, 120), klass: str(r.klass, 120), term: str(r.term, 80), year: str(r.year, 40), start: day(r.start), note: str(r.note, 4000), cols: arr(r.cols, 10).map(c => str(c, 80)), weeks: arr(r.weeks, 60).map((w, i) => ({ id: id(w?.id) || 'w' + i, kind: one(w?.kind, WEEKS), cells: arr(w?.cells, 10).map(c => str(c, 8000)), done: day(w?.done) })), gone: !!r.gone }),
+  note: r => ({ scheme: id(r.scheme), week: id(r.week), subject: str(r.subject, 120), klass: str(r.klass, 120), topic: str(r.topic, 300), day: day(r.day), time: /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) ? r.time : '', mins: Number.isInteger(r.mins) && r.mins > 0 && r.mins <= 1000 ? r.mins : 0, facts: facts(r.facts), parts: arr(r.parts, 40).map(part), pics: arr(r.pics, 4).filter(p => id(p)), state: one(r.state, STATES), after: str(r.after, 6000), last: str(r.last, 6000) }),
+};
+/** A checked record, or null. */
+export function clean(r) { if (!r || typeof r !== 'object' || !id(r.id) || !Object.hasOwn(SHAPES, r.type)) return null; const x = { id: r.id, type: r.type, ...SHAPES[r.type](r), changed: Number.isFinite(r.changed) ? r.changed : 0 }; if (x.type === 'scheme') { if (!x.subject.trim()) return null; if (!x.cols.length) x.cols = ['Topic']; for (const w of x.weeks) w.cells = x.cols.map((_, i) => w.cells[i] ?? ''); if (new Set(x.weeks.map(w => w.id)).size !== x.weeks.length) x.weeks.forEach((w, i) => { w.id = 'w' + i; }); } return x; }
+
+/* ---------- weeks ---------- */
+export const weekDay = (s, i) => (s.start ? addDays(s.start, i * 7) : '');
+/** Which week of a scheme a day falls into, -1 when none. */
+export const weekAt = (s, d) => { if (!s.start) return -1; const n = Math.floor(between(s.start, d) / 7); return n >= 0 && n < s.weeks.length ? n : -1; };
+export const mondayOf = d => addDays(d, -((new Date(Date.parse(d)).getUTCDay() + 6) % 7));
+/** How far a class is: weeks taught, weeks to teach, and weeks that are over but not ticked. */
+export function progress(s, today) { const t = s.weeks.map((w, i) => ({ w, i })).filter(x => x.w.kind === 'teach'); return { all: t.length, done: t.filter(x => x.w.done).length, late: s.start ? t.filter(x => !x.w.done && addDays(weekDay(s, x.i), 5) <= today) : [] }; }
+/** Puts a week in (or takes one out with week = null) and moves the days of the lessons that come after it. Returns the changed scheme and notes. */
+export function shiftWeeks(s, notes, at, week) { const gone = week ? null : s.weeks[at], weeks = [...s.weeks]; if (week) weeks.splice(at, 0, week); else weeks.splice(at, 1); const later = new Set(s.weeks.slice(week ? at : at + 1).map(w => w.id)); return { scheme: { ...s, weeks }, notes: notes.filter(n => n.scheme === s.id && (n.week === gone?.id || (later.has(n.week) && n.day && n.state !== 'taught'))).map(n => (n.week === gone?.id ? { ...n, week: '' } : { ...n, day: addDays(n.day, week ? 7 : -7) })) }; }
+
+/* ---------- making and copying ---------- */
+/** Headings that mean the same, so that a week of the scheme fills the lesson. */
+const SAME = [['goal', /objective|outcome|able to|learn(ing)? (goal|intention|target)|\baims?\b|competenc/i], ['stuff', /material|resource|apparatus|teaching aid|equipment|tools?\b|reference/i], ['check', /evaluat|assess|check|exit|questions/i], ['home', /home ?work|assignment|homework/i], ['work', /activit|method|strateg|procedure|main|explore|steps/i], ['what', /content|sub-?topics?|explain|details|theme|key (points|ideas)/i], ['words', /key ?words|vocabulary|words/i]];
+export const meaning = name => SAME.find(([, re]) => re.test(name))?.[0] ?? '';
+export const isTopic = name => /topic|theme|unit|chapter|lesson/i.test(name) && !/sub/i.test(name);
+export const emptyPart = p => ({ name: p.name, kind: p.kind, text: '', steps: p.kind === 'steps' ? [step({}), step({}), step({})] : [] });
+/** A new lesson from a layout, filled with what the week of a scheme already says. */
+export function newNote(id, layout, { scheme, week, mins = 40, ...more } = {}) {
+  const w = scheme?.weeks.find(x => x.id === week), parts = layout.parts.map(emptyPart), left = []; let topic = '';
+  if (w) scheme.cols.forEach((c, i) => { const text = w.cells[i].trim(); if (!text) return; if (i === 0) { topic = text.split('\n')[0]; const rest = text.split('\n').slice(1).join('\n').trim(); if (rest) left.push(['what', rest, c]); return; } left.push([meaning(c), text, c]); });
+  for (const [m, text, name] of left) { const p = m && parts.find(q => meaning(q.name) === m && q.kind !== 'steps' && !q.text), s = m === 'work' && parts.find(q => q.kind === 'steps' && !q.steps.some(x => x.they)); if (p) p.text = text; else if (s) { const l = text.split('\n').filter(x => x.trim()); s.steps = l.map(x => step({ they: bare(x) })); while (s.steps.length < 3) s.steps.push(step({})); } else parts.push({ name, kind: 'text', text, steps: [] }); }
+  return clean({ id, type: 'note', scheme: scheme?.id, week: w?.id, subject: scheme?.subject, klass: scheme?.klass, topic, day: w && scheme.start ? weekDay(scheme, scheme.weeks.indexOf(w)) : '', mins, facts: layout.facts.map(f => ({ ...f, value: '' })), parts, ...more });
+}
+/** The same lesson again, for another class or day. How it went the last time comes along as a reminder. */
+export const copyNote = (n, id, more = {}) => ({ ...structuredClone(n), id, state: n.state === 'draft' ? 'draft' : 'ready', after: '', last: n.after || n.last, day: '', time: '', scheme: '', week: '', ...more });
+/** A scheme for another class or term, with its lessons when notes are given. make() gives new ids. */
+export function copyScheme(s, notes, make, more) { const at = make(), by = new Map(s.weeks.map(w => [w.id, make()])), c = { ...structuredClone(s), id: at, gone: false, ...more, weeks: s.weeks.map(w => ({ ...structuredClone(w), id: by.get(w.id), done: '' })) }, move = s.start && c.start ? between(s.start, c.start) : null; return [c, ...notes.filter(n => n.scheme === s.id).map(n => copyNote(n, make(), { scheme: at, week: by.get(n.week) ?? '', subject: c.subject, klass: c.klass, day: n.day && move !== null ? addDays(n.day, move) : '', time: n.time }))]; }
+
+/* ---------- what is still missing ---------- */
+const VAGUE = /^(?:to )?(?:know|understand|learn|appreciate|be aware|be familiar|grasp|realise|realize)\b/i, filled = p => (p.kind === 'steps' ? p.steps.some(s => s.name.trim() || s.me.trim() || s.they.trim()) : !!p.text.trim());
+export const minutes = n => n.parts.reduce((a, p) => a + (p.kind === 'steps' ? p.steps.reduce((b, s) => b + s.mins, 0) : 0), 0);
+/** Things worth a look: [key, values]. */
+export function lacks(n) { const out = [], empty = n.parts.filter(p => p.name && !filled(p)).map(p => p.name), sum = minutes(n); if (!n.topic.trim()) out.push(['c_topic', {}]); if (empty.length) out.push(['c_empty', { names: empty.join(', ') }]); if (sum && n.mins && sum !== n.mins) out.push([sum > n.mins ? 'c_long' : 'c_short', { sum, mins: n.mins }]); for (const p of n.parts) if (meaning(p.name) === 'goal') for (const l of p.text.split('\n')) { const s = bare(l).replace(/^.*?\b(?:able to|learners? (?:can|will)|students? (?:can|will)|pupils? (?:can|will))\s*:?\s*/i, ''), m = VAGUE.exec(s); if (m) { out.push(['c_vague', { word: m[0].replace(/^to /i, '').toLowerCase() }]); break; } } return out; }
+
+/* ---------- typed words to blocks ---------- */
+const MARK = /^(\s*)(?:([-*•–▪●○✓])|(\d{1,3}|[a-zA-Z]|[ivx]{1,5})[.)])\s+/;
+export const bare = l => l.replace(MARK, '').trim();
+/** Lines that begin with - or 1. become lists; in a list part every line is one. */
+export function toBlocks(text, list = false) { const out = []; let open = false; for (const raw of text.split('\n')) { const l = raw.trimEnd(); if (!l.trim()) { open = false; continue; } const m = MARK.exec(l), word = m && !m[2] && !/^\d/.test(m[3]) && !list; if (m && !word) { out.push({ t: 'li', level: Math.min(3, Math.floor(m[1].replace(/\t/g, '  ').length / 2)), ordered: !m[2], c: [{ text: l.slice(m[0].length) }] }); open = false; } else if (list) out.push({ t: 'li', level: 0, ordered: false, c: [{ text: l.trim() }] }); else if (open) out.at(-1).c.push({ br: true }, { text: l.trim() }); else { out.push({ t: 'p', c: [{ text: l.trim() }] }); open = true; } } return out; }
+
+/* ---------- reading a scheme ---------- */
+const NUM = /^(?:weeks?|wks?|wk)?\.?\s*(\d{1,2})(?:\s*(?:-|–|—|&|and|to|,)\s*(\d{1,2}))?(?!\d)/i, HOLD = /\b(?:mid-?\s?term|half-?\s?term|break|holidays?|vacation)\b/i, EXAM = /\b(?:exam(?:ination)?s?|end of term tests?)\b/i, REV = /^\W*(?:general )?revision\b/i;
+const kindOf = s => { const l = s.split('\n')[0].trim(); if (l.length > 60) return 'teach'; if (EXAM.test(l) && !/how to/i.test(l)) return REV.test(l) ? 'revision' : 'exam'; if (REV.test(l)) return 'revision'; return HOLD.test(l) ? 'break' : 'teach'; };
+const spread = (m, cells) => { const a = +m[1], b = m[2] && +m[2] > a && +m[2] - a < 8 ? +m[2] : a; return Array.from({ length: b - a + 1 }, (_, i) => ({ n: a + i, cells: [...cells] })); }, finish = (cols, list, make) => { const by = new Map(); for (const w of list) { const old = by.get(w.n); if (old) w.cells.forEach((c, i) => { if (c && !old.cells[i].includes(c)) old.cells[i] = old.cells[i] ? `${old.cells[i]}\n${c}` : c; }); else by.set(w.n, w); } const all = [...by.values()].filter(w => w.cells.some(c => c)).sort((a, b) => a.n - b.n); if (!all.length) return null; const last = Math.min(60, all.at(-1).n), weeks = []; for (let n = Math.min(all[0].n, 1); n <= last; n++) { const w = by.get(n); weeks.push({ id: make(), kind: w ? kindOf(w.cells[0]) : 'teach', cells: w?.cells ?? cols.map(() => ''), done: '' }); } return { cols, weeks }; };
+/** A table: a line with column names (one of them a topic), then a line for every week. null when it is no scheme. */
+export function readTable(rows, make) {
+  const text = rows.map(r => r.map(c => String(c ?? '').replace(/\r\n?/g, '\n').trim())), at = text.slice(0, 15).findIndex(r => r.filter(Boolean).length > 1 && r.some(c => c.length < 40 && isTopic(c)) && r.every(c => c.length < 90)); if (at < 0) return null; const head = text[at], topic = head.findIndex(c => c.length < 40 && isTopic(c)), week = head.findIndex((c, i) => i !== topic && /^(?:weeks?|wks?|s\/?n|no\.?|#|period)\b/i.test(c)), keep = head.map((c, i) => i).filter(i => i !== topic && i !== week && head[i] && !/^dates?$/i.test(head[i])).slice(0, 9), cols = [head[topic], ...keep.map(i => head[i])].map(c => c.replace(/\s+/g, ' ')).map(c => (c === c.toUpperCase() ? c[0] + c.slice(1).toLowerCase() : c)), list = []; let n = 0;
+  for (const r of text.slice(at + 1)) { const cells = [topic, ...keep].map(i => r[i] ?? ''), m = week >= 0 ? NUM.exec(r[week]) : null; if (!cells.some(Boolean)) { const only = r.filter(Boolean); if (only.length === 1 && m === null) continue; if (!only.length) continue; } if (m) { list.push(...spread(m, cells)); n = list.at(-1).n; } else if (week >= 0 && n && !r[week]) list.push({ n, cells }); else if (week < 0) list.push({ n: ++n, cells }); } return finish(cols, list, make);
+}
+/** Typed lines: "Week 1: Fractions", the lines under it are its content; "Objectives: …" goes into a column of its own. */
+export function readLines(text, make, contentName) {
+  const cols = ['Topic'], list = [], col = name => { const i = cols.findIndex(c => c.toLowerCase() === name.toLowerCase()); if (i >= 0) return i; if (cols.length > 9) return 1; return cols.push(name) - 1; }, all = text.replace(/\r\n?/g, '\n').split('\n'), weeks = all.filter(l => /^\s*(?:weeks?|wks?)\.?\s*\d/i.test(l)).length > 1; let at = null, on = 0;
+  for (const raw of all) { const l = raw.trim(); if (!l) continue; const m = weeks ? /^(?:weeks?|wks?)/i.test(l) && NUM.exec(l) : /^\d{1,2}\s*(?:[-–&]\s*\d{1,2}\s*)?[.):\t]/.test(l) && !/^\s/.test(raw) && NUM.exec(l); if (m) { const rest = l.slice(m[0].length).replace(/^[\s.):\-–—]+/, ''); at = spread(m, [rest]); list.push(...at); on = rest ? -1 : 0; continue; } if (!at) continue; const lab = /^([A-Z][\w /&'-]{2,40}):\s*(.*)$/.exec(l), i = lab ? (isTopic(lab[1]) ? 0 : col(lab[1].trim())) : on < 0 ? col(contentName) : on, s = lab ? lab[2] : l; on = i || -1; if (s) for (const w of at) { while (w.cells.length <= i) w.cells.push(''); w.cells[i] = w.cells[i] ? `${w.cells[i]}\n${s}` : s; } }
+  if (!list.length) { const l = all.filter(x => x.trim()); if (l.length > 1 && l.length <= 45 && l.every(x => x.trim().length <= 120)) list.push(...l.map((x, i) => ({ n: i + 1, cells: [bare(x)] }))); } for (const w of list) while (w.cells.length < cols.length) w.cells.push(''); return finish(cols, list, make);
+}
+const words = c => c.map(x => (x.br ? '\n' : x.text ?? '')).join('').trim();
+/** Blocks of a Word file (docs.js): the largest table that is a scheme, otherwise the lines. Tables that go on in a second one are joined. */
+export function readScheme(blocks, make, contentName) { const tables = blocks.filter(b => b.t === 'table').map(b => b.rows.map(r => r.map(words))); let best = null; tables.forEach((t, i) => { const more = [...t]; for (const u of tables.slice(i + 1)) if (u[0]?.length === t[0]?.length) more.push(...(u[0].join() === t[0].join() ? u.slice(1) : u)); const r = readTable(more, make); if (r && r.weeks.length > (best?.weeks.length ?? 0)) best = r; }); return best ?? readLines(blocks.filter(b => b.c).map(b => words(b.c)).join('\n'), make, contentName); }
+
+/* ---------- reading an old lesson note ---------- */
+const FIELD = { subject: /^subjects?$/i, klass: /^(?:class|grade|form|year|level)$/i, topic: /^(?:topic|title|lesson|lesson topic|lesson title)$/i, mins: /^(?:duration|time|length|lesson length)$/i, day: /^date$/i };
+/** Turns a written lesson into fields and headed parts. blocks as in docs.js. */
+export function readNote(blocks) {
+  const n = { subject: '', klass: '', topic: '', mins: 0, facts: [], parts: [] }, flat = []; let now = null;
+  for (const b of blocks) { if (b.t === 'table') { const rows = b.rows.map(r => r.map(words)); if (rows.length && rows.every(r => r.length === 2 || r.length === 4) && rows.every(r => r[0].length < 40) && !/step|time/i.test(rows[0][0])) for (const r of rows) for (let i = 0; i < r.length; i += 2) { if (r[i] && !/_{5}/.test(r[i])) flat.push({ pair: [r[i].replace(/\s*:$/, ''), r[i + 1]] }); } else flat.push({ rows }); } else if (b.c) for (const l of (() => { const lines = [[]]; for (const x of b.c) if (x.br) lines.push([]); else if (x.text) lines.at(-1).push(x); return lines; })()) { const s = l.map(x => x.text).join('').trim(); if (s && !/^_{5}/.test(s)) flat.push({ s, head: b.t === 'h' ? b.level : 0, bold: l.every(x => x.b || !x.text.trim()), li: b.t === 'li' ? (b.ordered ? '1. ' : '- ') : '' }); } }
+  const put = (name, value) => { for (const [k, re] of Object.entries(FIELD)) if (re.test(name) && !n[k]) { if (k === 'mins') { const m = /(\d{1,3})\s*(?:min|m\b)/i.exec(value); if (!m) break; n.mins = +m[1]; } else if (k === 'day') break; else n[k] = value; return; } if (value) n.facts.push({ name, value }); };
+  for (const [i, x] of flat.entries()) {
+    if (x.rows) { const [h, ...r] = x.rows, find = re => h.findIndex(c => re.test(c)), a = find(/step|stage|phase|part/i), t = find(/time|min|duration/i), me = find(/teacher/i), they = find(/learner|student|pupil|child/i); if (r.length && (me >= 0 || they >= 0)) { n.parts.push(now = { name: now && !now.text ? n.parts.pop().name : 'Lesson steps', kind: 'steps', text: '', steps: r.map(c => step({ name: c[a] ?? '', mins: parseInt(c[t], 10) || 0, me: c[me] ?? '', they: c[they] ?? '' })) }); now = null; } else { now ??= n.parts[n.parts.push({ name: '', kind: 'text', text: '', steps: [] }) - 1]; now.text += (now.text ? '\n' : '') + x.rows.map(c => c.filter(Boolean).join(' | ')).join('\n'); } continue; }
+    if (x.pair) { put(...x.pair); continue; } const m = /^([\p{Lu}][^:.?!]{1,60}?)\s*:\s*(.*)$/u.exec(x.s), known = m && Object.values(FIELD).some(re => re.test(m[1].trim())), caps = x.s.length < 60 && x.s === x.s.toUpperCase() && /\p{L}{3}/u.test(x.s); if (!now && x.head === 1 && !n.topic && i < 3 && !m) { n.topic = x.s.replace(/^lesson (?:note|plan)s?\s*(?:on|:|-)?\s*/i, ''); continue; }
+    if (m && (known || (!now && !x.head && m[2] && m[2].length < 90 && !meaning(m[1])))) { put(m[1].trim(), m[2].trim()); continue; } const isHead = !x.li && x.s.length < 90 && (x.head || caps || (x.bold && x.s.length < 60) || (m && (meaning(m[1]) || !m[2] || /^(?:step|introduction|presentation|conclusion|summary|previous|entry|starter|plenary)/i.test(m[1]))));
+    if (isHead) { const name = (m ? m[1] : x.s).trim(); n.parts.push(now = { name: name === name.toUpperCase() ? name[0] + name.slice(1).toLowerCase() : name, kind: 'text', text: m?.[2] ?? '', steps: [] }); } else { now ??= n.parts[n.parts.push({ name: '', kind: 'text', text: '', steps: [] }) - 1]; now.text += (now.text ? '\n' : '') + x.li + x.s; }
+  }
+  // Words above the first heading, such as the school, go to the end.
+  n.facts = n.facts.slice(0, 20); if (n.parts.length > 1 && !n.parts[0].name) n.parts.push(n.parts.shift()); for (const p of n.parts) if (!p.name) p.name = 'Notes'; return n.parts.length || n.topic ? n : null;
+}

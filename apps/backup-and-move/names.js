@@ -35,6 +35,7 @@ export const APPS = [
   ["job-application-tracker","Job Application Tracker"],
   ["kitchen-planner","Kitchen Planner"],
   ["label-maker","Label and Envelope Maker"],
+  ["lesson-planner","Lesson Plan and Scheme Maker"],
   ["list-cleaner","List and Spreadsheet Cleaner"],
   ["loan-calculator","Loan, Rent and Salary Calculator"],
   ["meeting-minutes-maker","Meeting Minutes Maker"],
