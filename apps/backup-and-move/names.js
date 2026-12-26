@@ -49,6 +49,7 @@ export const APPS = [
   ["loan-calculator","Loan, Rent and Salary Calculator"],
   ["maths-kit","Maths Kit"],
   ["meeting-minutes-maker","Meeting Minutes Maker"],
+  ["members-book","Members Book"],
   ["menu-maker","Menu and Catalogue Maker"],
   ["name-picker","Name Picker, Groups and Scoreboard"],
   ["noise-remover","Audio and Video Background Noise Remover"],

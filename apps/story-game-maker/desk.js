@@ -37,7 +37,7 @@ export function page(t) {
   for (const e of all('[data-t]')) e.textContent = t(e.dataset.t); for (const e of all('[data-label]')) e.ariaLabel = t(e.dataset.label); for (const e of all('[data-hint]')) e.placeholder = t(e.dataset.hint);
   /** A short message at the bottom; undo puts the last change back. */
   function say(text, undo) {
-    const box = $('toast'); (($('d').open && $('d')) || document.body).append(box); box.hidden = false; box.firstElementChild.textContent = text; box.lastElementChild.hidden = !undo;
+    const box = $('toast'); (($('d').open && $('d')) || document.body).append(box); Object.assign(box.style, $('d').open ? { top: '8px', bottom: 'auto' } : { top: '', bottom: '' }); box.hidden = false; box.firstElementChild.textContent = text; box.lastElementChild.hidden = !undo;
     box.lastElementChild.onclick = () => { box.hidden = true; undo?.(); }; clearTimeout(hide); hide = setTimeout(() => { box.hidden = true; }, undo ? 9000 : 5000);
   }
   function give(name, blob) { const url = URL.createObjectURL(blob), a = make('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); say(t('savedAs', { name })); }
@@ -67,7 +67,7 @@ export function page(t) {
     $('d-form').onsubmit = async e => { e.preventDefault(); if (await done()) $('d').close(); }; $('d-again').onclick = async () => { const v = values(); if (await done()) again(v); }; $('d-drop').onclick = () => { $('d').close(); drop(); };
     $('d-body').oninput = () => { $('d-bad').textContent = ''; shape?.(inputs, values()); }; shape?.(inputs, values()); if (!$('d').open) $('d').showModal(); $('d').querySelector('.inner').scrollTop = 0; return inputs;
   }
-  $('d-close').onclick = () => $('d').close(); $('d').addEventListener('close', () => document.body.append($('toast')));     // a message shown over the dialog stays after it
+  $('d-close').onclick = () => $('d').close(); $('d').addEventListener('close', () => { document.body.append($('toast')); Object.assign($('toast').style, { top: '', bottom: '' }); });     // a message shown over the dialog, above so that it hides no buttons, stays after it
   /** Tabs from the keys of `parts` (each draws its tab). Elements with data-in belong to one or several tabs. */
   function tabs(parts, { start, shown = () => true } = {}) {
     let now = start ?? Object.keys(parts)[0]; $('tabs').replaceChildren(...Object.keys(parts).map(k => { const b = make('button', { type: 'button', className: 'chip', textContent: t('tab_' + k), onclick: () => go(k) }); b.dataset.v = k; return b; }));
