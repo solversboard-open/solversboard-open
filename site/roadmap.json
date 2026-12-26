@@ -1,5 +1,4 @@
 [
-  {"slug": "farm-record-book", "name": "Farm Record Book", "tagline": "Crops, animals, costs, harvests and profit", "category": "business"},
   {"slug": "equipment-register", "name": "Belongings and Equipment Register", "tagline": "What you own, where it is and who borrowed it", "category": "everyday-utilities"},
   {"slug": "cycle-calendar", "name": "Cycle and Pregnancy Calendar", "tagline": "A private calendar that stays on your device", "category": "everyday-utilities"},
   {"slug": "name-picker", "name": "Name Picker, Groups and Scoreboard", "tagline": "Fair picks, balanced groups, prize draws and scores", "category": "everyday-utilities"}

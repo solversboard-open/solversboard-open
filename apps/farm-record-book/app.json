@@ -1,0 +1,25 @@
+{
+  "slug": "farm-record-book",
+  "name": "Farm Record Book",
+  "tagline": "Crops, animals, costs, harvests and profit",
+  "description": "Write down what you buy, sell, harvest and do on your farm, and see what every crop and every herd brings in. With animals that are born and die, eggs and milk a day, treatments with their waiting time, a store that counts itself, tasks, and reports as PDF and Excel. Works without internet.",
+  "category": "business",
+  "tags": [
+    "farm",
+    "crops",
+    "livestock",
+    "poultry",
+    "harvest",
+    "records",
+    "profit",
+    "agriculture"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
