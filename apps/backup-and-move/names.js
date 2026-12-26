@@ -45,6 +45,7 @@ export const APPS = [
   ["job-application-tracker","Job Application Tracker"],
   ["kitchen-planner","Kitchen Planner"],
   ["label-maker","Label and Envelope Maker"],
+  ["language-keyboard","Language Keyboard"],
   ["lesson-planner","Lesson Plan and Scheme Maker"],
   ["library-book","Library Book"],
   ["list-cleaner","List and Spreadsheet Cleaner"],

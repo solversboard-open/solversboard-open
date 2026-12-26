@@ -1,6 +1,6 @@
 # App plan
 
-Status: **waves 1 to 9 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. Wave 8 (71 to 80, games) is finished too: all 80 apps are built. Wave 9 (81 to 90) is finished too: all 90 apps are built. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
+Status: **waves 1 to 9 approved by the owner**, built in this order. Apps 1 to 30 are built: wave 3 is finished. Wave 4 (31 to 40) is finished too: all 40 apps are built. Wave 5 (41 to 50) is finished. Wave 6 (51 to 60) is finished too: all 60 apps are built. Wave 7 (61 to 70) is finished too: all 70 apps are built. Wave 8 (71 to 80, games) is finished too: all 80 apps are built. Wave 9 (81 to 90) is finished too: all 90 apps are built. The owner then asked for two more: Language Keyboard (91) is built, Music Practice Kit (92) is next. Made from the owner's two idea lists (20 and 100 ideas) plus six extra ideas.
 
 ## Rules for choosing
 
@@ -164,7 +164,6 @@ All are extra ideas, asked for by the owner. No online play (no server), no AI m
 | # | App | Ideas it covers | What it does | Effort | Shared parts |
 |---|---|---|---|---|---|
 | 91 | **World Meeting Planner** | 046 International Meeting Planner, 049 Jet Lag Schedule Visualizer | Overlapping working hours and time differences. | S | - |
-| 92 | **Language Keyboard** | 086 Multilingual Virtual Keyboard | Types letters your keyboard lacks, starting with a few languages. | M | - |
 | 93 | **Music Practice Kit** | extra idea | Tuner, metronome, and songs with chords moved to another key. | S | - |
 | 94 | **Queue Numbers** | 079 Customer Queue Manager | Numbers and a display on one device. | S | - |
 | 95 | **Clothing Size Converter** | 043 International Clothing Size Converter | Sizes differ by brand, so results are only a guide. | S | - |
