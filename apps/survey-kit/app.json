@@ -1,0 +1,25 @@
+{
+  "slug": "survey-kit",
+  "name": "Survey and Statistics Kit",
+  "tagline": "Questionnaires, tables, charts and tests in plain words",
+  "description": "Make a questionnaire and collect answers on one device, on paper, or with a form file that people send back by message. Or open answers from Excel or Google Forms. Get tables, charts, averages and the usual tests (t-test, chi-square, ANOVA, correlation, Cronbach's alpha) in plain words, as PDF or Word. Not an online survey: there is no server.",
+  "category": "data-science",
+  "tags": [
+    "survey",
+    "questionnaire",
+    "statistics",
+    "research",
+    "t-test",
+    "chi-square",
+    "sample-size",
+    "charts"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
