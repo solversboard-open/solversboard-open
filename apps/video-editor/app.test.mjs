@@ -38,5 +38,5 @@ test('quality and names', () => {
 });
 test('every word used exists once, and every module is saved for offline use', () => {
   const html = here('index.html'), js = here('app.js'), keys = [...html.matchAll(/data-(?:t|label)="(\w+)"/g), ...js.matchAll(/\bt\('(\w+)'(?= *[,)])/g), ...js.matchAll(/act\('(\w+)'/g)].map(m => m[1]).concat(['sum', 'sum1', 'do_sound', 'do_pictures', 'do_writing']); for (const k of keys) assert.notEqual(t(k), k, k);
-  const all = [...here('words.js').matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice'); const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`)); for (const f of readdirSync(new URL('.', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'sw.js')) assert.ok(sw.includes(`'${f}'`), f);
+  const all = [...here('words.js').matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice'); const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`));
 });

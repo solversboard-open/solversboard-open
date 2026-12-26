@@ -1,5 +1,5 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-photo-video-maker-v0.2.0';
+const CACHE = 'sb-open-photo-video-maker-v0.3.0';
 const FILES = ['./', 'index.html', 'app.js', 'bytes.js', 'compress.js', 'desk.js', 'draw.js', 'encode.js', 'exif.js', 'film.js', 'font.js', 'logic.js', 'media.js', 'mp4.js', 'paper.js', 'plan.js', 'records.js', 'sound.js', 'starters.js', 'webm.js', 'words.js', 'zip.js', 'vendor/certificate-fonts.js', 'vendor/noto-sans.js', 'peek.js', 'example.js', 'open.css', 'manifest.webmanifest'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {

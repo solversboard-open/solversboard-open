@@ -4,6 +4,7 @@ import { copyPlan, copyFilm, drawFilm, outFormat, stills } from './join.js';
 import { showTime, readTime, frameAt, snap, total, turned, windowOf, fromWindow, outSize, goodRate, newName, size, shift } from './cut.js';
 import { t } from './words.js';
 import { setEmpty, askFirst } from './empty.js';
+import { tools } from './tools.js';
 
 const $ = id => document.getElementById(id), THUMBS = 14, SHAPES = { '9:16': 9 / 16, '1:1': 1, '16:9': 16 / 9, '4:5': 4 / 5 };
 let sources = [], clips = [], cur = 0, shape = 'keep', ratio = 1, fit = false, mode = null, now = 0, playing = '', job = 0, busy = false, result = null, past = [], nextId = 1, format = 'mp4';
@@ -182,9 +183,15 @@ function wire() {
   document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { mode = b.dataset.mode; saveBox(); }; }); $('size').onchange = () => { if (clip()) saveBox(); };
   $('go').onclick = go; $('stop').onclick = () => { job++; busy = false; lock(false); document.title = TITLE; stale(); toast(t('stopped')); $('go').focus(); }; $('again').onclick = () => { stale(); $('go').focus({ preventScroll: true }); };
   $('download').onclick = () => { const a = Object.assign(document.createElement('a'), { href: result.url, download: result.name }); document.body.append(a); a.click(); a.remove(); };
-  addEventListener('resize', () => { if (clip()) stage(); }); addEventListener('beforeunload', e => { if (clips.length && !result) e.preventDefault(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  addEventListener('resize', () => { if (clip()) stage(); }); addEventListener('beforeunload', e => { if (clips.length && !result && !leaving) e.preventDefault(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.matches('input[type=text]')) { e.preventDefault(); if (!busy) undo(); } });
   tick();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }
 }
-if (typeof document !== 'undefined') wire();
+/** The finished video goes along, or a video that was only opened. Cuts that are not made yet: says so once, the second press goes anyway. */
+let leaving = false, warned = 0;
+function along() {
+  if (busy) { toast(t('waitFirst')); return false; } pause(); if (!clips.length) return []; leaving = true; if (result) return [new File([result.blob], result.name, { type: result.blob.type })];
+  const c = clips[0], s = src(c); if (clips.length === 1 && c.from <= s.shown[0] && c.to >= s.info.seconds - 1e-3 && !c.turn && c.vol === 1 && c.z > 0.999 && shape === 'keep') return [s.file]; if (Date.now() - warned < 9000) return []; warned = Date.now(); leaving = false; toast(t('makeFirst')); return false;
+}
+if (typeof document !== 'undefined') { wire(); tools({ app: 'video-editor', give: along, take: add }).then(() => { document.body.dataset.ready = 1; }); }

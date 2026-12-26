@@ -98,6 +98,7 @@ export const APPS = [
   ["treasure-hunt-maker","Treasure Hunt and Escape Room Maker"],
   ["typing-trainer","Typing Trainer"],
   ["vehicle-log","Vehicle and Driver Log"],
-  ["video-compressor","Universal Video Compressor"],
-  ["video-trimmer","Video Trimmer and Joiner"]
+  ["video-compressor","Video Editor: Make smaller"],
+  ["video-editor","Video Editor"],
+  ["video-trimmer","Video Editor: Cut and join"]
 ];

@@ -1,8 +1,9 @@
-import { inspect } from './media.js';
-import { compress, examine, soundRate, canCompress, Friendly, Stopped } from './compress.js';
+import { inspect } from '../media.js';
+import { compress, examine, soundRate, canCompress, Friendly, Stopped } from '../compress.js';
 import { formatBytes, formatTime, outputName } from './logic.js';
-import { plan } from './plan.js';
-import { setEmpty, askFirst } from './empty.js';
+import { plan } from '../plan.js';
+import { setEmpty, askFirst } from '../empty.js';
+import { tools } from '../tools.js';
 
 const $ = id => document.getElementById(id);
 let st = null, job = 0, quality = 'balanced', running = false;         // st: { file, media, src, result }
@@ -37,7 +38,7 @@ async function go() {
   if (!st || running) return; const mine = ++job, s = st, opts = options(), began = performance.now(); let mark = null; running = true; say(''); show('working'); $('stop').focus();
   const progress = (x, step) => {
     if (mine !== job) return; if (step !== mark?.step) mark = { step, t: performance.now() }; const gone = (performance.now() - mark.t) / 1000;
-    $('step').textContent = step; $('bar').firstElementChild.style.width = x * 100 + '%'; document.title = `${Math.round(x * 100)}% · Video Compressor`;
+    $('step').textContent = step; $('bar').firstElementChild.style.width = x * 100 + '%'; document.title = `${Math.round(x * 100)}% · Video Editor`;
     $('left').textContent = 'Keep this tab open.' + (x > 0.02 && gone > 2 ? ` About ${formatTime(gone / x - gone)} left.` : '');
   };
   try {
@@ -68,8 +69,11 @@ function wire() {
   addEventListener('beforeunload', e => { if (running) e.preventDefault(); });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
     navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; });   // shown once everything is saved
   }
 }
-if (typeof document !== 'undefined') wire();
+if (typeof document !== 'undefined') {
+  wire(); // The smaller video goes along when there is one, otherwise the video as it came.
+  tools({ app: 'video-editor', give: () => { if (running) { say('Stop first, or wait until the video is ready.'); return false; } return !st ? [] : st.result ? [new File([st.result.blob], outputName(st.file.name, st.result.format), { type: st.result.blob.type })] : [st.file]; }, take: l => open(l[0]) }).then(() => { document.body.dataset.ready = 1; });
+}

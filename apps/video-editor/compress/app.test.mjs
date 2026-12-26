@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeVideo, shape, showTimes, plan, fit, h264Names, makePicker, timing, toVideoColor } from './plan.js';
+import { describeVideo, shape, showTimes, plan, fit, h264Names, makePicker, timing, toVideoColor } from '../plan.js';
 import { formatBytes, formatTime, outputName } from './logic.js';
-import { box } from './mp4.js';
-import { el } from './webm.js';
-import { join, int, text } from './bytes.js';
+import { box } from '../mp4.js';
+import { el } from '../webm.js';
+import { join, int, text } from '../bytes.js';
 
 const entry = (type, ...inner) => join([int(0, 4), int(1, 4), box(type, int(0, 78), ...inner)]);
 test('names the picture format from the file', () => {

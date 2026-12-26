@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal Video Compressor · SolversBoard Open</title>
+<title>Make a video smaller · Video Editor · SolversBoard Open</title>
 <meta name="description" content="Shrink big videos so they are easy to send and store">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="open.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
 <style>
  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0;align-items:center}
  .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
@@ -18,7 +18,7 @@
  .chip:focus-visible,summary:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}
  h2{overflow-wrap:anywhere}
  .stack{display:grid;gap:18px;margin-top:16px}
- .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px;margin-top:14px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px;margin-top:14px}.stack>*,.grid>*,.grid select{min-width:0;max-width:100%}
  .check{display:flex;gap:10px;align-items:flex-start;min-height:32px}
  .check input{width:20px;height:20px;margin:2px 0 0;flex:none}
  summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -30,9 +30,11 @@
  .sizes i{display:block;height:16px;border-radius:6px;background:#d5c7f5;min-width:4px}
  .sizes i.new{background:var(--sb-purple)}
 </style>
+<style>.sb-tools{--tools:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}</style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Universal Video Compressor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Video Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Video Editor"><a href="../index.html">Cut and join</a><a href="index.html" aria-current="page">Make smaller</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
   <p id="msg" class="sb-banner" role="status" hidden></p>

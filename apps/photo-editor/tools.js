@@ -5,7 +5,7 @@ const SOON = 5 * 60000, ask = r => new Promise((ok, no) => { r.onsuccess = () =>
 async function store(name, way, todo) { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); const db = await ask(r); try { return await ask(todo(db.transaction('files', way).objectStore('files'))); } finally { db.close(); } }
 
 /**
- * app: the app's folder name. give(to): the files that go along to the tool `to` (its folder, '' for the first page), or nothing; may take a moment.
+ * app: the app's folder name. give(to): the files that go along to the tool `to` (its folder, '' for the first page), or nothing; may take a moment. false: stays here (give has said why).
  * take(files, from): opens files that came along from the tool `from`. here(hash): shows another part of this same page; returns nothing.
  */
 export function tools({ app, give = null, take = null, here = null }) {
@@ -16,7 +16,7 @@ export function tools({ app, give = null, take = null, here = null }) {
     if (mine(a)) { e.preventDefault(); const h = new URL(a.href).hash; if (here && !a.hasAttribute('aria-current')) here(h); return; }
     if (inside) { e.preventDefault(); location.href = a.href.split('#')[0] + '#example'; return; }
     if (!give) return; e.preventDefault(); bar.ariaBusy = 'true';
-    try { const l = [...(await give(folder(a)) ?? [])].filter(Boolean); if (l.length) await store(name, 'readwrite', s => s.put({ at: Date.now(), from: here_, files: l }, 'now')); } catch (x) { console.warn(x?.message); /* goes on without the file */ }
+    try { const got = await give(folder(a)); if (got === false) { bar.ariaBusy = 'false'; return; } const l = [...(got ?? [])].filter(Boolean); if (l.length) await store(name, 'readwrite', s => s.put({ at: Date.now(), from: here_, files: l }, 'now')); } catch (x) { console.warn(x?.message); /* goes on without the file */ }
     location.href = a.href;
   });
   addEventListener('pageshow', () => { bar.ariaBusy = 'false'; }); if (inside) return Promise.resolve(false);

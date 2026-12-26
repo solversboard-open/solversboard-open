@@ -17,7 +17,7 @@ Photos, words and music become a video: for a birthday, a wedding, a thanksgivin
 - Upright photos in a wide film are shown whole, with a soft blurred picture behind. "Fill the picture" cuts them instead.
 - The beat is found by counting how loud the song is. It works for songs with clear drums, at a steady speed. The app says when it finds none.
 - Films, with copies of the photos (at most 2,300 pixels) and the music, stay in this browser. Save a film as a file to go on somewhere else or as a backup, and delete films you no longer need.
-- A WhatsApp status takes only a short video. Our Video Trimmer cuts longer ones.
+- A WhatsApp status takes only a short video. Our Video Editor cuts longer ones.
 
 ## Limits
 

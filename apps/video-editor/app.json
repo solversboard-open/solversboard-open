@@ -1,0 +1,47 @@
+{
+  "slug": "video-editor",
+  "name": "Video Editor",
+  "tagline": "Cut, join, crop and compress videos without uploading",
+  "description": "Trim the start and end, cut out the middle, join several videos, crop to tall, square or wide, and turn sideways videos. Make big videos small enough to send: pick a quality or type the size it must fit. No watermark, no upload, on your own device.",
+  "category": "video-processing",
+  "tags": [
+    "video-editor",
+    "trim",
+    "cut",
+    "join",
+    "merge",
+    "crop",
+    "rotate",
+    "compress",
+    "shrink",
+    "mp4",
+    "mov",
+    "webm"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none",
+  "tools": [
+    {
+      "path": "",
+      "name": "Cut and join",
+      "was": "video-trimmer",
+      "title": "Video Trimmer and Joiner",
+      "tagline": "Cut, join and crop videos without uploading them",
+      "description": "Trim the start and end, cut out the middle, join several videos, crop to tall, square or wide, and turn sideways videos. No watermark, no upload. Simple cuts can copy the pictures, so no quality is lost."
+    },
+    {
+      "path": "compress",
+      "name": "Make smaller",
+      "was": "video-compressor",
+      "title": "Universal Video Compressor",
+      "tagline": "Shrink big videos so they are easy to send and store",
+      "description": "Make big videos small enough to email, message or store. Pick a quality, or type the size it must fit, and compare before you download. Works with MP4, MOV, WebM and MKV. Everything runs on your own device, so long or private videos are never uploaded."
+    }
+  ]
+}

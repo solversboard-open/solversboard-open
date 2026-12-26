@@ -1,12 +1,12 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-video-compressor-v0.2.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'plan.js', 'compress.js', 'bytes.js', 'mp4.js', 'webm.js', 'media.js', 'encode.js', 'empty.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-video-editor-v1.0.0';
+const FILES = ['./', 'index.html', 'compress/', 'app.js', 'bytes.js', 'compress.js', 'compress/app.js', 'compress/index.html', 'compress/logic.js', 'cut.js', 'empty.js', 'encode.js', 'join.js', 'manifest.webmanifest', 'media.js', 'mp4.js', 'open.css', 'plan.js', 'tools.js', 'webm.js', 'words.js'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));
   self.skipWaiting();
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('sb-open-video-compressor-')).map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('sb-open-video-editor-')).map(k => caches.delete(k))))); self.clients.claim(); });
 // Online: always the latest version. Offline, or if the network takes over 3 seconds: the saved copy.
 // Only this app's own cache is read; other caches on the site can hold older copies.
 self.addEventListener('fetch', e => {
