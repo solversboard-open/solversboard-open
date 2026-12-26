@@ -1,5 +1,4 @@
 [
-  {"slug": "class-game-maker", "name": "Class Game Maker", "tagline": "One word list becomes many learning games", "category": "games"},
   {"slug": "treasure-hunt-maker", "name": "Treasure Hunt and Escape Room Maker", "tagline": "Clues, codes and locks for a hunt or a room", "category": "games"},
   {"slug": "board-game-maker", "name": "Board Game Maker", "tagline": "Draw your own board game and print it", "category": "games"},
   {"slug": "card-game-maker", "name": "Card Game Maker", "tagline": "Your own playing cards, ready to print and cut", "category": "games"},

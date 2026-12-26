@@ -14,6 +14,7 @@ export const APPS = [
   ["chart-maker","Chart Maker"],
   ["checklist-maker","Checklist and Inspection Maker"],
   ["citation-maker","Reference and Citation Maker"],
+  ["class-game-maker","Class Game Maker"],
   ["customer-order-book","Customer Order Book"],
   ["cv-builder","CV Builder"],
   ["cycle-calendar","Cycle and Pregnancy Calendar"],

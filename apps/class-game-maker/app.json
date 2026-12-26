@@ -1,0 +1,24 @@
+{
+  "slug": "class-game-maker",
+  "name": "Class Game Maker",
+  "tagline": "One word list becomes many learning games",
+  "description": "One list of words, sums or questions becomes seven games for class or home: memory, matching, a race against time, right or wrong, guess the word, mixed letters and sorting. Save the games as one file that pupils open in a browser.",
+  "category": "games",
+  "tags": [
+    "learning-games",
+    "vocabulary",
+    "memory",
+    "matching",
+    "classroom",
+    "pupils",
+    "languages"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "alpha",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
