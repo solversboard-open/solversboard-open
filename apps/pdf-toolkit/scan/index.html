@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document Scanner · SolversBoard Open</title>
+<title>Scan paper to PDF · PDF Toolkit · SolversBoard Open</title>
 <meta name="description" content="Turn phone photos of paper into straight, clean PDF pages. Free, private, no account, no watermark, works offline.">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="open.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
 <style>
  h2{margin:0 0 12px;font-size:1.1rem}
  .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -45,9 +45,11 @@
  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px 16px;background:#fff}.bar>:last-child{justify-self:end}#shoot{width:68px;height:68px;border:5px solid #fff;border-radius:99px;background:var(--sb-purple);box-shadow:0 0 0 4px var(--sb-purple);cursor:pointer}#shoot:disabled{opacity:.5}#shoot:focus-visible{outline:3px solid #111;outline-offset:6px}
  @media(max-width:860px){.work{display:block}}
 </style>
+<style>.sb-tools{--tools:1180px}</style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Document Scanner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Toolkit</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of PDF Toolkit"><a href="../index.html">Pages</a><a href="../fill/index.html">Fill and sign</a><a href="index.html" aria-current="page">Scan paper</a><a href="../index.html#mark">Watermark</a><a href="../index.html#compress">Compress</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="full" role="alert" data-t="noRoom" hidden></p>
   <p id="busy" class="sb-banner" role="status" hidden></p>

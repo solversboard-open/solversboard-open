@@ -5,12 +5,12 @@ import { toPage, fitField, wrap, fieldsOf, mayFill, outName } from './logic.js';
 import { liftInk } from './ink.js';
 import { drawPage } from './overlay.js';
 import { stamp, hasSignature } from './stamp.js';
-import { openFonts, Paper } from './paper.js';
+import { openFonts, Paper } from '../paper.js';
 import { t, placeHint } from './words.js';
 
 const here = f => new URL(f, import.meta.url), text = f => readFileSync(here(f), 'utf8');
-const lib = (() => { const m = { exports: {} }; new Function('module', 'exports', text('vendor/pdf-lib.min.js'))(m, m.exports); return m.exports; })();
-const fonts = await openFonts(new Function(text('vendor/noto-sans.js') + ';return SB_FONT')());
+const lib = (() => { const m = { exports: {} }; new Function('module', 'exports', text('../vendor/pdf-lib.min.js'))(m, m.exports); return m.exports; })();
+const fonts = await openFonts(new Function(text('../vendor/noto-sans.js') + ';return SB_FONT')());
 const measure = (s, at) => [...s].length * at * 0.5, at = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f].map(v => Math.round(v * 1000) / 1000 + 0);
 
 test('places on straight, turned and cut pages land where people see them', () => {

@@ -3,11 +3,12 @@ import { flatten, clean } from './flatten.js';
 import { LOOKS, STEPS, START, wholePhoto, turned, inset, pageShape, pixels, layout, fileName, sizeText, tidyPage } from './logic.js';
 import { readPages, savePages, dropPages } from './store.js';
 import { cameraScreen } from './camera.js';
-import { Paper } from './paper.js';
-import { makeZip } from './zip.js';
+import { Paper } from '../paper.js';
+import { makeZip } from '../zip.js';
 import { t } from './words.js';
-import { setEmpty, askFirst } from './empty.js';
-import { examplePhoto } from './example.js';
+import { setEmpty, askFirst } from '../empty.js';
+import { tools } from '../tools.js';
+import { examplePhoto } from '../example.js';
 
 const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, canvas = (w, h) => make('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }), rest = () => new Promise(r => setTimeout(r));
 for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-label]')) { e.ariaLabel = t(e.dataset.label); if (e.tagName === 'BUTTON') e.title = e.ariaLabel; }
@@ -93,5 +94,9 @@ let can = false; try { can = !!navigator.canShare?.({ files: [new File(['x'], 'a
 
 /* ---------- start ---------- */
 show();
-readPages().then(async list => { const old = list.map(tidyPage).filter(Boolean); if (!old.length) return; pages = [...old, ...pages]; for (const p of old) { try { if (!thumbs.has(p.id)) await thumb(p); } catch { pages = pages.filter(x => x !== p); } if (p === old[0] && !now) pick(p); else strip(); } if (!pages.includes(now)) pick(pages[0] ?? null); });
-if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }
+// A PDF that was open in another tool waits here and goes on together with what is scanned in between.
+let held = [], seenAt = ''; const state = () => pages.map(p => [p.id, p.look, p.turn, p.shape, String(p.corners)].join()).join('|');
+async function along(to) { if (busy || !pages.length || held.length && state() === seenAt) return to === 'fill' ? held.slice(0, 1) : held; $('busy').hidden = false; $('busy').textContent = t('making', { n: 1, all: pages.length }); await rest(); halt = false; try { const f = new File([await makePdf()], wanted() + '.pdf', { type: 'application/pdf' }); return to === 'fill' ? [f] : [...held, f]; } finally { $('busy').hidden = true; } }
+const kept = readPages().then(async list => { const old = list.map(tidyPage).filter(Boolean); if (!old.length) return; pages = [...old, ...pages]; for (const p of old) { try { if (!thumbs.has(p.id)) await thumb(p); } catch { pages = pages.filter(x => x !== p); } if (p === old[0] && !now) pick(p); else strip(); } if (!pages.includes(now)) pick(pages[0] ?? null); });
+kept.then(() => tools({ app: 'pdf-toolkit', give: along, take: async l => { held = l.filter(f => f.type === 'application/pdf'); const p = l.filter(f => f.type.startsWith('image/')); if (p.length) await addFiles(p); seenAt = state(); } })).then(() => { document.body.dataset.ready = 1; });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('../sw.js').catch(() => {}); navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; }); }

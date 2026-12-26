@@ -11,117 +11,48 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="open.css">
 <style>
- .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
- .tabs button{min-height:40px;padding:0 14px;border:1px solid var(--sb-border);border-radius:99px;background:var(--sb-card);color:var(--sb-text);font:inherit;font-weight:700;cursor:pointer}
- .tabs button[aria-selected=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}
- .list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
- .list li{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--sb-border);border-radius:12px}
- .list li span.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .mini{min-height:34px;min-width:34px;padding:0 8px;width:auto;border-radius:10px}
- .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:12px 0}
- .tile{position:relative;border:2px solid var(--sb-border);border-radius:10px;padding:6px;background:var(--sb-card);text-align:center}
- .tile.sel{border-color:var(--sb-purple);background:var(--sb-purple-soft)}
- .tile.del .ph,.tile.del .pg{opacity:.35}
- .tile canvas{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:4px;transition:transform .15s}
- .tile .pg{font-size:.75rem;color:var(--sb-muted);margin-top:4px}
- .tile .ph{height:120px;display:grid;place-items:center;color:var(--sb-muted)}
- .tile .acts{display:flex;justify-content:center;gap:2px;margin-top:4px;flex-wrap:wrap}
- .tile .acts button{min-height:30px;min-width:30px;border:0;border-radius:8px;background:var(--sb-purple-soft);color:var(--sb-purple);cursor:pointer;font:inherit;font-weight:700}
- .tile.pick{cursor:pointer}
- .panel[hidden]{display:none}
- .busy{opacity:.6;pointer-events:none}
+ .sb-wrap{max-width:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}h2{margin:0 0 12px;font-size:1.1rem}[hidden]{display:none!important}
+ #work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 16px;align-items:start}#side{position:sticky;top:8px}
+ .chips{display:flex;flex-wrap:wrap;gap:6px}.chip,.mini{min-height:42px;padding:0 14px;border:1px solid var(--sb-border);border-radius:11px;background:#fff;color:var(--sb-link);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.chip[aria-pressed=true]{background:var(--sb-purple);border-color:var(--sb-purple);color:#fff}.icon{width:44px;padding:0;font-size:1.15rem}.mini:disabled{opacity:.45;cursor:default}
+ .chip:focus-visible,.mini:focus-visible,.tile:focus-visible{outline:3px solid var(--sb-purple);outline-offset:2px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .push{margin-left:auto}#count{margin:0;font-size:1rem;flex:1 1 160px}
+ #tools{position:sticky;top:0;z-index:2;background:#fff;padding:10px 0}#which{flex:1 1 120px;min-width:0;max-width:200px;min-height:42px;box-sizing:border-box}
+ #pages{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}body[data-tool=mark] #pages{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ #pages li{position:relative}#pages li.before::before,#pages li.after::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-radius:4px;background:var(--sb-purple);left:-7px}#pages li.after::after{left:auto;right:-7px}
+ .tile{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:.82;padding:10px 10px 28px;border:2px solid var(--sb-border);border-radius:12px;background:#f7f5fb;cursor:pointer;font:inherit}.tile canvas{max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#fff;box-shadow:0 1px 5px #2a14582e}.tile span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.85rem;font-weight:600;color:var(--sb-text)}
+ .tile[aria-pressed=true]{border-color:var(--sb-purple);background:var(--sb-purple-soft)}.tile[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:99px;background:var(--sb-purple);color:#fff;font-weight:700;line-height:24px;text-align:center}
+ #side .sb-card{display:grid;gap:12px}#side h2,#side p{margin:0}#side input:not([type=checkbox],[type=range],[type=color]),#side select{width:100%;min-width:0;box-sizing:border-box}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.check input{width:20px;height:20px;margin:0}.hint{color:var(--sb-muted);font-size:.88rem}
+ input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--sb-border);border-radius:10px;background:#fff}input[type=range]{width:100%;min-height:44px}#extra{font-weight:600;color:var(--sb-link);font-size:.9rem;overflow-wrap:anywhere}#save,#share{width:100%}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff}#toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
+ body.over .sb-wrap{outline:3px dashed var(--sb-purple);outline-offset:-6px;border-radius:16px}dialog{border:0;border-radius:16px;padding:20px;max-width:min(92vw,400px)}dialog form{display:grid;gap:12px}dialog input{width:100%;box-sizing:border-box}
+ @media(max-width:860px){#work{grid-template-columns:minmax(0,1fr)}#side{position:static}body:not([data-tool=pages]) #side{order:-1}[data-empty] #side{order:0!important}}@media(max-width:480px){#pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body[data-tool=mark] #pages{grid-template-columns:1fr 1fr}.tile{padding:6px 6px 26px}#which{max-width:none}}
 </style>
+<style>.sb-tools{--tools:1180px}</style>
 </head>
 <body>
 <header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Toolkit</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
-<main class="sb-wrap">
-  <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
-  <div class="tabs" role="tablist" aria-label="Tools" id="tabs"></div>
-
-  <section class="sb-card panel" id="p-merge" role="tabpanel">
-    <h2 style="margin-top:0">Merge PDFs</h2>
-    <label class="sb-drop" data-drop="merge"><input type="file" accept="application/pdf" multiple data-input="merge"><strong>Drop PDFs here</strong> or tap to choose<br><span class="sb-muted">Add two or more, put them in order, then merge.</span></label>
-    <ul class="list" id="mergeList"></ul>
-    <p class="sb-row"><button class="sb-btn" id="mergeGo" disabled>Merge into one PDF</button></p>
-  </section>
-
-  <section class="sb-card panel" id="p-split" role="tabpanel" hidden>
-    <h2 style="margin-top:0">Split or extract pages</h2>
-    <label class="sb-drop" data-drop="split"><input type="file" accept="application/pdf" data-input="split"><strong>Drop a PDF here</strong> or tap to choose</label>
-    <div id="splitBody" hidden>
-      <p class="sb-muted" id="splitInfo"></p>
-      <label class="sb-field" style="max-width:420px">Pages to keep (click pages below or type, e.g. 1-3, 5)
-        <input type="text" id="splitRange" placeholder="1-3, 5">
-      </label>
-      <div class="thumbs" id="splitThumbs"></div>
-      <p class="sb-row"><button class="sb-btn" id="splitExtract">Save selected pages as one PDF</button></p>
-      <hr style="border:0;border-top:1px solid var(--sb-border);width:100%">
-      <p class="sb-row">
-        <button class="sb-btn sb-secondary" id="splitEach">Split into single pages (.zip)</button>
-        <label class="sb-field" style="grid-auto-flow:column;align-items:center;gap:8px">or every <input type="number" id="splitN" min="1" value="5" style="width:80px"> pages
-        <button class="sb-btn sb-secondary" id="splitEveryN">Split (.zip)</button></label>
-      </p>
+<nav class="sb-tools" aria-label="Tools of PDF Toolkit"><a href="index.html" aria-current="page">Pages</a><a href="fill/index.html">Fill and sign</a><a href="scan/index.html">Scan paper</a><a href="index.html#mark">Watermark</a><a href="index.html#compress">Compress</a></nav>
+<main class="sb-wrap" data-empty>
+  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="sb-banner" id="busy" role="status" hidden></p>
+  <p class="sb-muted" id="about"></p><input type="file" id="files" accept="application/pdf,.pdf,image/*" multiple class="sb-sr" tabindex="-1" aria-hidden="true">
+  <div id="work">
+    <section class="sb-card">
+      <h2 class="sb-empty" data-t="head"></h2><button type="button" class="sb-drop sb-empty" id="drop"><span class="sb-btn" data-t="drop"></span><span class="sb-muted" data-t="dropHint"></span></button><p class="sb-try sb-empty"><button type="button" id="example" data-free data-t="tryIt"></button></p>
+      <div class="bar sb-full"><h2 id="count" role="status"></h2><button type="button" class="mini" id="add" data-t="add"></button><button type="button" class="mini" id="clear" data-t="clear"></button></div>
+      <div class="bar" id="tools" role="group" data-label="actions"><button type="button" class="mini" id="all" data-t="all"></button><button type="button" class="mini icon" id="left" data-label="left">⟲</button><button type="button" class="mini icon" id="right" data-label="right">⟳</button><button type="button" class="mini icon" id="earlier" data-label="earlier">←</button><button type="button" class="mini icon" id="later" data-label="later">→</button><button type="button" class="mini" id="remove" data-t="remove"></button><button type="button" class="mini" id="undo" data-t="undo"></button><input type="text" id="which" data-label="which" placeholder="1-3, 5" autocomplete="off" inputmode="numeric"></div>
+      <ol id="pages" data-label="pages"></ol><p class="sb-muted hint" data-t="help"></p>
+    </section>
+    <div id="side">
+      <section class="sb-card" data-tool="mark" data-free><h2 data-t="mark"></h2><label class="check"><input type="checkbox" id="mark-on"><span data-t="markOn"></span></label><label class="sb-field"><span data-t="markText"></span><input type="text" id="mark-text" maxlength="60" autocomplete="off"></label><label class="sb-field"><span data-t="place"></span><select id="mark-place"><option value="diagonal" data-t="diagonal"></option><option value="center" data-t="center"></option><option value="top" data-t="top"></option><option value="bottom" data-t="bottom"></option></select></label><div class="pair"><label class="sb-field"><span data-t="size"></span><input type="number" id="mark-size" min="8" max="200"></label><label class="sb-field"><span data-t="color"></span><input type="color" id="mark-color"></label></div><label class="sb-field"><span data-t="strength"></span><input type="range" id="mark-strength" min="5" max="100"></label>
+        <label class="sb-field"><span data-t="numbers"></span><select id="num"><option value="" data-t="numNone"></option><option value="n" data-t="num_n"></option><option value="of" data-t="num_of"></option><option value="page" data-t="num_page"></option><option value="pageof" data-t="num_pageof"></option></select></label><label class="sb-field" id="num-at-box"><span data-t="numPlace"></span><select id="num-at"><option value="bottom" data-t="bottom"></option><option value="bottomRight" data-t="bottomRight"></option><option value="bottomLeft" data-t="bottomLeft"></option><option value="topRight" data-t="topRight"></option></select></label></section>
+      <section class="sb-card" data-tool="compress" data-free><h2 data-t="compress"></h2><div class="chips" id="comp" role="group" data-label="compress"></div><p class="hint" id="comp-note" role="status"></p><div class="pair" id="q-box"><label class="sb-field"><span data-t="quality"></span><select id="quality"><option value="0.5" data-t="q50"></option><option value="0.7" data-t="q70"></option><option value="0.85" data-t="q85"></option></select></label><label class="sb-field"><span data-t="sharp"></span><select id="dpi"><option value="100" data-t="d100"></option><option value="130" data-t="d130"></option><option value="170" data-t="d170"></option></select></label></div></section>
+      <section class="sb-card" id="photo-box" data-free><h2 data-t="photos"></h2><div class="pair"><label class="sb-field"><span data-t="paper"></span><select id="paper"><option value="a4" data-t="a4"></option><option value="letter" data-t="letter"></option><option value="fit" data-t="fit"></option></select></label><label class="sb-field" id="margin-box"><span data-t="margin"></span><select id="margin"><option value="0" data-t="m0"></option><option value="24" data-t="m24"></option><option value="48" data-t="m48"></option></select></label></div></section>
+      <section class="sb-card"><h2 data-t="save"></h2><label class="sb-field" data-free><span data-t="name"></span><input type="text" id="name" maxlength="120" autocomplete="off"></label><label class="sb-field" data-free><span data-t="how"></span><select id="how"><option value="all" data-t="h_all"></option><option value="chosen" data-t="h_chosen"></option><option value="parts" data-t="h_parts"></option><option value="each" data-t="h_each"></option><option value="every" data-t="h_every"></option></select></label><label class="sb-field" id="every-box" data-free><span data-t="every"></span><input type="number" id="every" min="1" max="999"></label><p id="extra" hidden></p><button type="button" class="sb-btn" id="save" data-t="download"></button><button type="button" class="sb-btn sb-secondary" id="share" data-t="share" hidden></button><p class="hint" id="result" role="status"></p></section>
     </div>
-  </section>
-
-  <section class="sb-card panel" id="p-organize" role="tabpanel" hidden>
-    <h2 style="margin-top:0">Rotate, reorder and delete pages</h2>
-    <label class="sb-drop" data-drop="organize"><input type="file" accept="application/pdf" data-input="organize"><strong>Drop a PDF here</strong> or tap to choose</label>
-    <div id="orgBody" hidden>
-      <p class="sb-muted" id="orgInfo"></p>
-      <div class="thumbs" id="orgThumbs"></div>
-      <p class="sb-row"><button class="sb-btn" id="orgSave">Save PDF</button></p>
-    </div>
-  </section>
-
-  <section class="sb-card panel" id="p-watermark" role="tabpanel" hidden>
-    <h2 style="margin-top:0">Watermark and page numbers</h2>
-    <label class="sb-drop" data-drop="watermark"><input type="file" accept="application/pdf" data-input="watermark"><strong>Drop a PDF here</strong> or tap to choose</label>
-    <div id="wmBody" hidden>
-      <p class="sb-muted" id="wmInfo"></p>
-      <div class="sb-row">
-        <label class="sb-field">Watermark text <input type="text" id="wmText" value="CONFIDENTIAL" maxlength="60"></label>
-        <label class="sb-field">Position <select id="wmMode"><option value="diagonal">Diagonal across the page</option><option value="center">Centre</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
-        <label class="sb-field">Size <input type="number" id="wmSize" min="8" max="200" value="64"></label>
-        <label class="sb-field">Opacity <input type="range" id="wmOpacity" min="5" max="100" value="25"></label>
-        <label class="sb-field">Colour <input type="color" id="wmColor" value="#888888"></label>
-      </div>
-      <p><label><input type="checkbox" id="wmOn" checked> Add the watermark</label> · <label><input type="checkbox" id="wmNums"> Add page numbers ("Page 1 of 10")</label></p>
-      <p class="sb-row"><button class="sb-btn" id="wmGo">Save PDF</button></p>
-    </div>
-  </section>
-
-  <section class="sb-card panel" id="p-images" role="tabpanel" hidden>
-    <h2 style="margin-top:0">Photos to PDF</h2>
-    <label class="sb-drop" data-drop="images"><input type="file" accept="image/*" multiple data-input="images"><strong>Drop photos here</strong> or tap to choose<br><span class="sb-muted">Each photo becomes a page.</span></label>
-    <ul class="list" id="imgList"></ul>
-    <div class="sb-row">
-      <label class="sb-field">Page size <select id="imgSize"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as the photo</option></select></label>
-      <label class="sb-field">Margin <select id="imgMargin"><option value="0">None</option><option value="24" selected>Small</option><option value="48">Large</option></select></label>
-    </div>
-    <p class="sb-row"><button class="sb-btn" id="imgGo" disabled>Create PDF</button></p>
-  </section>
-
-  <section class="sb-card panel" id="p-compress" role="tabpanel" hidden>
-    <h2 style="margin-top:0">Compress a PDF</h2>
-    <label class="sb-drop" data-drop="compress"><input type="file" accept="application/pdf" data-input="compress"><strong>Drop a PDF here</strong> or tap to choose</label>
-    <div id="cmpBody" hidden>
-      <p class="sb-muted" id="cmpInfo"></p>
-      <div class="sb-row">
-        <label class="sb-field">Method
-          <select id="cmpMode"><option value="strong">Strong: shrink scanned or photo-heavy PDFs (pages become images)</option><option value="light">Light: keep text sharp, small savings</option></select>
-        </label>
-        <label class="sb-field" id="cmpQ1">Picture quality <select id="cmpQ"><option value="0.5">Smallest</option><option value="0.7" selected>Balanced</option><option value="0.85">Best</option></select></label>
-        <label class="sb-field" id="cmpQ2">Sharpness <select id="cmpDpi"><option value="100">Screen (100 dpi)</option><option value="130" selected>Good (130 dpi)</option><option value="170">Print (170 dpi)</option></select></label>
-      </div>
-      <p class="sb-muted" id="cmpNote">Strong compression turns each page into a picture, so text can no longer be selected or searched. Keep your original.</p>
-      <p class="sb-row"><button class="sb-btn" id="cmpGo">Compress</button></p>
-    </div>
-  </section>
-
-  <p id="msg" class="sb-muted" aria-live="polite" style="min-height:1.5em"></p>
-  <p class="sb-muted">Your documents never leave this device.</p>
+  </div>
+  <p class="sb-muted" data-t="foot"></p>
 </main>
+<dialog id="pass-box" data-label="pass"><form id="pass-form"><h2 data-t="pass"></h2><p class="hint" id="pass-hint"></p><input type="password" id="pass" data-label="pass" autocomplete="off"><p id="pass-wrong" role="alert" data-t="passWrong" hidden></p><div class="bar"><button class="sb-btn" data-t="open"></button><button type="button" class="mini" id="pass-cancel" data-t="cancel"></button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script type="module" src="app.js"></script>

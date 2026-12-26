@@ -1,6 +1,6 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-pdf-toolkit-v0.1.4';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'vendor/pdf-lib.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-pdf-toolkit-v1.0.0';
+const FILES = ['./', 'index.html', 'fill/', 'scan/', 'app.js', 'bytes.js', 'empty.js', 'example-form.js', 'example.js', 'fill/app.js', 'fill/index.html', 'fill/ink.js', 'fill/logic.js', 'fill/overlay.js', 'fill/sign.js', 'fill/stamp.js', 'fill/words.js', 'font.js', 'logic.js', 'manifest.webmanifest', 'open.css', 'paper.js', 'scan/app.js', 'scan/camera.js', 'scan/find.js', 'scan/flatten.js', 'scan/index.html', 'scan/logic.js', 'scan/store.js', 'scan/words.js', 'shrink.js', 'tools.js', 'vendor/noto-sans.js', 'vendor/pdf-lib.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'words.js', 'zip.js'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));

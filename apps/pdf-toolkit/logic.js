@@ -75,26 +75,23 @@ export const hexToRgb01 = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(hex); con
 
 export function baseName(name) { return name.replace(/\.[^.]+$/, '') || 'document'; }
 
-let table;
-export function crc32(bytes) {
-  if (!table) { table = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; table[i] = c >>> 0; } }
-  let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = table[(c ^ bytes[i]) & 255] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
+/** Which pages go into which file. how: all | chosen | each | every (n at a time) | parts (cut after the chosen pages). chosen: positions. */
+export function filesOf(n, how, chosen = [], every = 1) {
+  const all = Array.from({ length: n }, (_, i) => i), pick = [...new Set(chosen)].filter(i => i >= 0 && i < n).sort((a, b) => a - b);
+  if (how === 'chosen') return pick.length ? [pick] : []; if (how === 'each') return all.map(i => [i]); if (how === 'every') return n ? chunkPages(n, every || 1) : [];
+  if (how === 'parts') { const out = []; let part = []; for (const i of all) { part.push(i); if (pick.includes(i)) { out.push(part); part = []; } } if (part.length) out.push(part); return out; }
+  return n ? [all] : [];
 }
-
-/** Store-only ZIP. files: [{name, data: Uint8Array}] */
-export function makeZip(files) {
-  const enc = new TextEncoder(), parts = [], central = [];
-  let offset = 0;
-  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
-  for (const f of files) {
-    const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
-    const local = new Uint8Array([...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(size), ...u32(size), ...u16(name.length), ...u16(0)]);
-    parts.push(local, name, f.data);
-    central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(size), ...u32(size), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), name);
-    offset += local.length + name.length + size;
-  }
-  const cd = central.reduce((a, b) => a + b.length, 0);
-  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cd), ...u32(offset), ...u16(0)]);
-  return new Blob([...parts, ...central, end], { type: 'application/zip' });
+/** Moves the chosen positions one place (by: -1 or 1), or in front of another place (to). Returns the new order of all positions. */
+export function movePages(n, chosen, { by = 0, to = null } = {}) {
+  const set = new Set(chosen), order = Array.from({ length: n }, (_, i) => i);
+  if (to !== null) { const mine = order.filter(i => set.has(i)), before = order.filter(i => !set.has(i) && i < to), after = order.filter(i => !set.has(i) && i >= to); return [...before, ...mine, ...after]; }
+  for (let k = 0; k < n; k++) { const i = by < 0 ? k : n - 1 - k, j = i + by; if (j < 0 || j >= n) continue; if (set.has(order[i]) && !set.has(order[j])) [order[i], order[j]] = [order[j], order[i]]; }
+  return order;
+}
+/** The words of a page number. style: n | of | page | pageof */
+export const pageNumber = (style, i, n) => ({ n: `${i}`, of: `${i} / ${n}`, page: `Page ${i}`, pageof: `Page ${i} of ${n}` })[style] ?? `${i}`;
+/** Where words go on a page that is shown turned by `turn` degrees: from the place (x, y from the bottom left) as seen to the page's own place. */
+export function onTurned(x, y, deg, turn, W, H) {
+  const t = ((turn % 360) + 360) % 360; if (t === 90) return { x: W - y, y: x, deg: deg + 90 }; if (t === 180) return { x: W - x, y: H - y, deg: deg + 180 }; if (t === 270) return { x: y, y: H - x, deg: deg + 270 }; return { x, y, deg };
 }

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { findPage, order } from './find.js';
 import { flatten, clean, realShape } from './flatten.js';
 import { LOOKS, SHAPES, STEPS, START, wholePhoto, turned, inset, pageShape, pixels, layout, fileName, sizeText, tidyPage } from './logic.js';
-import { Paper } from './paper.js';
+import { Paper } from '../paper.js';
 import { t } from './words.js';
 
 const near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not near ${b}`), here = f => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -55,5 +55,5 @@ test('names, sizes and saved pages are checked', () => {
 });
 test('every word used exists once, and every module is saved for offline use', () => {
   const html = here('index.html'), js = here('app.js') + here('camera.js'), words = here('words.js'), keys = [...html.matchAll(/data-(?:t|label)="(\w+)"/g), ...js.matchAll(/\bt\('(\w+)'/g), ...js.matchAll(/say\((?:good \? )?'(\w+)'/g)].map(m => m[1]).concat(LOOKS, ['seen', 'aim', 'corner0', 'corner1', 'corner2', 'corner3', 'unsure', 'dragHint', 'result', 'corners']); for (const k of keys.filter(k => k !== 'corner')) assert.notEqual(t(k), k, k);
-  const all = [...words.matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice'); const sw = here('sw.js'), { version } = JSON.parse(here('app.json')); assert.ok(sw.includes(`-v${version}'`)); for (const f of readdirSync(new URL('.', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'sw.js')) assert.ok(sw.includes(`'${f}'`), f);
+  const all = [...words.matchAll(/[{,]\s*(\w+): '/g)].map(m => m[1]); assert.equal(new Set(all).size, all.length, 'a word key is used twice');
 });

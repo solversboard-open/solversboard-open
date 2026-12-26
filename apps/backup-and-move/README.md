@@ -11,7 +11,7 @@ One backup file for all your SolversBoard Open apps. Bring everything back on a 
 ## Good to know
 - "Join both" keeps everything from both. When the same document is in both, the newer one stays. Your settings stay as they are.
 - Something you deleted on one device comes back if you join a copy that still has it.
-- Some apps hold one piece of work, or one book in a single text (Cycle Calendar, Audio Cutter, Photo Editor, Document Scanner, List Cleaner and a few more). Two copies of these can't be joined: choose which one stays.
+- Some apps hold one piece of work, or one book in a single text (Cycle Calendar, Audio Cutter, Photo Editor, PDF Toolkit, List Cleaner and a few more). Two copies of these can't be joined: choose which one stays.
 - The file is a normal zip. Pictures and sounds are ordinary files inside, so you can reach them even without this app.
 - With a password, the file is locked the same way as in File Locker, and File Locker can open it too. If you forget the password, nobody can help.
 - A password you set inside Cycle Calendar stays: its data is copied locked.

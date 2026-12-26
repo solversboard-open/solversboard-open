@@ -1,14 +1,64 @@
 {
   "slug": "pdf-toolkit",
   "name": "PDF Toolkit",
-  "tagline": "Merge, split, compress and watermark PDFs on your device",
-  "description": "Everything you need for everyday PDF jobs in one place: merge files, extract or split pages, rotate and reorder, add a watermark or page numbers, turn photos into a PDF and shrink big files. Your documents never leave your device.",
+  "tagline": "Merge, split, sort, compress, fill, sign and scan PDFs",
+  "description": "Everything for PDFs in one place, all on your own device. Put several PDFs and photos together, sort, turn and delete pages, split a file, add a watermark or page numbers, and make files smaller. Fill in forms and sign them, with real form boxes or without. Turn phone photos of paper into straight, clean PDF pages.",
   "category": "pdf-documents",
-  "tags": ["pdf", "merge", "split", "compress", "watermark", "rotate", "images-to-pdf"],
-  "version": "0.1.4",
+  "tags": [
+    "pdf",
+    "merge-pdf",
+    "split-pdf",
+    "rotate",
+    "compress-pdf",
+    "watermark",
+    "page-numbers",
+    "photos-to-pdf",
+    "fill-form",
+    "sign-pdf",
+    "signature",
+    "scanner",
+    "scan-to-pdf"
+  ],
+  "version": "1.0.0",
   "license": "MIT",
   "status": "beta",
-  "runsIn": ["browser"],
+  "runsIn": [
+    "browser"
+  ],
   "offline": true,
-  "network": "none"
+  "network": "none",
+  "tools": [
+    {
+      "path": "",
+      "name": "Pages",
+      "was": "pdf-toolkit",
+      "title": "PDF Toolkit",
+      "tagline": "Merge, split, sort and turn PDF pages, photos to PDF",
+      "description": "Put several PDFs and photos together, sort, turn and delete pages, and save them as one file or as many."
+    },
+    {
+      "path": "fill",
+      "name": "Fill and sign",
+      "was": "pdf-form-filler",
+      "title": "PDF Form Filler and Signer",
+      "tagline": "Type on any PDF, tick boxes and add your signature",
+      "description": "Fill in any PDF form on your own device: type in its boxes, or put text, ticks, dates and your signature anywhere on a page, also on scanned forms. Draw your signature, type it, or lift it from a photo of paper. No printing, no upload, no account and no watermark."
+    },
+    {
+      "path": "scan",
+      "name": "Scan paper",
+      "was": "document-scanner",
+      "title": "Document Scanner",
+      "tagline": "Turn a phone photo of a page into a straight, clean PDF",
+      "description": "Scan paper with your phone or laptop camera, or from photos you already have. The page is found, straightened and cleaned: shadows go, paper turns white, writing gets dark. Put many pages in one PDF and keep it under a size limit for upload forms."
+    },
+    {
+      "path": "#mark",
+      "name": "Watermark"
+    },
+    {
+      "path": "#compress",
+      "name": "Compress"
+    }
+  ]
 }

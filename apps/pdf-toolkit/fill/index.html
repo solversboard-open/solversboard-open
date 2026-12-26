@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Form Filler and Signer · SolversBoard Open</title>
+<title>Fill and sign a PDF · PDF Toolkit · SolversBoard Open</title>
 <meta name="description" content="Type on any PDF, tick boxes and add your signature. Free, private, no upload, no watermark.">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="open.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
 <style>
  h2{margin:0 0 12px;font-size:1.1rem}
  .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -23,7 +23,7 @@
  #name{overflow-wrap:anywhere;margin:0 auto 0 0;font-size:1.05rem}
  #place{margin:16px 0}#place .sb-drop{min-height:clamp(230px,52vh,520px)}
  #sheets{overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0;padding:0 0 4px}
- .sheet{position:relative;margin:0 auto 16px;background:#fff;box-shadow:0 0 0 1px var(--sb-border),0 6px 24px #1e103814;overflow:hidden}
+ .sheet{position:relative;margin:0 auto 16px;background:#fff;box-shadow:0 6px 24px #1e103814;overflow:hidden}.sheet::after{content:"";position:absolute;inset:0;border:1px solid var(--sb-border);pointer-events:none}
  .sheet>canvas{position:absolute;inset:0;width:100%;height:100%}
  .placing .sheet{cursor:crosshair}
  .placing .sheet .box:not(.sign),.placing .sheet .item{pointer-events:none}
@@ -56,9 +56,11 @@
  #toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);z-index:5;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:12px;background:#1e1038;color:#fff;overflow-wrap:anywhere}
  #toast button{min-height:40px;border:0;background:none;color:#d9c8ff;font:inherit;font-weight:700;cursor:pointer}
 </style>
+<style>.sb-tools{--tools:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}</style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Form Filler and Signer</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>PDF Toolkit</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of PDF Toolkit"><a href="../index.html">Pages</a><a href="index.html" aria-current="page">Fill and sign</a><a href="../scan/index.html">Scan paper</a><a href="../index.html#mark">Watermark</a><a href="../index.html#compress">Compress</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" data-t="offline" hidden></p>
   <p id="busy" role="status" data-t="opening" hidden></p><p class="bad" id="problem" role="alert" hidden></p>
@@ -83,9 +85,9 @@
   <div><label class="check"><input type="checkbox" id="sign-keep" aria-describedby="keep-hint"><span data-t="keep"></span></label><p class="hint" id="keep-hint" style="margin:0" data-t="keepHint"></p></div><p class="hint" style="margin:0" data-t="signNote"></p>
   <div class="sb-row last"><button class="sb-btn" type="button" id="sign-use" data-t="use" disabled></button><button class="mini" type="button" id="sign-cancel" data-t="cancel"></button></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button" data-t="undo"></button></div>
-<script src="vendor/noto-sans.js"></script>
-<script src="vendor/pdf-lib.min.js"></script>
-<script src="vendor/pdf.min.js"></script>
+<script src="../vendor/noto-sans.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/pdf.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
