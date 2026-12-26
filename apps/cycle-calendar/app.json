@@ -1,0 +1,23 @@
+{
+  "slug": "cycle-calendar",
+  "name": "Cycle and Pregnancy Calendar",
+  "tagline": "Your cycle or your weeks, kept only on your own device",
+  "description": "Write down your period and see when the next one may come, or follow the weeks of a pregnancy with visits, movements and a clock for contractions. Everything stays on your own device, with a password if you like. All dates are estimates: not for preventing a pregnancy, and no medical advice.",
+  "category": "everyday-utilities",
+  "tags": [
+    "period",
+    "cycle",
+    "pregnancy",
+    "calendar",
+    "health",
+    "private"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none"
+}
