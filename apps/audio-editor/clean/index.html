@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audio and Video Background Noise Remover · SolversBoard Open</title>
+<title>Remove background noise · Audio Editor · SolversBoard Open</title>
 <meta name="description" content="Clean up voices by removing background noise, fully offline">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="open.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../open.css">
 <style>
  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0;align-items:center}
  .chips legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
@@ -32,9 +32,11 @@
  #work{margin:12px 0 0}
  @media (max-width:640px){.cols{grid-template-columns:1fr}}
 </style>
+<style>.sb-tools{--tools:1180px}.sb-header{padding-inline:max(16px,calc((100% - 1148px) / 2))}</style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio and Video Background Noise Remover</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Audio Editor"><a href="../index.html">Cut and join</a><a href="index.html" aria-current="page">Remove noise</a></nav>
 <main class="sb-wrap" data-empty>
   <p class="sb-banner" id="offline-note" hidden>Ready to work offline.</p>
   <p id="msg" class="sb-banner" role="status" hidden></p>

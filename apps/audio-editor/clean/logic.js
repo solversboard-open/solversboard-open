@@ -1,7 +1,7 @@
 // Small pure helpers, unit tested in Node.
 
 export function formatTime(s) { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), two = n => String(n).padStart(2, '0'); return (h ? h + ':' + two(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + two(s % 60); }
-export function outputName(name, ext) { return (name.replace(/\.[^.]*$/, '') || 'sound') + '-clean.' + ext; }
+export function outputName(name, ext) { return (name.replace(/\.[^.]*$/, '').replace(/(-clean)+$/, '') || 'sound') + '-clean.' + ext; }
 
 /** One or two channels from any number: surround sound is folded down, and two equal channels become one. */
 export function toStereo(ch, forceMono = false) {

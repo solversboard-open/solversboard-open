@@ -1,12 +1,12 @@
 // Offline cache: everything in this folder is saved on first load.
-const CACHE = 'sb-open-audio-cutter-v0.2.0';
-const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'tape.js', 'render.js', 'player.js', 'save.js', 'store.js', 'record.js', 'words.js', 'bytes.js', 'mp4.js', 'webm.js', 'media.js', 'encode.js', 'vendor/lame.min.js', 'empty.js', 'example-sound.js', 'open.css', 'manifest.webmanifest'];
+const CACHE = 'sb-open-audio-editor-v1.0.0';
+const FILES = ['./', 'index.html', 'clean/', 'app.js', 'bytes.js', 'clean/app.js', 'clean/clean.js', 'clean/index.html', 'clean/logic.js', 'empty.js', 'encode.js', 'example-sound.js', 'logic.js', 'manifest.webmanifest', 'media.js', 'mp4.js', 'open.css', 'player.js', 'record.js', 'render.js', 'save.js', 'store.js', 'tape.js', 'tools.js', 'vendor/lame.min.js', 'webm.js', 'words.js'];
 const LOGO = '/icons/solversboard-wordmark.webp'; // shared with the website, so it may be missing if this folder is hosted elsewhere
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => { await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); await c.add(LOGO).catch(() => {}); }));
   self.skipWaiting();
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('sb-open-audio-cutter-')).map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('sb-open-audio-editor-')).map(k => caches.delete(k))))); self.clients.claim(); });
 // Online: always the latest version. Offline, or if the network takes over 3 seconds: the saved copy.
 // Only this app's own cache is read; other caches on the site can hold older copies.
 self.addEventListener('fetch', e => {

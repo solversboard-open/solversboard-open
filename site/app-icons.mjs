@@ -41,6 +41,7 @@ const byApp = {
   'customer-order-book': '<path d="M9 4.5H6.5a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2H15"/><rect x="9" y="3" width="6" height="3.6" rx="1.2"/><path d="M8 11.5l1.3 1.3 2.2-2.4M14 12h2.5M8 16.7l1.3 1.3 2.2-2.4M14 17.2h2.5"/>',
   'exam-maker': '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="8.6" cy="8" r="1.4"/><path d="M12.6 8h3.8M12.6 12.4h3.8"/><circle cx="8.6" cy="12.4" r="1.4" fill="currentColor"/><path d="M9.6 17l1.4 1.3 3-2.8"/>',
   'audio-cutter': '<path d="M3.5 10v4M6.4 6.5v11M9.2 9v6M14.8 9v6M17.6 6.5v11M20.5 10v4"/><path d="M12 3v2.2M12 8.4v2.2M12 13.6v2.2M12 18.8V21"/>',
+  'audio-editor': '<path d="M3.5 10v4M6.4 6.5v11M9.2 9v6M14.8 9v6M17.6 6.5v11M20.5 10v4"/><path d="M12 3v2.2M12 8.4v2.2M12 13.6v2.2M12 18.8V21"/>',
   'school-timetable-maker': '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M8.5 9v11"/><path d="M11.8 14.6l2 2 3.6-4"/>',
   'building-materials-calculator': '<path d="M3 20V9h12v11zM3 14.500h12M9 9v5.500M6.500 14.500V20M11.500 14.500V20"/><path d="M10 5.500V3h11v17M18 3v2.5"/>',
   'subtitle-maker': '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 12h3.500M13.500 12H17M7 15.800h7M16.800 15.800H17"/>',

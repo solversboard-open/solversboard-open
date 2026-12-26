@@ -1,9 +1,10 @@
 import { clean } from './clean.js';
-import { inspect, soundOnly, layout, arrange, withSound } from './media.js';
-import { pickCodec, encode } from './encode.js';
+import { inspect, soundOnly, layout, arrange, withSound } from '../media.js';
+import { pickCodec, encode } from '../encode.js';
 import { formatTime, outputName, toStereo, peaks, wav, noiseRange } from './logic.js';
-import { setEmpty, askFirst } from './empty.js';
-import { exampleSound } from './example-sound.js';
+import { setEmpty, askFirst } from '../empty.js';
+import { exampleSound } from '../example-sound.js';
+import { tools } from '../tools.js';
 
 const $ = id => document.getElementById(id);
 const RATE = 48000, MAX_SECONDS = 3600, STEREO_SECONDS = 1800, MAX_WHOLE = 600e6;
@@ -22,8 +23,9 @@ const decode = async blob => new OfflineAudioContext(1, 1, RATE).decodeAudioData
 function lengthOf(url) { return new Promise(r => { const a = document.createElement('video'); a.preload = 'metadata'; a.onloadedmetadata = () => r(a.duration); a.onerror = () => r(NaN); setTimeout(r, 8000, NaN); a.src = url; }); }
 const tooLong = s => { if (s > MAX_SECONDS + 1) throw new Friendly(`This recording is ${formatTime(s)} long. The limit is 1 hour, so that it fits in your browser's memory. Please split it first.`); };
 
-async function open(file) {
-  if (!file || saving) return;
+const FROM = 'sb-open-audio-editor-round';                // set while the sound open here came from Cut and join: the clean one goes back into its place
+async function open(file, came = false) {
+  if (!file || saving) return; if (!came) sessionStorage.removeItem(FROM);
   const mine = ++job; stopPlaying(); worker?.terminate(); worker = null; if (st) URL.revokeObjectURL(st.url); st = null;
   say(''); show('opening'); $('openingText').textContent = 'Opening…';
   const url = URL.createObjectURL(file);
@@ -153,8 +155,13 @@ function wire() {
   new ResizeObserver(paint).observe(w);
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
     navigator.serviceWorker.ready.then(() => { $('offline-note').hidden = false; });   // shown once everything is saved
   }
 }
-if (typeof document !== 'undefined') wire();
+/** The clean sound goes along; a video or sound that is not ready yet stays. */
+function along() {
+  if (saving || (st && !st.ready && worker)) { say('One moment: wait until the sound is ready, then press again.'); return false; }
+  if (!st?.ready) return []; stopPlaying(); return [new File(wav(channelsOf(st.after), RATE), outputName(st.file.name, 'wav'), { type: 'audio/wav' })];
+}
+if (typeof document !== 'undefined') { wire(); tools({ app: 'audio-editor', give: along, take: l => open(l[0], true) }).then(() => { document.body.dataset.ready = 1; }); }

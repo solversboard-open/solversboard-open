@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audio Cutter and Joiner · SolversBoard Open</title>
+<title>Audio Editor · SolversBoard Open</title>
 <meta name="description" content="Record, cut and join sound, fade, change loudness and speed, shorten pauses, add music and save as MP3, M4A or WAV. No upload, no account, works offline.">
 <meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="/icons/icon-96.png">
@@ -43,9 +43,11 @@
  .bad{color:var(--sb-bad);font-weight:600;font-size:.9rem;margin:8px 0 0}
  @media(max-width:860px){.work{display:block}}@media(max-width:480px){#list{max-height:none}#track{height:130px}}
 </style>
+<style>.sb-tools{--tools:1180px}</style>
 </head>
 <body>
-<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio Cutter and Joiner</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<header class="sb-header"><a class="sb-brand" href="https://open.solversboard.com" aria-label="SolversBoard Open: all apps"><img src="/icons/solversboard-wordmark.webp" alt="" width="124" height="38"><span>Open</span></a><h1>Audio Editor</h1><a class="sb-main" href="https://solversboard.com" target="_blank" rel="noopener" aria-label="SolversBoard main site (opens in a new tab)">SolversBoard ↗</a></header>
+<nav class="sb-tools" aria-label="Tools of Audio Editor"><a href="index.html" aria-current="page">Cut and join</a><a href="clean/index.html">Remove noise</a></nav>
 <main class="sb-wrap" data-empty>
  <p class="sb-banner" id="offline-note" data-t="offline" hidden></p><p class="bad" id="note" role="alert" hidden></p>
  <section class="sb-card" id="busy" hidden><p id="busy-text" role="status" style="margin:0;font-weight:600;overflow-wrap:anywhere"></p><div class="meter" aria-hidden="true"><i id="busy-bar"></i></div><button type="button" class="mini" id="busy-stop" data-t="stop"></button></section>

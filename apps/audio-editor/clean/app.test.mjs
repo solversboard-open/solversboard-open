@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { clean } from './clean.js';
-import { inspect, layout, arrange, withSound, soundOnly } from './media.js';
-import { writeMp4, soundEntry } from './mp4.js';
-import { writeWebm, opusEntry, el } from './webm.js';
+import { inspect, layout, arrange, withSound, soundOnly } from '../media.js';
+import { writeMp4, soundEntry } from '../mp4.js';
+import { writeWebm, opusEntry, el } from '../webm.js';
 import { formatTime, outputName, toStereo, peaks, wav, noiseRange } from './logic.js';
 
 const RATE = 16000, rms = (d, a, b) => Math.sqrt(d.subarray(a * RATE, b * RATE).reduce((n, v) => n + v * v, 0) / ((b - a) * RATE)), db = v => 20 * Math.log10(v);

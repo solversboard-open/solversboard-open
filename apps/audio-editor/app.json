@@ -1,0 +1,50 @@
+{
+  "slug": "audio-editor",
+  "name": "Audio Editor",
+  "tagline": "Record, cut, join and clean up sound, save as MP3",
+  "description": "Record or open sound and videos, remove parts, join files, fade, change loudness and speed, put music underneath, and take out fans, traffic, hiss and hum. Save as MP3, M4A or WAV; videos keep their picture. Works for voice notes, sermons and lessons, on your own device.",
+  "category": "audio-processing",
+  "tags": [
+    "audio-editor",
+    "mp3",
+    "cutter",
+    "joiner",
+    "trim",
+    "recorder",
+    "ringtone",
+    "podcast",
+    "voice",
+    "sermon",
+    "noise",
+    "noise-removal",
+    "hum",
+    "hiss",
+    "video"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "status": "beta",
+  "runsIn": [
+    "browser"
+  ],
+  "offline": true,
+  "network": "none",
+  "tools": [
+    {
+      "path": "",
+      "name": "Cut and join",
+      "was": "audio-cutter",
+      "title": "Audio Cutter and Joiner",
+      "tagline": "Record, cut, join and save sound as MP3",
+      "description": "Open sound files or videos, or record with the microphone. Remove parts, keep only the best bit, join files, fade in and out, change loudness and speed, shorten long pauses and put quiet music underneath. Save as MP3, M4A or WAV, with a small size for voice messages. Long recordings such as sermons and lessons work too. Your files stay on your device and are never changed."
+    },
+    {
+      "path": "clean",
+      "name": "Remove noise",
+      "was": "noise-remover",
+      "title": "Audio and Video Background Noise Remover",
+      "tagline": "Clean up voices by removing background noise, fully offline",
+      "description": "Remove fans, traffic, wind, hiss and electrical hum from voice recordings and videos. Compare before and after, choose how much to remove, and save. In videos only the sound changes, so the picture keeps its full quality. Everything runs on your own device."
+    }
+  ]
+}
